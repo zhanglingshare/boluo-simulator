@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>宇泰 · 工业设备智能运行中枢（演示）</title>
+<meta name="description" content="宇泰演示入口：契约接力版运行中心、词元进化实验室、仿 3D 驾驶舱。单文件、零依赖、断网可跑，演示数据为合成。" />
+<style>
+  :root{
+    --bg:#05080e;
+    --panel:rgba(255,255,255,.032);
+    --panel-2:rgba(255,255,255,.018);
+    --line:rgba(255,255,255,.075);
+    --line-hot:rgba(67,218,250,.42);
+    --text:#e9eff7;
+    --muted:#8a9bb1;
+    --dim:#5d6b7d;
+    --cyan:#43dafa;
+    --purple:#a98bff;
+    --teal:#33dfba;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1100px 620px at 76% -12%, rgba(67,218,250,.10), transparent 62%),
+      radial-gradient(900px 520px at 8% 108%, rgba(169,139,255,.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    min-height:100%;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(90% 70% at 50% 30%, #000 20%, transparent 100%);
+            mask-image:radial-gradient(90% 70% at 50% 30%, #000 20%, transparent 100%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 28px 56px}
+
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-bottom:22px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{
+    width:34px;height:34px;flex:0 0 34px;border:1px solid var(--line);border-radius:9px;
+    display:grid;place-items:center;background:var(--panel);
+  }
+  .mark svg{width:19px;height:19px}
+  .brand .name{font-size:15px;font-weight:600;letter-spacing:.16em}
+  .brand .eyebrow{
+    display:block;font-size:10px;letter-spacing:.24em;color:var(--dim);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:2px;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+    font-size:11px;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:7px 13px;background:var(--panel-2);
+    white-space:nowrap;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px rgba(51,223,186,.75)}
+
+  .hero{padding:56px 0 44px;max-width:820px}
+  .hero h1{
+    font-size:clamp(34px,6vw,58px);line-height:1.12;font-weight:700;letter-spacing:-.02em;
+  }
+  .hero h1 em{font-style:normal;color:var(--cyan)}
+  .hero .lead{
+    margin-top:20px;font-size:clamp(15px,2.1vw,18px);color:#b9c6d6;line-height:1.75;max-width:660px;
+  }
+  .hero .lead b{color:#fff;font-weight:600}
+  .hero .meta{
+    margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .tag{
+    font-size:11px;letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--line);border-radius:4px;padding:4px 9px;background:var(--panel-2);
+  }
+
+  .grid{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:16px;margin-top:8px}
+  .card{
+    position:relative;display:flex;flex-direction:column;min-height:246px;
+    padding:24px 24px 20px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    text-decoration:none;color:inherit;overflow:hidden;
+    transition:border-color .25s ease,transform .25s ease,background .25s ease;
+  }
+  .card::after{
+    content:"";position:absolute;left:24px;right:24px;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line-hot),transparent);
+    opacity:0;transition:opacity .25s ease;
+  }
+  .card:hover,.card:focus-visible{
+    border-color:rgba(67,218,250,.30);transform:translateY(-3px);
+    background:linear-gradient(180deg,rgba(67,218,250,.055),rgba(255,255,255,.018));
+    outline:none;
+  }
+  .card:hover::after,.card:focus-visible::after{opacity:1}
+  .card .idx{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;letter-spacing:.18em;color:var(--dim);
+  }
+  .card h2{margin-top:12px;font-size:19px;font-weight:650;line-height:1.4;letter-spacing:.01em}
+  .card h2 span{display:block;font-size:11px;font-weight:400;letter-spacing:.14em;color:var(--dim);margin-top:6px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase}
+  .card p{margin-top:12px;font-size:13px;color:#9fb0c4;line-height:1.72}
+  .card .spacer{flex:1}
+  .card .go{
+    margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-top:14px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);
+  }
+  .card .go b{color:var(--cyan);font-weight:600;letter-spacing:.04em;font-size:12px}
+  .card:hover .go b{color:#8ff0ff}
+  .card .go .size{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;color:var(--dim);letter-spacing:.08em
+  }
+
+  .card.primary{background:linear-gradient(180deg,rgba(67,218,250,.075),rgba(255,255,255,.02))}
+  .card.primary h2{font-size:22px}
+  .card.primary .badge{
+    position:absolute;right:20px;top:20px;font-size:10px;letter-spacing:.16em;color:#0a1119;
+    background:var(--cyan);border-radius:3px;padding:3px 8px;font-weight:700
+  }
+
+  footer{
+    margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+    font-size:11.5px;color:var(--dim);line-height:1.8;
+  }
+  footer .note{max-width:720px}
+  footer b{color:#93a5b9;font-weight:600}
+
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr 1fr}
+    .card.primary{grid-column:1 / -1}
+  }
+  @media (max-width:640px){
+    .wrap{padding:20px 18px 44px}
+    .grid{grid-template-columns:1fr}
+    .hero{padding:38px 0 30px}
+    header.top{flex-wrap:wrap;gap:10px}
+    .card{min-height:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:none}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.6 20.4 7.2v9.6L12 21.4 3.6 16.8V7.2L12 2.6Z" stroke="#43dafa" stroke-width="1.2" opacity=".85"/>
+          <path d="M12 7.4v9.2M7.6 9.8l6.8 4M16.4 9.8l-6.8 4" stroke="#43dafa" stroke-width="1.1" opacity=".5"/>
+        </svg>
+      </div>
+      <div>
+        <span class="name">宇泰 UTEK</span>
+        <span class="eyebrow">INDUSTRIAL DECISION RUNTIME</span>
+      </div>
+    </div>
+    <div class="status"><span class="dot"></span>演示环境 · 合成数据</div>
+  </header>
+
+  <section class="hero">
+    <h1>不是把屏幕做大，<br><em>是把判断做短。</em></h1>
+    <p class="lead">
+      工业现场从来不缺数据。缺的是<b>一条能追溯的判断链</b>：设备说事实，模型说原因，中央看全局，
+      人签字，系统归档。这三个入口，是同一套机制的三种看法。
+    </p>
+    <div class="meta">
+      <span class="tag">单文件</span>
+      <span class="tag">零依赖</span>
+      <span class="tag">断网可跑</span>
+      <span class="tag">数据不出厂</span>
+    </div>
+  </section>
+
+  <main class="grid">
+
+    <a class="card primary" href="./v138.html">
+      <span class="badge">主入口</span>
+      <span class="idx">01 / 运行中心</span>
+      <h2>V13.8 契约接力版<span>CONTRACT RELAY</span></h2>
+      <p>五层设备拓扑、三区七节点接力、证据门与领航员小宇。AI 走得很远，但永远停在「等待人类审批」那一站。</p>
+      <div class="spacer"></div>
+      <div class="go"><b>进入运行中心 →</b><span class="size">3.3 MB</span></div>
+    </a>
+
+    <a class="card" href="./v26.html">
+      <span class="idx">02 / 能力内核</span>
+      <h2>词元进化实验室<span>CAPABILITY KERNEL</span></h2>
+      <p>把老师傅的判断，从隐性经验走到公共资产。七阶生命史、六维质量坐标，放权等级由最弱那一维决定。</p>
+      <div class="spacer"></div>
+      <div class="go"><b>进入实验室 →</b><span class="size">3.4 MB</span></div>
+    </a>
+
+    <a class="card" href="./v4.html">
+      <span class="idx">03 / 视觉底座</span>
+      <h2>V4 复刻 · 驾驶舱<span>COCKPIT</span></h2>
+      <p>十二台设备的实时视图与告警流。这一版是形态的原点：先把现场看清楚，再谈判断。</p>
+      <div class="spacer"></div>
+      <div class="go"><b>进入驾驶舱 →</b><span class="size">450 KB</span></div>
+    </a>
+
+  </main>
+
+  <footer>
+    <div class="note">
+      <b>数据说明：</b>三个页面中的设备曲线、事件与指标均为合成数据，用于演示「经验 → 判断 → 放权」的机制，
+      不代表任何真实组织、真实性能或真实业绩。接入企业系统后，才替换为真实数据。
+    </div>
+    <div>
+      <b>张凌</b> · 单文件零依赖交付
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
