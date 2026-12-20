@@ -733,3 +733,71 @@ body.wt-page .question-count b{color:#7fd4ff}
  body.wt-page .brand-icon{width:27px;height:27px}
  .v11-mobile-panel{gap:8px;padding:11px}
 }
+
+/* ============================================================
+   2026-11-24 · 平板 / 桌面优先：非桌面覆盖层
+   ≥1280 桌面基线不动；768–1279 平板保留既有收窄优化；
+   <768 手机：简化阅读流（单列可读，不做交互重构）。
+   覆盖旧 600/420/360 碎手机档、底部抽屉、select 替换、横滑轨道。
+   ============================================================ */
+
+/* ---- 非桌面（≤900）：收起底部抽屉，顶部导航保留为一行可横滚 ---- */
+@media(max-width:900px){
+  body.wt-page .mobile-nav.v11-mobile-nav{display:none!important}
+  body.wt-page{padding-bottom:0!important}
+  .v11-nav-groups{display:flex!important;overflow-x:auto;justify-content:flex-start;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .v11-nav-groups::-webkit-scrollbar{display:none}
+  .v11-nav-group,.v11-nav-direct{flex:0 0 auto}
+  .v11-nav-menu{left:0;transform:none;width:min(248px,86vw)}
+}
+
+/* ---- 手机简化档（≤767）：单列阅读流 ---- */
+@media(max-width:767px){
+  body.wt-page .discovery-wrap{padding-bottom:24px}
+
+  /* 顶导：品牌 + 一行可横滚导航 + 追问 */
+  body.wt-page .site-header{height:54px}
+  body.wt-page .header-inner{padding:0 14px;gap:10px}
+  body.wt-page .brand{font-size:15px}
+  body.wt-page .brand-icon{width:28px;height:28px}
+  .v11-nav-group>summary,.v11-nav-direct{min-height:36px;padding:0 9px}
+  .v11-nav-group>summary b,.v11-nav-direct b{font-size:11px}
+  body.wt-page .question-count{min-height:30px;padding:0 9px;font-size:10px}
+
+  /* 首屏标题 */
+  body.wt-page .wt-hero{padding:18px 15px 14px}
+  body.wt-page .wt-top h2{font-size:24px}
+  body.wt-page .wt-sub{font-size:11.5px}
+  .wt-badges{gap:6px}
+
+  /* 三栏改单列：输入流 → 画布 → 输出，依次堆叠 */
+  body.wt-page .wt-stage{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  body.wt-page .wt-flow{display:flex;border-right:0;padding:2px 4px 0;gap:10px}
+  body.wt-page .wt-flow-tag strong{font-size:14px}
+  body.wt-page .wt-lane{white-space:normal;mask-image:none;overflow:visible}
+  body.wt-page .wt-lane-in{display:flex;flex-wrap:wrap;gap:6px;animation:none!important}
+  body.wt-page .wt-lane-in span{padding:6px 9px;font-size:12px}
+  body.wt-page .wt-lane-in span:nth-child(n+6){display:none}
+  body.wt-page .wt-mflow{display:none}
+
+  body.wt-page .wt-canvas-box{display:block}
+  body.wt-page .wt-canvas-box canvas{height:clamp(250px,44vw,340px);min-height:250px}
+
+  body.wt-page .wt-readout{margin-top:0;border:1px solid rgba(127,212,255,.16);border-radius:13px;padding:13px 12px 11px;gap:8px}
+  body.wt-page .wt-line{grid-template-columns:42px minmax(0,1fr) auto;gap:8px;padding:10px;min-height:72px}
+  body.wt-page .wt-line .no{width:40px;min-height:38px;font-size:9px}
+  body.wt-page .wt-copy strong{font-size:15px}
+  body.wt-page .wt-copy small{font-size:10.5px}
+  body.wt-page .wt-action{font-size:9px}
+
+  /* 通用栅格：单列 / 双列回流，不横滑 */
+  .event-grid{grid-template-columns:1fr!important}
+  .explore-bar{grid-template-columns:1fr!important}
+  .hero-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:visible!important}
+  .holo-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:visible!important}
+  .wk-grid{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:visible!important}
+}
+
+@media(max-width:480px){
+  .hero-metrics,.holo-metrics,.wk-grid{grid-template-columns:1fr!important}
+}

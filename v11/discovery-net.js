@@ -3,7 +3,27 @@
   'use strict';
   const FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
 
-  const RELC = { supply: '#2563eb', invest: '#0e9ba5', coop: '#7c3aed', road: '#dc2626', tour: '#d97706', agri: '#d97706' };
+  /* V11 东江县域风洞视觉：仅在页面声明 data-art="v11" 时切到深色画布；其他页面保持原浅色。 */
+  const ART = typeof document !== 'undefined' && document.documentElement.getAttribute('data-art') === 'v11';
+  const PAL = ART ? {
+    bg0: '#07121f', bg1: '#081a28', grid: 'rgba(127,212,255,.08)',
+    sib: '#4e7189', town: 'rgba(127,212,255,.3)', townStroke: 'rgba(127,212,255,.28)', townDot: 'rgba(127,212,255,.72)',
+    chipBg: 'rgba(7,20,32,.92)', chipBgSoft: 'rgba(7,20,32,.82)',
+    coreGlow0: 'rgba(0,0,0,.5)', coreGlow1: 'rgba(0,0,0,0)', core: '#0c2a3f', coreInner: '#164b69', coreText: '#f2fbff',
+    nodeFill: '#07131f', labelText: '#d6e8f5', labelMuted: '#93adc0',
+    muted: '#7f96a8', newDot: '#e8c078', hover: 'rgba(232,192,120,.9)'
+  } : {
+    bg0: '#fbfcfe', bg1: '#f2f6fb', grid: 'rgba(150,170,195,.13)',
+    sib: '#8ba0b8', town: 'rgba(120,145,175,.34)', townStroke: 'rgba(110,135,165,.55)', townDot: 'rgba(110,135,165,.9)',
+    chipBg: 'rgba(255,255,255,.96)', chipBgSoft: 'rgba(255,255,255,.95)',
+    coreGlow0: 'rgba(23,33,47,.28)', coreGlow1: 'rgba(23,33,47,0)', core: '#17212f', coreInner: '#2b3d57', coreText: '#fff',
+    nodeFill: '#fff', labelText: '#1e2b3a', labelMuted: '#8296ab',
+    muted: '#6f7d8f', newDot: '#1f9d63', hover: 'rgba(217,134,47,.9)'
+  };
+
+  const RELC = ART
+    ? { supply: '#5aa2ff', invest: '#3fd2c7', coop: '#b18cff', road: '#ff7b72', tour: '#f2b45c', agri: '#f2b45c' }
+    : { supply: '#2563eb', invest: '#0e9ba5', coop: '#7c3aed', road: '#dc2626', tour: '#d97706', agri: '#d97706' };
   function colorOf(e) { return RELC[e.rel] || '#0e9ba5'; }
   function shortTown(n) { return String(n || '').replace(/街道|镇/g, ''); }
   function stageNameOf(e) {
@@ -18,11 +38,11 @@
 
   /* 中间层的五个关系类目，和图左侧的图层按钮一一对应 */
   const CATS = [
-    { key: 'supply', label: '供应链配套', short: '供应链', color: '#2563eb' },
-    { key: 'invest', label: '投资建设', short: '投资', color: '#0e9ba5' },
-    { key: 'coop', label: '区域协作', short: '协作', color: '#7c3aed' },
-    { key: 'road', label: '交通物流', short: '交通', color: '#dc2626' },
-    { key: 'tour', label: '消费文旅', short: '文旅', color: '#d97706' }
+    { key: 'supply', label: '供应链配套', short: '供应链', color: RELC.supply },
+    { key: 'invest', label: '投资建设', short: '投资', color: RELC.invest },
+    { key: 'coop', label: '区域协作', short: '协作', color: RELC.coop },
+    { key: 'road', label: '交通物流', short: '交通', color: RELC.road },
+    { key: 'tour', label: '消费文旅', short: '文旅', color: RELC.tour }
   ];
 
   function build(events) {
@@ -251,10 +271,10 @@
     function draw() {
       ctx.clearRect(0, 0, W, H);
       const bg = ctx.createRadialGradient(W / 2, H * .44, 10, W / 2, H * .44, Math.max(W, H) * .72);
-      bg.addColorStop(0, '#fbfcfe'); bg.addColorStop(1, '#f2f6fb');
+      bg.addColorStop(0, PAL.bg0); bg.addColorStop(1, PAL.bg1);
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       ctx.save(); ctx.translate(view.x, view.y); ctx.scale(view.s, view.s);
-      ctx.strokeStyle = 'rgba(150,170,195,.13)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = PAL.grid; ctx.lineWidth = 1;
       const g = mob ? 28 : 34;
       for (let x = 0; x < W; x += g) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = 0; y < H; y += g) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -328,7 +348,7 @@
         if (l.kind === 'sib') {
           ctx.save();
           ctx.globalAlpha = dim ? .06 : .30;
-          ctx.strokeStyle = '#8ba0b8';
+          ctx.strokeStyle = PAL.sib;
           ctx.lineWidth = 1.1;
           ctx.setLineDash([2, 3]);
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -344,7 +364,7 @@
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.quadraticCurveTo(ctl.x, ctl.y, b.x, b.y);
-        ctx.strokeStyle = l.kind === 'town' ? 'rgba(120,145,175,.34)' : l.color;
+        ctx.strokeStyle = l.kind === 'town' ? PAL.town : l.color;
         ctx.lineWidth = l.kind === 'cat' ? 2.8 : (l.kind === 'town' ? 1.2 : (onSel ? 2.6 : (st === 'live' ? 1.8 : 1.2)));
         if (l.kind === 'proj' && st === 'out') ctx.setLineDash([3, 3]);
         else if (l.kind === 'proj' && st === 'wip') ctx.setLineDash([4, 4]);
@@ -376,7 +396,7 @@
             if (mob) {
               ctx.font = '800 9.5px ' + FONT;
               const bw = ctx.measureText(l.tag).width + 9, bh = 15;
-              ctx.fillStyle = 'rgba(255,255,255,.95)';
+              ctx.fillStyle = PAL.chipBgSoft;
               ctx.beginPath();
               if (ctx.roundRect) ctx.roundRect(p.x + ox - bw / 2, p.y + oy - bh / 2, bw, bh, 7.5);
               else ctx.rect(p.x + ox - bw / 2, p.y + oy - bh / 2, bw, bh);
@@ -390,7 +410,7 @@
               ctx.font = '600 9px ' + FONT;
               const ws = ctx.measureText(l.stageName).width;
               const bw = Math.max(wv, ws) + 12, bh = 28;
-              ctx.fillStyle = 'rgba(255,255,255,.96)';
+              ctx.fillStyle = PAL.chipBg;
               ctx.beginPath();
               if (ctx.roundRect) ctx.roundRect(p.x + ox - bw / 2, p.y + oy - bh / 2, bw, bh, 8);
               else ctx.rect(p.x + ox - bw / 2, p.y + oy - bh / 2, bw, bh);
@@ -398,7 +418,7 @@
               ctx.strokeStyle = l.color + '44'; ctx.lineWidth = 1; ctx.stroke();
               ctx.font = '800 12px ' + FONT; ctx.fillStyle = l.color;
               ctx.fillText(l.tag, p.x + ox, p.y + oy - 5.5);
-              ctx.font = '600 9px ' + FONT; ctx.fillStyle = '#8296ab';
+              ctx.font = '600 9px ' + FONT; ctx.fillStyle = PAL.labelMuted;
               ctx.fillText(l.stageName, p.x + ox, p.y + oy + 7);
             }
             ctx.restore();
@@ -411,18 +431,18 @@
         const hot = n.id === selId || n.id === hoverId;
         if (n.kind === 'core') {
           const glow = ctx.createRadialGradient(n.x, n.y, 4, n.x, n.y, 64);
-          glow.addColorStop(0, 'rgba(23,33,47,.28)'); glow.addColorStop(1, 'rgba(23,33,47,0)');
+          glow.addColorStop(0, PAL.coreGlow0); glow.addColorStop(1, PAL.coreGlow1);
           ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(n.x, n.y, 64, 0, 7); ctx.fill();
-          ctx.fillStyle = '#17212f'; ctx.beginPath(); ctx.arc(n.x, n.y, 26, 0, 7); ctx.fill();
-          ctx.fillStyle = '#2b3d57'; ctx.beginPath(); ctx.arc(n.x, n.y, 20, 0, 7); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = '700 15px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = PAL.core; ctx.beginPath(); ctx.arc(n.x, n.y, 26, 0, 7); ctx.fill();
+          ctx.fillStyle = PAL.coreInner; ctx.beginPath(); ctx.arc(n.x, n.y, 20, 0, 7); ctx.fill();
+          ctx.fillStyle = PAL.coreText; ctx.font = '700 15px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText('博罗', n.x, n.y + .5);
           return;
         }
         if (n.kind === 'cat') {
           ctx.save();
           ctx.globalAlpha = 1;
-          ctx.fillStyle = '#fff';
+          ctx.fillStyle = PAL.nodeFill;
           ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
           ctx.strokeStyle = n.color; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.stroke();
@@ -431,7 +451,7 @@
           const txt = (mob ? n.short : n.label) + '  ' + n.count;
           ctx.font = '700 ' + (mob ? 9.5 : 10.5) + 'px ' + FONT;
           const tw = ctx.measureText(txt).width;
-          ctx.fillStyle = 'rgba(255,255,255,.97)';
+          ctx.fillStyle = PAL.chipBg;
           ctx.beginPath();
           if (ctx.roundRect) ctx.roundRect(n.x - tw / 2 - 6, n.y + n.r + 3, tw + 12, 15, 7.5);
           else ctx.rect(n.x - tw / 2 - 6, n.y + n.r + 3, tw + 12, 15);
@@ -446,13 +466,13 @@
           ctx.save();
           ctx.globalAlpha = dim ? .16 : 1;
           const rr = 6.5 * (hot ? 1.25 : 1);
-          ctx.strokeStyle = hot ? 'rgba(217,134,47,.9)' : 'rgba(110,135,165,.55)';
+          ctx.strokeStyle = hot ? PAL.hover : PAL.townStroke;
           ctx.lineWidth = hot ? 1.8 : 1.4;
           ctx.beginPath(); ctx.arc(n.x, n.y, rr, 0, 7); ctx.stroke();
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(n.x, n.y, rr, 0, 7); ctx.fill();
-          ctx.fillStyle = 'rgba(110,135,165,.9)'; ctx.beginPath(); ctx.arc(n.x, n.y, 2.6, 0, 7); ctx.fill();
+          ctx.fillStyle = PAL.nodeFill; ctx.beginPath(); ctx.arc(n.x, n.y, rr, 0, 7); ctx.fill();
+          ctx.fillStyle = PAL.townDot; ctx.beginPath(); ctx.arc(n.x, n.y, 2.6, 0, 7); ctx.fill();
           if (hot) {
-            ctx.fillStyle = '#5d6f82'; ctx.font = '600 ' + (mob ? 9.5 : 10) + 'px ' + FONT;
+            ctx.fillStyle = PAL.labelMuted; ctx.font = '600 ' + (mob ? 9.5 : 10) + 'px ' + FONT;
             ctx.textAlign = 'center'; ctx.textBaseline = 'top';
             ctx.fillText(n.label, n.x, n.y + 9);
           }
@@ -464,16 +484,16 @@
         ctx.save();
         ctx.globalAlpha = dim ? .14 : (st === 'live' ? 1 : .78);
         if (hot) {
-          ctx.strokeStyle = 'rgba(217,134,47,.85)'; ctx.lineWidth = 2;
+          ctx.strokeStyle = ART ? 'rgba(232,192,120,.9)' : 'rgba(217,134,47,.85)'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(n.x, n.y, r + 5, 0, 7); ctx.stroke();
         }
-        const rc = st === 'out' ? '#6f7d8f' : n.color;
+        const rc = st === 'out' ? PAL.muted : n.color;
         if (st === 'live') {
           const glow = ctx.createRadialGradient(n.x, n.y, r * .7, n.x, n.y, r * 2.6);
           glow.addColorStop(0, rc + '38'); glow.addColorStop(1, rc + '00');
           ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(n.x, n.y, r * 2.6, 0, 7); ctx.fill();
         }
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill();
+        ctx.fillStyle = PAL.nodeFill; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill();
         ctx.strokeStyle = rc; ctx.lineWidth = st === 'live' ? 2.2 : 1.3;
         if (st !== 'live') ctx.setLineDash([2.6, 2.2]);
         ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.stroke();
@@ -516,7 +536,7 @@
         }
         const y1 = mob ? ly : (below ? ly + 6 : ly - 6);
         const y2 = below ? y1 + 12 : y1 - 12;
-        ctx.fillStyle = outn ? '#6f7d8f' : '#1e2b3a';
+        ctx.fillStyle = outn ? PAL.muted : PAL.labelText;
         ctx.fillText(nm, lx, y1);
         /* 名字下面只留一个「新」：这两个月才进网的现场。数字都挂在线上。 */
         if (mob) {
@@ -543,7 +563,7 @@
           ctx.font = '700 9.5px ' + FONT;
           const wl = ctx.measureText(nm).width;
           const nx0 = ctx.textAlign === 'left' ? lx : (ctx.textAlign === 'right' ? lx - wl - 18 : lx - wl / 2 - 13);
-          ctx.fillStyle = '#1f9d63';
+          ctx.fillStyle = PAL.newDot;
           ctx.beginPath(); ctx.arc(nx0 + 3, y2, 2.6, 0, 7); ctx.fill();
           ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
           ctx.fillText('新', nx0 + 8, y2);

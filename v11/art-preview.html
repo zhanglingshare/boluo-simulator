@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03070c">
+<meta name="description" content="博罗产业风洞模拟器 V11 首屏视觉样稿：东江县域风洞实验场。真实公开信号进入，经过压力测试，输出可继续追问的判断。">
+<title>博罗产业风洞模拟器 · V11 首屏视觉样稿</title>
+<style>
+:root{
+  --bg:#03070c;
+  --panel:#07111c;
+  --ink:#eef8ff;
+  --muted:#94aabc;
+  --dim:#62788b;
+  --cyan:#7fd4ff;
+  --cyan-2:#2ea8e6;
+  --gold:#e8c078;
+  --coral:#ff9b87;
+  --line:rgba(127,212,255,.16);
+  --line-soft:rgba(127,212,255,.09);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-width:320px;color:var(--ink);font-family:var(--font);
+  background:
+    radial-gradient(1100px 640px at 76% 18%,rgba(29,92,129,.28),transparent 62%),
+    radial-gradient(900px 600px at 8% 0%,rgba(13,47,74,.4),transparent 66%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+  background-image:linear-gradient(rgba(127,212,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(127,212,255,.035) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:9px;background:#e9f7ff;color:#04111c;font-size:12px;font-weight:700}
+.skip:focus{top:12px}
+.icon-library{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== 顶部导航 ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;height:68px;
+  border-bottom:1px solid var(--line);
+  background:rgba(3,8,14,.82);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+}
+.header-inner{max-width:1480px;height:100%;margin:0 auto;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
+.brand-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(127,212,255,.26);border-radius:9px;background:rgba(127,212,255,.075)}
+.brand-mark svg{width:21px;height:21px;fill:none;stroke:var(--cyan);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{font-size:15px;font-weight:820;letter-spacing:-.02em;color:#f1faff}
+.edition{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;padding:4px 6px;border:1px solid rgba(127,212,255,.18);border-radius:5px;color:#9bcfe8;background:rgba(127,212,255,.055)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:1px;min-width:0}
+.nav a{padding:8px 9px;border-radius:7px;font-size:11.5px;font-weight:620;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:#e8f7ff;background:rgba(127,212,255,.065)}
+.nav a[aria-current="page"]{color:var(--cyan);background:rgba(127,212,255,.09)}
+.header-cta{flex:none;font-size:11px;font-weight:650;color:#b9e1f6;padding:8px 11px;border:1px solid rgba(127,212,255,.2);border-radius:8px;background:rgba(6,17,29,.55);transition:border-color .2s,color .2s}
+.header-cta:hover{border-color:rgba(127,212,255,.55);color:#eaf8ff}
+
+/* ===== 首屏 ===== */
+.hero{max-width:1480px;margin:0 auto;padding:clamp(28px,4.6vh,56px) clamp(18px,4vw,56px) clamp(24px,4.2vh,46px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,4vw,64px);align-items:center}
+.hero-copy{min-width:0}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan);opacity:.62;box-shadow:0 0 10px rgba(127,212,255,.5)}
+h1{margin:18px 0 0;font-size:clamp(42px,5.2vw,78px);line-height:1.03;letter-spacing:-.06em;font-weight:900;color:var(--ink);text-wrap:balance}
+h1 em{display:block;font-style:normal;background:linear-gradient(100deg,#f0fbff 0%,#95e2ff 52%,#d7f5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(84,190,255,.16))}
+.hero-sub{margin:15px 0 0;font-size:clamp(13px,1.35vw,16px);line-height:1.6;font-weight:650;letter-spacing:.015em;color:#d0e2ef}
+.hero-desc{margin:8px 0 0;font-size:clamp(12px,1.1vw,14px);line-height:1.75;color:var(--muted)}
+.questions{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.question{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(127,212,255,.18);border-radius:999px;background:rgba(6,17,28,.58);color:#dcebf7;font-size:12px;font-weight:650;letter-spacing:.01em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.question i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(127,212,255,.85)}
+.question:nth-child(2) i{background:var(--gold);box-shadow:0 0 10px rgba(232,192,120,.8)}
+.question:nth-child(3) i{background:#c7b7ff;box-shadow:0 0 10px rgba(199,183,255,.8)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 19px;border-radius:10px;font-size:12.5px;font-weight:760;transition:transform .22s ease,filter .22s ease,border-color .22s ease,background .22s ease}
+.btn-primary{background:linear-gradient(180deg,#a5e6ff,#5bc0ec);color:#03131f;box-shadow:0 12px 34px rgba(47,153,208,.24),inset 0 1px 0 rgba(255,255,255,.62)}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(127,212,255,.24);background:rgba(6,18,30,.56);color:#daedf9}
+.btn-ghost:hover{border-color:rgba(127,212,255,.55);background:rgba(12,33,52,.68)}
+.micro{margin:16px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:10.5px;letter-spacing:.025em;color:var(--dim)}
+.micro b{color:#9cd8f7;font-weight:650}
+.micro s{text-decoration:none;color:rgba(127,212,255,.42)}
+
+/* 视觉舞台 */
+.visual{min-width:0}
+.stage{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/10.4;min-height:420px;max-height:620px;border:1px solid rgba(127,212,255,.2);border-radius:20px;background:#06101a;box-shadow:0 32px 90px rgba(0,0,0,.56),inset 0 0 0 1px rgba(127,212,255,.04)}
+.stage-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.94;filter:saturate(1.04) contrast(1.04) brightness(.93)}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,7,12,.66) 0%,rgba(3,7,12,.2) 26%,transparent 48%,transparent 77%,rgba(3,7,12,.26) 100%),linear-gradient(180deg,rgba(3,7,12,.46) 0%,transparent 1%,transparent 57%,rgba(3,7,12,.9) 100%)}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(127,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,212,255,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.6),transparent 45%);mask-image:linear-gradient(180deg,rgba(0,0,0,.6),transparent 45%)}
+#flow{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.scene-tag{position:absolute;z-index:4;left:17px;top:15px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.scene-tag span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:rgba(165,231,255,.85)}
+.scene-tag strong{font-size:12px;font-weight:680;letter-spacing:.04em;color:#ecf9ff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.ai-tag{position:absolute;z-index:4;right:13px;top:13px;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(3,9,16,.6);color:rgba(225,241,255,.78);font-size:9.5px;letter-spacing:.04em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ai-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.stage-corner{position:absolute;z-index:4;width:16px;height:16px;border-color:rgba(127,212,255,.42);border-style:solid;pointer-events:none}
+.stage-corner.tl{left:8px;top:8px;border-width:1px 0 0 1px}
+.stage-corner.tr{right:8px;top:8px;border-width:1px 1px 0 0}
+.stage-corner.bl{left:8px;bottom:8px;border-width:0 0 1px 1px}
+.stage-corner.br{right:8px;bottom:8px;border-width:0 1px 1px 0}
+
+.telemetry{position:absolute;z-index:5;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;border:1px solid rgba(127,212,255,.18);border-radius:13px;background:rgba(3,10,17,.74);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
+.metric{min-width:0;padding:12px 14px 11px}
+.metric + .metric{border-left:1px solid rgba(127,212,255,.12)}
+.metric-label{display:flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.02em;color:#8299ab;white-space:nowrap}
+.metric-label::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--cyan);opacity:.85}
+.metric.bad .metric-label::before{background:var(--coral)}
+.metric-val{display:flex;align-items:baseline;gap:7px;margin-top:5px;white-space:nowrap}
+.metric-val strong{font-size:clamp(17px,2vw,25px);line-height:1.1;font-weight:820;letter-spacing:-.045em;color:#f2fcff;font-variant-numeric:tabular-nums}
+.metric-val em{font-style:normal;font-size:10.5px;color:#9bb3c6;font-variant-numeric:tabular-nums}
+.metric.bad .metric-val strong{color:#ffb4a4}
+.stage-note{display:flex;align-items:flex-start;gap:7px;margin:10px 3px 0;font-size:10.5px;line-height:1.65;color:var(--dim)}
+.stage-note::before{content:"";flex:none;width:5px;height:5px;margin-top:6px;border-radius:50%;border:1px solid rgba(127,212,255,.55)}
+
+/* ===== 风洞输出 ===== */
+.outputs{max-width:1480px;margin:0 auto;padding:0 clamp(18px,4vw,56px) clamp(28px,4.5vh,48px)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:22px 0 14px;border-top:1px solid var(--line)}
+.eyebrow{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:#8cc9e7}
+.section-head h2{margin:7px 0 0;font-size:clamp(21px,2.3vw,31px);font-weight:860;letter-spacing:-.04em;color:#f0faff}
+.section-head p{margin:0;max-width:31em;font-size:11.5px;line-height:1.7;color:var(--muted);text-align:right}
+.output-list{display:flex;flex-direction:column}
+.output-row{display:grid;grid-template-columns:58px minmax(0,1.25fr) minmax(100px,.45fr) 96px;gap:16px;align-items:center;padding:17px 6px;border-top:1px solid var(--line-soft);color:inherit;transition:background .24s ease,padding .24s ease}
+.output-row:last-child{border-bottom:1px solid var(--line-soft)}
+.output-row:hover{background:linear-gradient(90deg,rgba(127,212,255,.07),transparent 72%);padding-left:14px}
+.out-no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--cyan);line-height:1.25}
+.out-no i{display:block;margin-bottom:3px;font-style:normal;font-size:7.5px;letter-spacing:.12em;color:var(--dim)}
+.out-main strong{display:block;font-size:clamp(17px,1.62vw,22px);font-weight:780;letter-spacing:-.025em;color:#eefaff}
+.out-main small{display:block;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.out-tag{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim);white-space:nowrap}
+.out-arrow{justify-self:end;font-size:11.5px;font-weight:650;color:#b6def4;white-space:nowrap}
+.output-row:hover .out-arrow{color:var(--cyan)}
+
+/* ===== 来源与边界 ===== */
+.source-band{max-width:1480px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 36px}
+.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:18px 20px;border:1px solid rgba(127,212,255,.12);border-radius:15px;background:rgba(5,14,24,.5)}
+.source-grid h3{margin:0 0 7px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.12em;color:#97cbe5}
+.source-grid p{margin:0;font-size:10.5px;line-height:1.85;color:#8096a8}
+.footer{max-width:1480px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 32px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--dim);font-size:10px}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.footer a{color:#9ac4dc;transition:color .2s}
+.footer a:hover{color:var(--cyan)}
+.motion-toggle{border:0;padding:5px 0;background:none;font-size:10px;color:#8fb1c6}
+.motion-toggle:hover{color:var(--cyan)}
+
+/* ===== 手机底部导航 ===== */
+.mobile-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;justify-content:space-around;padding:7px 8px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(4,10,17,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:42px;padding:6px 12px;border-radius:8px;color:#8097aa;font-size:9.5px}
+.mobile-nav a em{font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.08em;opacity:.7}
+.mobile-nav a b{font-size:10px;font-weight:650}
+.mobile-nav a[aria-current="page"]{color:var(--cyan);background:rgba(127,212,255,.07)}
+
+/* ===== 动效与响应 ===== */
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise .75s cubic-bezier(.2,.7,.25,1) both}
+  .hero-copy>*:nth-child(1){animation-delay:.04s}
+  .hero-copy>*:nth-child(2){animation-delay:.09s}
+  .hero-copy>*:nth-child(3){animation-delay:.15s}
+  .hero-copy>*:nth-child(4){animation-delay:.19s}
+  .hero-copy>*:nth-child(5){animation-delay:.24s}
+  .hero-copy>*:nth-child(6){animation-delay:.29s}
+  .hero-copy>*:nth-child(7){animation-delay:.34s}
+  .visual{animation:rise .9s cubic-bezier(.2,.7,.25,1) .16s both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+html[data-motion="reduce"] .hero-copy>* ,html[data-motion="reduce"] .visual{animation:none!important;opacity:1!important;transform:none!important}
+html[data-motion="reduce"] .btn,html[data-motion="reduce"] .output-row{transition:none!important}
+
+@media (max-width:1160px){
+  .nav a.opt{display:none}
+}
+@media (max-width:980px){
+  .nav,.header-cta{display:none}
+  .header-inner{gap:10px}
+  .brand{margin-right:auto}
+  .hero{min-height:0;padding-top:30px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .stage{aspect-ratio:16/10;min-height:360px;max-height:540px}
+  .source-grid{grid-template-columns:1fr}
+  .mobile-nav{display:flex}
+  body{padding-bottom:68px}
+}
+@media (max-width:640px){
+  .site-header{height:58px}
+  .header-inner{padding:0 15px}
+  .brand-mark{width:28px;height:28px;border-radius:8px}
+  .brand-mark svg{width:19px;height:19px}
+  .brand-name{font-size:13.8px}
+  .edition{font-size:8.5px;padding:3px 5px}
+  .hero{padding:22px 16px 26px}
+  h1{margin-top:14px;font-size:clamp(40px,11.5vw,58px)}
+  .hero-sub{font-size:13px}
+  .questions{gap:6px;margin-top:18px}
+  .question{padding:7px 10px;font-size:11px;gap:6px}
+  .actions{gap:8px;margin-top:20px}
+  .btn{flex:1 1 148px;min-height:44px;padding:0 13px;font-size:12px}
+  .micro{font-size:9.8px;line-height:1.7;gap:5px}
+  .stage{width:100%;height:clamp(260px,74vw,300px);min-height:0;aspect-ratio:auto;border-radius:16px}
+  .scene-tag{left:12px;top:12px}
+  .scene-tag strong{font-size:11px}
+  .ai-tag{right:10px;top:10px;font-size:8.8px;padding:4px 7px}
+  .telemetry{left:9px;right:9px;bottom:9px;border-radius:11px}
+  .metric{padding:10px 8px 9px}
+  .metric + .metric{border-left:1px solid rgba(127,212,255,.1)}
+  .metric-label{font-size:8.4px;gap:4px;letter-spacing:0}
+  .metric-val{flex-wrap:wrap;gap:2px 5px;margin-top:4px}
+  .metric-val strong{font-size:17px}
+  .metric-val em{font-size:9px}
+  .stage-note{font-size:9.8px;margin-top:9px}
+  .outputs{padding:0 16px 26px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:7px;padding-top:18px}
+  .section-head p{text-align:left}
+  .output-row{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:15px 2px}
+  .out-tag{display:none}
+  .out-main strong{font-size:16.5px}
+  .out-main small{font-size:10.5px;line-height:1.55}
+  .out-arrow{font-size:10.5px}
+  .source-band{padding:0 16px 26px}
+  .source-grid{padding:15px 14px;gap:16px}
+  .source-grid p{font-size:10px}
+  .footer{padding:0 16px 24px;flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark-wind" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.2"/>
+    <ellipse cx="12" cy="12" rx="9.2" ry="3.9"/>
+    <path d="M2.8 12h18.4M12 2.8v18.4"/>
+    <circle cx="12" cy="12" r="2.4"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="返回现行 V11 首页">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#mark-wind"/></svg></span>
+      <span class="brand-name">博罗产业风洞模拟器</span>
+      <span class="edition">V11 · 样稿</span>
+    </a>
+    <nav class="nav" aria-label="V11 主导航">
+      <a href="./art-preview.html" aria-current="page">01 风洞</a>
+      <a href="./holo.html">02 关系</a>
+      <a href="./base-target.html">03 基本盘</a>
+      <a class="opt" href="./industry-chain.html">04 结构</a>
+      <a class="opt" href="./impact.html">05 影响</a>
+      <a class="opt" href="./plan.html">06 规划</a>
+      <a href="./wind.html">07 测试</a>
+      <a class="opt" href="./insights.html">08 盲点</a>
+      <a class="opt" href="./challenge.html">09 判断</a>
+      <a href="./region.html">10 区域</a>
+    </nav>
+    <a class="header-cta" href="./index.html">现行 V11 ↗</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">产业决策模拟器 · BOLUO 2026</p>
+        <h1 id="heroTitle">博罗这笔账，<em>先过风洞</em></h1>
+        <p class="hero-sub">博罗产业风洞模拟器 · 东江县域风洞实验场</p>
+        <p class="hero-desc">模拟产业运行 · 压力测试选择 · 预判潜在缺口</p>
+
+        <div class="questions" aria-label="风洞三大问题">
+          <span class="question"><i></i>钱去哪里了？</span>
+          <span class="question"><i></i>能留住人吗？</span>
+          <span class="question"><i></i>机会在哪里？</span>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="./wind.html">进入风洞测试 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="./base-target.html">看清基本盘</a>
+        </div>
+        <p class="micro"><b>输入真实信号</b><s>→</s><b>经过风洞测试</b><s>→</s><b>输出可继续追问的判断</b></p>
+      </div>
+
+      <div class="visual">
+        <div class="stage" id="windStage">
+          <img class="stage-photo" src="assets/boluo-wind-test-opt.jpg" alt="AI 概念场景：博罗县域地形切片置于风洞测试段中，气流穿过地形并从出口形成三条路径与压力带。" width="1920" height="1080" decoding="async" fetchpriority="high">
+          <span class="stage-corner tl" aria-hidden="true"></span>
+          <span class="stage-corner tr" aria-hidden="true"></span>
+          <span class="stage-corner bl" aria-hidden="true"></span>
+          <span class="stage-corner br" aria-hidden="true"></span>
+          <canvas id="flow" aria-hidden="true"></canvas>
+          <div class="scene-tag">
+            <span>TEST SECTION / 01</span>
+            <strong>东江县域 · 风洞测试段</strong>
+          </div>
+          <span class="ai-tag">AI 概念场景 · 非实景</span>
+          <div class="telemetry" aria-label="2026 年前三季度公开快报数据">
+            <div class="metric">
+              <span class="metric-label">2026 前三季 GDP</span>
+              <span class="metric-val"><strong>721.1 亿</strong><em>+4.1%</em></span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">规上工业增加值</span>
+              <span class="metric-val"><strong>+8.9%</strong><em>Q1–Q3</em></span>
+            </div>
+            <div class="metric bad">
+              <span class="metric-label">前三季工业投资</span>
+              <span class="metric-val"><strong>−44.7%</strong><em>Q1–Q3</em></span>
+            </div>
+          </div>
+        </div>
+        <p class="stage-note">概念场景由 AI 生成，只负责空间、材质与光影，不代表真实卫星影像或真实界面；数字为 V11 既有公开快报口径。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="outputs" aria-labelledby="outputTitle">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">OUTPUT / 02</p>
+        <h2 id="outputTitle">03 个值得继续追问的结果</h2>
+      </div>
+      <p>风洞不替你做判断，只把下一步该核对的条件摆出来。</p>
+    </div>
+    <div class="output-list">
+      <a class="output-row" href="./reality.html">
+        <span class="out-no"><i>OUT</i>01</span>
+        <span class="out-main"><strong>钱，为什么还在涨？</strong><small>工业增长与投资回落同时出现</small></span>
+        <span class="out-tag">预期与现实</span>
+        <span class="out-arrow">深入看 ↗</span>
+      </a>
+      <a class="output-row" href="./plan.html">
+        <span class="out-no"><i>OUT</i>02</span>
+        <span class="out-main"><strong>哪一年，可能接不上？</strong><small>把时间节点放进路径压力测试</small></span>
+        <span class="out-tag">十五五规划</span>
+        <span class="out-arrow">深入看 ↗</span>
+      </a>
+      <a class="output-row" href="./region.html">
+        <span class="out-no"><i>OUT</i>03</span>
+        <span class="out-main"><strong>哪个镇，先出现变化？</strong><small>把县域变化落到镇街现场</small></span>
+        <span class="out-tag">区域联系</span>
+        <span class="out-arrow">深入看 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="source-band" aria-label="数据口径与视觉说明">
+    <div class="source-grid">
+      <div>
+        <h3>DATA / 数据口径</h3>
+        <p>数字取自 V11 既有公开快报口径：博罗县统计公报与南方+、惠州日报公开报道；2025 年为年度约数，2026 年为前三季度快报。决策使用前请核对发布机构原始口径。</p>
+      </div>
+      <div>
+        <h3>SAMPLE / 样稿边界</h3>
+        <p>本页是 V11 首屏视觉样稿，仅新增独立预览文件；未改动模型逻辑、参数、既有入口和 V11 其他页面。场景图为 AI 概念视觉，压力带与数值图表正式实装时由代码绘制。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <span>博罗产业风洞模拟器 · V11 首屏视觉样稿</span>
+    <a href="./about.html">项目介绍 ↗</a>
+    <a href="../index.html">返回入口 ↗</a>
+  </div>
+  <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">减少动态</button>
+</footer>
+
+<nav class="mobile-nav" aria-label="手机主导航">
+  <a href="./art-preview.html" aria-current="page"><em>01</em><b>风洞</b></a>
+  <a href="./holo.html"><em>02</em><b>关系</b></a>
+  <a href="./base-target.html"><em>03</em><b>基本盘</b></a>
+  <a href="./wind.html"><em>07</em><b>测试</b></a>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('windStage');
+  var canvas = document.getElementById('flow');
+  var toggle = document.getElementById('motionToggle');
+  var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduced = !!(reduceMq && reduceMq.matches);
+  var W = 0, H = 0, dpr = 1, raf = 0, t0 = 0;
+  var dots = [];
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+
+  function syncToggle() {
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', reduced ? 'true' : 'false');
+    toggle.textContent = reduced ? '恢复动态' : '减少动态';
+  }
+
+  function buildDots() {
+    dots.length = 0;
+    var count = W < 620 ? 26 : 44;
+    for (var i = 0; i < count; i++) {
+      dots.push({
+        lane: Math.random() * 5,
+        x: Math.random(),
+        speed: 0.00004 + Math.random() * 0.00007,
+        size: Math.random() < 0.25 ? 1.7 : 1.1,
+        kind: Math.random() < 0.12 ? 'gold' : (Math.random() < 0.2 ? 'white' : 'cyan'),
+        alpha: 0.24 + Math.random() * 0.56,
+        phase: Math.random() * 6.28
+      });
+    }
+  }
+
+  function yAt(lane, x, t, phase) {
+    return H * (0.27 + lane * 0.095)
+      + Math.sin(x * 5.2 + phase + t * 0.00022) * (6 + lane * 1.8)
+      + Math.sin(x * 11.4 - t * 0.00015) * 2;
+  }
+
+  function draw(t) {
+    if (!ctx || !W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+
+    // 五条风洞流线：低对比，避免盖住地形本体
+    ctx.lineWidth = 1;
+    for (var lane = 0; lane < 5; lane++) {
+      ctx.beginPath();
+      for (var i = 0; i <= 40; i++) {
+        var x = i / 40;
+        var y = yAt(lane, x, t, lane * 0.9);
+        if (i === 0) ctx.moveTo(x * W, y); else ctx.lineTo(x * W, y);
+      }
+      ctx.strokeStyle = 'rgba(127,212,255,.075)';
+      ctx.stroke();
+    }
+
+    // 粒子沿流线运动：只在画面中段显现，两端淡出
+    for (var j = 0; j < dots.length; j++) {
+      var p = dots[j];
+      var px = ((p.x + t * p.speed) % 1 + 1) % 1;
+      var py = yAt(p.lane, px, t, p.phase);
+      var edge = Math.sin(Math.PI * px);
+      var a = p.alpha * edge;
+      if (a <= 0.012) continue;
+      var rgb = p.kind === 'gold' ? '232,192,120' : (p.kind === 'white' ? '235,248,255' : '127,212,255');
+      var x2 = Math.max(0, px - 0.012);
+      var y2 = yAt(p.lane, x2, t, p.phase);
+      ctx.beginPath();
+      ctx.moveTo(x2 * W, y2);
+      ctx.lineTo(px * W, py);
+      ctx.lineWidth = p.size;
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (a * 0.62) + ')';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(px * W, py, p.size * 0.95, 0, 6.283);
+      ctx.fillStyle = 'rgba(' + rgb + ',' + a + ')';
+      ctx.fill();
+    }
+
+    // 缓慢扫过的测试段高光
+    var sweep = ((t * 0.00004) % 1) * 1.2 - 0.1;
+    var g = ctx.createLinearGradient((sweep - 0.1) * W, 0, (sweep + 0.1) * W, 0);
+    g.addColorStop(0, 'rgba(127,212,255,0)');
+    g.addColorStop(0.5, 'rgba(127,212,255,.06)');
+    g.addColorStop(1, 'rgba(127,212,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function resize() {
+    if (!stage || !ctx) return;
+    var r = stage.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildDots();
+    if (reduced) draw(0);
+  }
+
+  function loop(now) {
+    if (reduced) return;
+    draw(now - t0);
+    raf = requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  function start() {
+    stop();
+    if (!ctx) return;
+    if (reduced || (document.hidden && document.visibilityState === 'hidden')) {
+      draw(0);
+      return;
+    }
+    t0 = performance.now();
+    raf = requestAnimationFrame(loop);
+  }
+
+  if (toggle) {
+    syncToggle();
+    toggle.addEventListener('click', function () {
+      reduced = !reduced;
+      document.documentElement.setAttribute('data-motion', reduced ? 'reduce' : 'full');
+      syncToggle();
+      start();
+    });
+  }
+  if (reduceMq && reduceMq.addEventListener) {
+    reduceMq.addEventListener('change', function (e) {
+      if (!toggle || document.documentElement.getAttribute('data-motion') !== 'full') {
+        reduced = e.matches;
+        syncToggle();
+        start();
+      }
+    });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+  window.addEventListener('resize', function () {
+    resize();
+    if (reduced) draw(0);
+  }, { passive: true });
+
+  if (stage && ctx) {
+    resize();
+    start();
+  }
+})();
+</script>
+</body>
+</html>
