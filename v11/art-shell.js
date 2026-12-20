@@ -7,6 +7,16 @@
   var meta = doc.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', '#071421');
 
+  /* 东江县域风洞实验场为深色实验场皮肤：关闭远端浅色覆盖层，保留原始深色底与共享皮肤 */
+  var links = doc.querySelectorAll('link[rel="stylesheet"]');
+  for (var li = 0; li < links.length; li++) {
+    var href = links[li].getAttribute('href') || '';
+    if (/light-(v11|baseplan|capability)\.css/i.test(href)) {
+      links[li].disabled = true;
+      links[li].setAttribute('media', 'not all');
+    }
+  }
+
   var RULES = [
     [/博罗决策风洞模拟器/g, '博罗产业风洞模拟器'],
     [/博罗决策风洞/g, '博罗产业风洞'],

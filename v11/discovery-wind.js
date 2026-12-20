@@ -1,6 +1,11 @@
 /* 首页深色风洞主视觉：canvas 伪 3D（透视投影 + 绕轴微旋） */
 (function () {
-  const COLOR = {
+  const ART = document.documentElement.getAttribute('data-art') === 'v11';
+  const COLOR = ART ? {
+    bad:   'rgba(255,155,135,ALPHA)',
+    good:  'rgba(127,212,255,ALPHA)',
+    money: 'rgba(232,192,120,ALPHA)'
+  } : {
     bad:   'rgba(201,59,59,ALPHA)',
     good:  'rgba(10,132,255,ALPHA)',
     money: 'rgba(178,91,0,ALPHA)'
@@ -83,9 +88,15 @@
       ctx.clearRect(0, 0, W, H);
 
       const bg = ctx.createRadialGradient(W * 0.42, H * 0.46, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
-      bg.addColorStop(0, 'rgba(255,255,255,.88)');
-      bg.addColorStop(.5, 'rgba(255,255,255,.96)');
-      bg.addColorStop(1, '#ffffff');
+      if (ART) {
+        bg.addColorStop(0, 'rgba(12,35,52,.96)');
+        bg.addColorStop(.5, 'rgba(7,20,33,.98)');
+        bg.addColorStop(1, '#040c14');
+      } else {
+        bg.addColorStop(0, 'rgba(255,255,255,.88)');
+        bg.addColorStop(.5, 'rgba(255,255,255,.96)');
+        bg.addColorStop(1, '#ffffff');
+      }
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
       const A0 = { x: W * 0.13, y: H * 0.43 }, A1 = { x: W * 0.87, y: H * 0.53 };
@@ -106,7 +117,7 @@
         ctx.beginPath();
         ctx.moveTo(e.x - W * 0.5, e.y + e.ry * 1.65);
         ctx.lineTo(e.x + W * 0.5, e.y + e.ry * 1.65);
-        ctx.strokeStyle = 'rgba(10,132,255,' + Math.max(.015, .16 - k * .013) + ')';
+        ctx.strokeStyle = ART ? 'rgba(127,212,255,' + Math.max(.02, .17 - k * .013) + ')' : 'rgba(10,132,255,' + Math.max(.015, .16 - k * .013) + ')';
         ctx.stroke();
       }
       for (let g = -6; g <= 6; g++) {
@@ -118,7 +129,7 @@
           const px = e.x + off * (1 - k * .0) * .9, py = e.y + e.ry * 1.65 + off * .16;
           if (f) { ctx.moveTo(px, py); f = false; } else ctx.lineTo(px, py);
         }
-        ctx.strokeStyle = 'rgba(10,132,255,.07)'; ctx.stroke();
+        ctx.strokeStyle = ART ? 'rgba(127,212,255,.08)' : 'rgba(10,132,255,.07)'; ctx.stroke();
       }
 
       // 城市剪影
@@ -126,13 +137,13 @@
       for (let i = 0; i < 34; i++) {
         const bx = W * 0.03 + i * W * 0.029;
         const bh = (8 + (i * 41 % 30)) * (H / 420);
-        ctx.fillStyle = 'rgba(255,255,255,.92)';
+        ctx.fillStyle = ART ? 'rgba(12,36,53,.9)' : 'rgba(255,255,255,.92)';
         ctx.fillRect(bx, A1.y + R0 * 0.52, W * 0.023, bh + 30);
-        ctx.fillStyle = 'rgba(10,132,255,.10)';
+        ctx.fillStyle = ART ? 'rgba(127,212,255,.28)' : 'rgba(10,132,255,.10)';
         ctx.fillRect(bx + 2, A1.y + R0 * 0.52 + 6, 2, 2);
       }
       const fog = ctx.createLinearGradient(0, A1.y + R0 * 0.3, 0, H);
-      fog.addColorStop(0, 'rgba(246,247,249,0)'); fog.addColorStop(1, 'rgba(246,247,249,.9)');
+      fog.addColorStop(0, ART ? 'rgba(4,12,20,0)' : 'rgba(246,247,249,0)'); fog.addColorStop(1, ART ? 'rgba(4,12,20,.92)' : 'rgba(246,247,249,.9)');
       ctx.fillStyle = fog; ctx.fillRect(0, A1.y + R0 * 0.3, W, H);
       ctx.restore();
 
@@ -142,10 +153,10 @@
         const k = i / steps;
         const e = ell(k);
         ctx.beginPath(); ringPath(e);
-        ctx.fillStyle = 'rgba(10,132,255,.06)';
+        ctx.fillStyle = ART ? 'rgba(127,212,255,.07)' : 'rgba(10,132,255,.06)';
         ctx.fill();
         const al = k < .3 ? .9 : (k > .72 ? .45 : .66);
-        ctx.strokeStyle = 'rgba(10,132,255,' + Math.min(.85, al * .85) + ')';
+        ctx.strokeStyle = ART ? 'rgba(127,212,255,' + Math.min(.85, al * .85) + ')' : 'rgba(10,132,255,' + Math.min(.85, al * .85) + ')';
         ctx.lineWidth = k < .3 ? 1.8 : 1.15;
         ctx.stroke();
       }
@@ -160,23 +171,23 @@
           const py = e.y + Math.cos(a) * e.rx * Math.sin(e.rot) + Math.sin(a) * e.ry * Math.cos(e.rot);
           if (f) { ctx.moveTo(px, py); f = false; } else ctx.lineTo(px, py);
         }
-        ctx.strokeStyle = 'rgba(10,132,255,' + (ai % 2 ? .32 : .46) + ')';
+        ctx.strokeStyle = ART ? 'rgba(127,212,255,' + (ai % 2 ? .32 : .46) + ')' : 'rgba(10,132,255,' + (ai % 2 ? .32 : .46) + ')';
         ctx.lineWidth = 1;
         ctx.stroke();
       });
 
       // 喉部扇叶
       const th = ell(0.30);
-      ctx.strokeStyle = 'rgba(10,132,255,.9)'; ctx.lineWidth = 2.2;
+      ctx.strokeStyle = ART ? 'rgba(127,212,255,.9)' : 'rgba(10,132,255,.9)'; ctx.lineWidth = 2.2;
       for (let i = 0; i < 6; i++) {
         const a = i / 6 * Math.PI * 2 + t * 0.45;
         const px = th.x + Math.cos(a) * th.rx * 1.02, py = th.y + Math.sin(a) * th.ry * 1.02;
         ctx.beginPath(); ctx.moveTo(th.x, th.y); ctx.lineTo(px, py); ctx.stroke();
       }
-      ctx.fillStyle = '#12161c';
+      ctx.fillStyle = ART ? '#e8c078' : '#12161c';
       ctx.beginPath(); ctx.arc(th.x, th.y, 3.6, 0, 7); ctx.fill();
       const halo = ctx.createRadialGradient(th.x, th.y, 1, th.x, th.y, 26);
-      halo.addColorStop(0, 'rgba(10,132,255,.5)'); halo.addColorStop(1, 'rgba(10,132,255,0)');
+      halo.addColorStop(0, ART ? 'rgba(127,212,255,.5)' : 'rgba(10,132,255,.5)'); halo.addColorStop(1, ART ? 'rgba(127,212,255,0)' : 'rgba(10,132,255,0)');
       ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(th.x, th.y, 26, 0, 7); ctx.fill();
 
       // 粒子与文字同速向前，文字到喉部被吸入
@@ -190,7 +201,7 @@
         if (p.z > 1) p.z = 0;
         const e = ell(p.z);
         const px = e.x + p.u * e.rx * 1.05, py = e.y + p.v * e.ry * 1.05;
-        ctx.fillStyle = 'rgba(10,132,255,' + (.12 + p.z * .55) + ')';
+        ctx.fillStyle = ART ? 'rgba(127,212,255,' + (.12 + p.z * .55) + ')' : 'rgba(10,132,255,' + (.12 + p.z * .55) + ')';
         ctx.beginPath(); ctx.arc(px, py, 1.3 + p.z * 1.2, 0, 7); ctx.fill();
       });
 
@@ -228,7 +239,7 @@
         ctx.lineTo(cx - boxW / 2, top + radius);
         ctx.quadraticCurveTo(cx - boxW / 2, top, cx - boxW / 2 + radius, top);
         ctx.closePath();
-        ctx.fillStyle = 'rgba(255,255,255,' + (.94 * a).toFixed(2) + ')';
+        ctx.fillStyle = ART ? 'rgba(6,18,30,' + (.9 * a).toFixed(2) + ')' : 'rgba(255,255,255,' + (.94 * a).toFixed(2) + ')';
         ctx.fill();
         ctx.strokeStyle = w.c.replace('ALPHA', (.58 * a).toFixed(2));
         ctx.lineWidth = 1.15;
@@ -246,7 +257,7 @@
         if (w.t) {
           ctx.shadowBlur = 0;
           ctx.font = '650 ' + labelSize + 'px "PingFang SC","Microsoft YaHei",sans-serif';
-          ctx.fillStyle = 'rgba(95,103,115,' + (.96 * a).toFixed(2) + ')';
+          ctx.fillStyle = ART ? 'rgba(169,198,216,' + (.96 * a).toFixed(2) + ')' : 'rgba(95,103,115,' + (.96 * a).toFixed(2) + ')';
           ctx.fillText(w.t, cx, top + (compact ? 41 : 49), boxW - 20);
         }
         ctx.restore();
@@ -255,7 +266,7 @@
       // 出口辉光
       const out = ell(1);
       const glow = ctx.createRadialGradient(out.x, out.y, 4, out.x, out.y, out.rx * 1.5);
-      glow.addColorStop(0, 'rgba(10,132,255,.16)'); glow.addColorStop(1, 'rgba(10,132,255,0)');
+      glow.addColorStop(0, ART ? 'rgba(127,212,255,.18)' : 'rgba(10,132,255,.16)'); glow.addColorStop(1, ART ? 'rgba(127,212,255,0)' : 'rgba(10,132,255,0)');
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(out.x, out.y, out.rx * 1.5, 0, 7); ctx.fill();
 
       raf = requestAnimationFrame(frame);

@@ -751,3 +751,76 @@ html[data-page="industry-chain-projects-legacy"] .hero-stamp:before,html[data-pa
 html[data-page="future"] .impact-pair{background:linear-gradient(145deg,#081522,#07131f)!important;border:1px solid var(--art-line)!important;color:#dceef9!important;box-shadow:none!important}
 html[data-page="future"] .impact-pair :is(h1,h2,h3,h4,strong,b){color:#eaf6ff!important}
 html[data-page="future"] .impact-pair :is(p,span,small,li){color:#93adc0!important}
+
+/* ===== rebase 后远端新增组件补丁（深色皮肤） ===== */
+/* 02 现实页：前三季度实况 qs-facts 内联浅色块 */
+html[data-page="reality"] .qs-facts{background:radial-gradient(ellipse at 88% -10%,rgba(46,168,230,.16),transparent 55%),linear-gradient(135deg,#07121f 8%,#0b2233 62%,#07131f)!important;border:1px solid var(--art-line)!important;border-radius:16px!important;color:#dceef9!important;box-shadow:0 18px 44px rgba(0,0,0,.3)!important}
+html[data-page="reality"] .qs-head h2{color:#f0faff!important}
+html[data-page="reality"] .qs-badge{background:rgba(127,212,255,.12)!important;border:1px solid rgba(127,212,255,.28)!important;color:var(--art-cyan)!important}
+html[data-page="reality"] .qs-cell{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important;border-radius:11px!important}
+html[data-page="reality"] .qs-cell small{color:#8fb4c8!important}
+html[data-page="reality"] .qs-cell b{color:#eef8ff!important}
+html[data-page="reality"] .qs-cell b.up{color:var(--art-cyan)!important}
+html[data-page="reality"] .qs-cell b.down{color:var(--art-coral)!important}
+html[data-page="reality"] .qs-cell p{color:#90aec2!important}
+html[data-page="reality"] .qs-note{background:rgba(9,30,46,.72)!important;border:1px solid var(--art-line)!important;border-radius:10px!important;color:#a9c5d7!important}
+
+/* 04 产业链结构页：远端行业结构实验台（动态渲染组件） */
+html[data-page="industry-chain"] .sector-detail{background:radial-gradient(ellipse at 100% 0%,rgba(46,168,230,.18),transparent 46%),linear-gradient(150deg,#0a1c2b,#07131f 72%)!important;border:1px solid var(--art-line)!important;border-radius:15px!important;box-shadow:none!important;color:#dceef9!important}
+html[data-page="industry-chain"] .sector-detail:after{border-color:rgba(127,212,255,.08)!important;box-shadow:0 0 0 22px rgba(127,212,255,.025),0 0 0 48px rgba(127,212,255,.018)!important}
+html[data-page="industry-chain"] .sector-detail h3{color:#f0faff!important}
+html[data-page="industry-chain"] .sector-detail p{color:#90aec2!important}
+html[data-page="industry-chain"] .detail-kicker{color:var(--art-cyan)!important}
+html[data-page="industry-chain"] .detail-stat{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important;box-shadow:none!important}
+html[data-page="industry-chain"] .detail-stat strong{color:var(--art-cyan)!important}
+html[data-page="industry-chain"] .detail-stat span{color:#8fb4c8!important}
+html[data-page="industry-chain"] .detail-question{background:rgba(232,192,120,.08)!important;border-left:3px solid rgba(232,192,120,.6)!important;color:#e6cda4!important}
+html[data-page="industry-chain"] .detail-question b{color:#f0d9ae!important}
+html[data-page="industry-chain"] .viz-toolbar{background:linear-gradient(110deg,rgba(10,28,43,.9),rgba(7,19,31,.86))!important;border:1px solid var(--art-line)!important}
+html[data-page="industry-chain"] :is(.viz-toolbar label,.viz-toolbar span,.viz-toolbar small){color:#9db8c9!important}
+html[data-page="industry-chain"] .viz-year-toggle{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important}
+html[data-page="industry-chain"] .viz-year-toggle button{color:#8fb4c8!important}
+html[data-page="industry-chain"] .viz-year-toggle button.active{background:rgba(127,212,255,.16)!important;color:var(--art-cyan)!important;box-shadow:none!important}
+html[data-page="industry-chain"] .section-tag{background:rgba(7,20,32,.82)!important;border:1px solid var(--art-line)!important;color:#9db8c9!important}
+html[data-page="industry-chain"] .target-meter{background:rgba(127,212,255,.12)!important}
+html[data-page="industry-chain"] .target-meter.unknown{background:repeating-linear-gradient(90deg,rgba(127,212,255,.12) 0 8px,rgba(127,212,255,.04) 8px 14px)!important;border:1px dashed var(--art-line)!important}
+html[data-page="industry-chain"] .sector-bars{background:rgba(127,212,255,.09)!important}
+html[data-page="industry-chain"] .sector-bars .old{background:rgba(148,170,188,.34)!important}
+html[data-page="industry-chain"] .sector-row{background:transparent!important;border-color:transparent!important}
+html[data-page="industry-chain"] .sector-row:hover,html[data-page="industry-chain"] .sector-row.active,html[data-page="industry-chain"] .sector-row.linked-hover{background:linear-gradient(90deg,rgba(46,168,230,.16),rgba(7,19,31,.5))!important;border-color:var(--art-line)!important;box-shadow:inset 3px 0 var(--art-cyan)!important}
+html[data-page="industry-chain"] .sector-row :is(.sector-share,.sector-growth){color:#dceef9!important}
+html[data-page="industry-chain"] .stackbar{background:rgba(127,212,255,.1)!important}
+html[data-page="industry-chain"] .stack-legend>div{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important}
+html[data-page="industry-chain"] .stack-legend strong{color:#eef8ff!important}
+html[data-page="industry-chain"] .stack-legend span{color:#8fb4c8!important}
+html[data-page="industry-chain"] .cluster-strip>div{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important}
+html[data-page="industry-chain"] .cluster-strip strong{color:var(--art-cyan)!important}
+html[data-page="industry-chain"] .cluster-strip span{color:#c7e2f2!important}
+html[data-page="industry-chain"] .cluster-strip small{color:#8fb4c8!important}
+html[data-page="industry-chain"] .dual-track{background:linear-gradient(90deg,rgba(255,155,135,.26) 0 50%,rgba(127,212,255,.22) 50% 100%)!important}
+html[data-page="industry-chain"] .dual-track:after{background:rgba(238,248,255,.35)!important}
+html[data-page="industry-chain"] .peer-stack{background:rgba(127,212,255,.1)!important}
+html[data-page="industry-chain"] .peer-selected{background:linear-gradient(110deg,rgba(9,30,46,.86),rgba(3,11,19,.6))!important;border:1px solid var(--art-line)!important;color:#9db8c9!important}
+html[data-page="industry-chain"] .peer-selected strong{color:#eef8ff!important}
+html[data-page="industry-chain"] .bottom-nav{color:#7f9aae!important}
+html[data-page="industry-chain"] .bottom-nav a{background:rgba(7,20,32,.82)!important;border:1px solid var(--art-line)!important;color:#c7e2f2!important}
+html[data-page="industry-chain"] .bottom-nav a:hover{border-color:var(--art-cyan)!important;color:var(--art-cyan)!important}
+html[data-page="industry-chain"] .source-fold summary{background:transparent!important;color:#9db8c9!important}
+html[data-page="industry-chain"] .source-list a{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important;color:#c7e2f2!important}
+html[data-page="industry-chain"] .source-list a:hover{border-color:var(--art-cyan)!important;color:var(--art-cyan)!important}
+html[data-page="industry-chain"] .source-list small{color:#8fb4c8!important}
+
+/* 04 旧版产业链项目现场：新增浅色组件 */
+html[data-page="industry-chain-projects-legacy"] :is(.ly,.matrix-row-label,.viewbar){background:linear-gradient(145deg,#0a1c2b,#07131f)!important;border:1px solid var(--art-line)!important;color:#dceef9!important;box-shadow:none!important}
+html[data-page="industry-chain-projects-legacy"] :is(.ly,.matrix-row-label,.viewbar) :is(strong,b,h3,h4){color:#eef8ff!important}
+html[data-page="industry-chain-projects-legacy"] :is(.ly,.matrix-row-label,.viewbar) :is(p,span,small){color:#93adc0!important}
+html[data-page="industry-chain-projects-legacy"] :is(.status-row-track,.bar,.mini){background:rgba(127,212,255,.1)!important;border-color:var(--art-line)!important}
+html[data-page="industry-chain-projects-legacy"] .source-fold summary{background:transparent!important;color:#9db8c9!important}
+html[data-page="industry-chain-projects-legacy"] .source-fold{background:rgba(3,11,19,.6)!important;border-color:var(--art-line)!important}
+html[data-page="industry-chain-projects-legacy"] .source-list a{background:rgba(3,11,19,.6)!important;border:1px solid var(--art-line)!important;color:#c7e2f2!important}
+html[data-page="industry-chain-projects-legacy"] a.cur{background:rgba(255,155,135,.15)!important;border:1px solid rgba(255,155,135,.4)!important;color:#ffb4a4!important}
+html[data-page="industry-chain"] .target-card:before{background:rgba(46,168,230,.12)!important}
+html[data-page="industry-chain"] .target-card.output:before{background:rgba(127,212,255,.1)!important}
+html[data-page="industry-chain"] .target-card.firms:before{background:rgba(232,192,120,.12)!important}
+html[data-page="industry-chain-projects-legacy"] .det-fold{background:rgba(3,11,19,.6)!important;border-color:var(--art-line)!important}
+html[data-page="industry-chain-projects-legacy"] .det-fold summary{background:transparent!important;color:#b9dcef!important}
