@@ -1,9 +1,6 @@
 name: relationship-daily-audit
 
 on:
-  schedule:
-    # 09:30 China Standard Time (UTC+8)
-    - cron: "30 1 * * *"
   workflow_dispatch:
     inputs:
       check_source_urls:
