@@ -127,6 +127,23 @@ class TestParity(unittest.TestCase):
         r = M.simulate({"allocation": {"agri": 10, "ind": 85, "srv": 5}})
         self.assertEqual(r["criteria"][3]["state"], "警惕")
 
+    def test_warning_reachable_after_threshold_change(self):
+        """2026-12-29 张凌拍板改阈值后：四把尺子的“警惕”都必须可达（默认参数网格）。"""
+        seen = set()
+        for a1 in range(0, 101, 10):
+            for a2 in range(0, 101 - a1, 10):
+                a3 = 100 - a1 - a2
+                for ext in ("弱", "平", "强"):
+                    r = M.simulate({"allocation": {"agri": a1, "ind": a2, "srv": a3}, "ext": ext, "rho": 0.35})
+                    for c in r["criteria"]:
+                        if c["state"] == "警惕":
+                            seen.add(c["id"])
+        self.assertEqual(seen, {"engine", "base", "chain", "cost"})
+
+    def test_default_states_unchanged_after_threshold_change(self):
+        r = M.simulate()
+        self.assertEqual([c["state"] for c in r["criteria"]], ["高兴", "高兴", "好奇", "高兴"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

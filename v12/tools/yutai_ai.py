@@ -233,8 +233,16 @@ def cmd_draft(args: argparse.Namespace) -> int:
     req = load_json(Path(args.input)) if args.input else {}
     metrics = load_metrics()
     facts = load_facts()
-    task_id = req.get("task_id") or ("task-" + datetime.now(TZ).strftime("%Y%m%d-%H%M%S"))
     rt = Path(args.runtime)
+    if req.get("task_id"):
+        task_id = req["task_id"]
+    else:
+        # 秒级时间戳会撞车（同一秒连开两单）：加 4 位随机尾巴，目录已存在就重试
+        import secrets
+        while True:
+            task_id = "task-" + datetime.now(TZ).strftime("%Y%m%d-%H%M%S") + "-" + secrets.token_hex(2)
+            if not (rt / "outbox" / task_id).exists():
+                break
     box = rt / "outbox" / task_id
     box.mkdir(parents=True, exist_ok=True)
     ms = sha256_text(json.dumps(metrics, ensure_ascii=False, sort_keys=True))

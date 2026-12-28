@@ -226,19 +226,18 @@ def simulate(inputs: Optional[Dict[str, Any]] = None, params: Optional[Dict[str,
     g2_last = final["g"][1]
     g3_last = final["g"][2]
 
-    if g2_last < 0.03 or multiples[1] < 1.15:
-        c1 = ("警惕", "二产发动机接近熄火：2032 年二产增速 %.1f%%，绝对值仅为 2025 年的 %.2f 倍。此时三产占比哪怕上升，也属“被动升占比”。" % (g2_last * 100, multiples[1]))
-    elif g2_last >= 0.06 and multiples[1] >= 1.30:
+    # 阈值 2026-12-29 由张凌拍板改为“可达的相对判据”（原 <3% / <1.15 在默认参数下不可达，红队指出）
+    if g2_last < 0.055 or multiples[1] < 1.40:
+        c1 = ("警惕", "二产发动机偏弱：2032 年增速 %.1f%%、七年只有 %.2f 倍（低于 5.5%% 或不到四成）。此时三产占比若上升，要防“被动升占比”。" % (g2_last * 100, multiples[1]))
+    elif g2_last >= 0.075 and multiples[1] >= 1.60:
         c1 = ("高兴", "二产还在健康扩张：2032 年增速 %.1f%%，绝对值是 2025 年的 %.2f 倍。" % (g2_last * 100, multiples[1]))
     else:
         c1 = ("好奇", "二产增速不算低也不算强：2032 年 %.1f%%，绝对值是 2025 年的 %.2f 倍。要看这股劲是市场给的还是投入堆的。" % (g2_last * 100, multiples[1]))
 
-    if multiples[0] < 1.0:
-        c2 = ("警惕", "一产绝对值缩水到 2025 年的 %.2f 倍——占比怎么变都谈不上好。" % multiples[0])
-    elif gdp_cagr >= 0.06 and multiples[0] >= 1.20:
+    if gdp_cagr < 0.055 or multiples[0] < 1.35:
+        c2 = ("警惕", "总盘子年均 %.2f%%、一产绝对值是 2025 年的 %.2f 倍——跑不赢 2025 年实绩（5.5%%）或一产七年增不到三成五，家底和饭碗都紧。" % (gdp_cagr * 100, multiples[0]))
+    elif gdp_cagr >= 0.07 and multiples[0] >= 1.40:
         c2 = ("高兴", "总盘子年均 %.2f%%，一产绝对值是 2025 年的 %.2f 倍：蛋糕在变大，农业也没塌。" % (gdp_cagr * 100, multiples[0]))
-    elif gdp_cagr < 0.04:
-        c2 = ("警惕", "总盘子年均只有 %.2f%%，家底和饭碗都紧。" % (gdp_cagr * 100))
     else:
         c2 = ("好奇", "总盘子年均 %.2f%%，一产绝对值是 2025 年的 %.2f 倍——不算差，也没多宽裕。" % (gdp_cagr * 100, multiples[0]))
 

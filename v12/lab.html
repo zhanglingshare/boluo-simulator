@@ -92,10 +92,14 @@
         <li>“精度过高”（14.4%）——接受为展示问题：只显示一位小数并标“D 级情景”，不改成两位或三位。</li>
       </ul>
     </details>
-    <details class="fold" id="fold-redteam-3" style="margin-top:8px">
-      <summary>红队说对了、但改不改要张凌拍板：四态“警惕”在默认参数下不可达</summary>
-      <p class="note danger" style="margin-top:8px">网格穷举（a 取 0–100 每 5 点、ext 三档、ρ 三档，约 2 000 组）实测：二产末年增速下限 <b>4.25%</b>（判“发动机 警惕”要 &lt; 3%）、GDP 年均下限 <b>5.13%</b>（判“家底 警惕”要 &lt; 4%）、一产绝对值倍数下限 <b>×1.32</b>（要 &lt; 1.0）。结论：默认参数下“发动机”“家底”两把尺子只会出 高兴 / 好奇，出不了 警惕。</p>
-      <p class="hint">提议（未改）：把阈值改成相对判据，例如 发动机警惕 = 末年 g2 &lt; 4.5% 或 g2 &lt; b2 + 1pp；家底警惕 = GDP 年均 &lt; 5.0% 或一产倍数 &lt; 1.10。张凌拍板后走“修参底稿”改 <span class="mono">coord2032.py</span> → 重跑对拍 → 重截图验收。</p>
+    <details class="fold" id="fold-redteam-3" style="margin-top:8px" open>
+      <summary>红队说对了，已改（2026-12-29 张凌拍板）：四态“警惕”从不可达改为可达</summary>
+      <p class="note danger" style="margin-top:8px"><b>旧阈值的问题：</b>网格穷举（a 取 0–100 每 5 点、ext 三档、ρ 三档，2 079 组）实测，二产末年增速下限 <b>4.25%</b>（旧判据要 &lt; 3%）、GDP 年均下限 <b>5.13%</b>（要 &lt; 4%）、一产倍数下限 <b>×1.32</b>（要 &lt; 1.0）——“发动机”“家底”只会出 高兴 / 好奇。</p>
+      <div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>尺子</th><th>警惕（新）</th><th>高兴（新）</th><th>其余</th></tr></thead><tbody>
+        <tr><td>发动机</td><td class="small">末年 g2 &lt; 5.5% <b>或</b> 二产倍数 &lt; 1.40</td><td class="small">末年 g2 ≥ 7.5% <b>且</b> 二产倍数 ≥ 1.60</td><td>好奇</td></tr>
+        <tr><td>家底与饭碗</td><td class="small">GDP 年均 &lt; 5.5%（跑不赢 2025 实绩）<b>或</b> 一产倍数 &lt; 1.35</td><td class="small">GDP 年均 ≥ 7.0% <b>且</b> 一产倍数 ≥ 1.40</td><td>好奇</td></tr>
+      </tbody></table></div>
+      <p class="hint" style="margin-top:6px">改后同网格复算：发动机 警惕 138 组、家底 警惕 389 组、链条 警惕 405 组、投入代价 警惕 828 组（共 2 079 组）；默认盘结论不变（高兴 / 高兴 / 好奇 / 高兴，8.8 : 58.7 : 32.5）；极端盘 0/0/100 + 弱景气 四把尺全“警惕”。链条、投入代价两把尺子的阈值未动。</p>
     </details>
   </section>
 
@@ -104,6 +108,7 @@
       <h2>修参底稿 &amp; 内部核对备注 <span class="tag m">仅内网 · 蒙版</span></h2>
       <div class="small" style="color:var(--dim)">
         <p><b>修参流程（草稿，待确认）：</b>① 在 <span class="mono">params_2032.json</span> 改值 → ② 跑 <span class="mono">python3 v12/model/build_data.py</span> 重建快照 → ③ 跑 <span class="mono">python3 v12/tests/test_coord2032.py</span> 对拍 → ④ 在本页“修参底稿”登记：参数 / 旧值 / 新值 / 依据 / 影响 / 确认人 → ⑤ 重新截图验收。</p>
+        <p><b>修参记录（2026-12-29，确认人：张凌）：</b><span class="mono">criteria_thresholds</span> · 旧：发动机 警惕 g2&lt;3% 或 倍数&lt;1.15；高兴 g2≥6% 且 倍数≥1.30 ／ 家底 警惕 倍数&lt;1.0 或 CAGR&lt;4%；高兴 CAGR≥6% 且 倍数≥1.20 · 新：见上方“外部红队复核”表 · 依据：2 079 组网格穷举证旧阈值不可达，新阈值以 2025 实绩 5.5% 和 b2=5% 作相对锚 · 影响：默认盘四态不变，极端盘可出现四尺全警惕 · 已同步 Python 与 JS，对拍通过。</p>
         <p><b>内部核对备注：</b>待填（内网生产线回填）。</p>
       </div>
     </div>
