@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>v12 交互验收</title><style>iframe{width:1280px;height:900px;border:0}</style></head>
+<body>
+<iframe id="f"></iframe>
+<pre id="out" hidden style="display:none"></pre>
+<script>
+(function () {
+  var f = document.getElementById('f');
+  var out = [];
+  function report() { document.getElementById('out').textContent = JSON.stringify(out); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function runTunnel(d, w) {
+    var V12 = w.V12;
+    out.push({ step: 'tunnel.default', locked: d.body.classList.contains('locked'), struct: d.getElementById('st-struct').textContent, hash: w.location.hash });
+    var sl = d.getElementById('sl-agri');
+    sl.value = 60; sl.dispatchEvent(new w.Event('input', { bubbles: true }));
+    return sleep(400).then(function () {
+      var vals = ['v-agri', 'v-ind', 'v-srv'].map(function (id) { return Number(d.getElementById(id).textContent); });
+      out.push({ step: 'tunnel.slider60', vals: vals, total: vals[0] + vals[1] + vals[2], struct: d.getElementById('st-struct').textContent, hash: w.location.hash });
+      // 选 强 景气
+      d.querySelector('#seg-ext button[data-v="强"]').click();
+      d.querySelector('#seg-rho button[data-v="0.75"]').click();
+      return sleep(400);
+    }).then(function () {
+      out.push({ step: 'tunnel.extStrongRhoHigh', struct: d.getElementById('st-struct').textContent, cagr: d.getElementById('st-cagr').textContent });
+      return V12.unlock('wrong-pass');
+    }).then(function (bad) {
+      out.push({ step: 'gate.badPw', ok: bad, locked: d.body.classList.contains('locked') });
+      return V12.unlock('zl888888');
+    }).then(function (good) {
+      out.push({ step: 'gate.goodPw', ok: good, locked: d.body.classList.contains('locked'), gateBtn: d.getElementById('gate-btn').textContent });
+      d.getElementById('btn-present').click();
+      out.push({ step: 'present.on', cls: d.body.className });
+      d.getElementById('btn-present').click();
+      out.push({ step: 'present.off', cls: d.body.className });
+      d.getElementById('btn-reset').click();
+      return sleep(300);
+    }).then(function () {
+      out.push({ step: 'tunnel.reset', struct: d.getElementById('st-struct').textContent, vals: ['v-agri', 'v-ind', 'v-srv'].map(function (id) { return d.getElementById(id).textContent; }).join('/'), hash: w.location.hash });
+      // 结果卡 canvas 尺寸
+      var card = d.createElement('canvas'); void card;
+      out.push({ step: 'tunnel.det', det: d.getElementById('det-line').textContent.slice(0, 40) });
+    });
+  }
+
+  function runDuel(d, w) {
+    var V12 = w.V12;
+    out.push({ step: 'duel.default', scan: d.getElementById('scan-note').textContent.slice(0, 60), structA: d.querySelector('#a-state .small').textContent.slice(0, 30) });
+    d.querySelector('#a-presets button[data-p="srv"]').click();
+    return sleep(200).then(function () {
+      out.push({ step: 'duel.aPresetSrv', aAlloc: d.getElementById('a-alloc').textContent.slice(0, 40) });
+      d.querySelector('#ruler button[data-r="jobs"]').click();
+      return sleep(150);
+    }).then(function () {
+      out.push({ step: 'duel.jobs', chartHidden: d.getElementById('duel-chart-wrap').style.display === 'none', gapShown: d.getElementById('jobs-gap').style.display !== 'none' });
+      d.querySelector('#ruler button[data-r="ts"]').click();
+      return sleep(200);
+    }).then(function () {
+      out.push({ step: 'duel.ts', gapHiddenAgain: d.getElementById('jobs-gap').style.display === 'none' });
+      d.querySelector('#blind-btns button[data-c="能"]').click();
+      return sleep(150);
+    }).then(function () {
+      out.push({ step: 'duel.blind', state: d.getElementById('blind-state').textContent.slice(0, 70) });
+      return V12.unlock('zl888888');
+    }).then(function () {
+      out.push({ step: 'duel.unlocked', locked: d.body.classList.contains('locked') });
+      try { w.localStorage.removeItem('v12_blind_2026'); } catch (e) {}
+    });
+  }
+
+  function load(page) {
+    return new Promise(function (res) {
+      f.addEventListener('load', function h() { f.removeEventListener('load', h); res(); });
+      f.src = '../' + page;
+    });
+  }
+
+  load('tunnel.html').then(function () { return sleep(1500); }).then(function () {
+    return runTunnel(f.contentDocument, f.contentWindow);
+  }).then(function () {
+    return load('duel.html');
+  }).then(function () { return sleep(1500); }).then(function () {
+    return runDuel(f.contentDocument, f.contentWindow);
+  }).then(function () {
+    report();
+  }).catch(function (e) {
+    out.push({ step: 'FATAL', err: String(e && e.stack || e) });
+    report();
+  });
+})();
+</script>
+</body>
+</html>

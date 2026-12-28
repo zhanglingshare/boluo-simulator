@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>01 结论 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">01 · 结论</div>
+    <h1>2032 这笔协同账，今天怎么看</h1>
+    <p class="lede">先给判断，再给一个数，然后放你自己去 03 风洞拧。这里只做正推，不算“达标概率”。</p>
+  </div>
+
+  <section class="panel" id="verdict">
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:2 1 420px">
+        <div class="stat-label">一句话判断（默认盘：农业 20 / 工业 45 / 三产 35，外平、ρ中）</div>
+        <div id="headline" class="mid" style="font-size:21px;line-height:1.5;margin:6px 0 10px">加载中…</div>
+        <div id="overall" class="small"></div>
+      </div>
+      <div style="flex:1 1 240px">
+        <div class="stat-label">三产年均增长里，工业传导贡献的份额</div>
+        <div class="big color-cyan num" id="core-gap">--</div>
+        <div class="small" id="core-gap-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>三产份额轨迹 vs 1:5:4 参照虚线 <span class="tag d">【模】D 级设定</span></h2>
+      <div id="chart-share" class="chart"></div>
+      <p class="hint">实线 = 模型路径；淡色带 = 参数小幅抖动 P10–P90（不是置信区间）；虚线 10 / 50 / 40 = 1:5:4 的结构愿望，仅作参照，不是目标，也不计算达标概率。</p>
+    </section>
+
+    <section class="panel">
+      <h2>今天的三张体检灯</h2>
+      <div class="grid-3" id="lamps"></div>
+      <p class="hint">只给四态（高兴 / 警惕 / 好奇 / 不知道），不打综合分、不排名。</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="tunnel.html">去 03 风洞 拧 100 点 →</a>
+        <a class="btn ghost" href="duel.html">去 04 对撞 看 A/B 翻转</a>
+        <a class="btn ghost" href="facts.html">先看 02 家底</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tight flat" id="blind-bar">
+    <span class="small">2026 规上工业“9% 以上”盲测：</span><b id="blind-status">读取中…</b>
+    <a href="duel.html#blind" style="margin-left:8px;font-size:13px">去 04 页密封你的判断 →</a>
+    <span class="hint" style="display:block;margin-top:4px">本地/课堂模式：不联网计票，不显示人数；密封后到 2026 年报公布再揭晓。</span>
+  </section>
+
+  <section class="panel gated-block" id="internal-01">
+    <div class="gated-inner">
+      <h2>内网研判 <span class="tag m">仅内网 · 蒙版</span></h2>
+      <div id="internal-text" class="small" style="color:var(--dim)">内网研判待回填（蒙版位）。</div>
+      <p class="hint" id="snapshot-line"></p>
+    </div>
+    <div class="gated-lock"><div><b>🔒 内部研判区 · 需密码</b><span>点这里输入密码解锁</span></div></div>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/metrics_default.js"></script>
+<script src="assets/coord2032.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="assets/v12.js"></script>
+<script src="assets/page-index.js"></script>
+</body>
+</html>

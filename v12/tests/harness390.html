@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>390 视口验收壳</title>
+<style>html,body{margin:0;padding:0;background:#000}iframe{width:390px;height:844px;border:0;display:block}</style></head>
+<body>
+<iframe id="f" src=""></iframe>
+<pre id="out" hidden style="display:none"></pre>
+<script>
+  var q = location.search.replace(/^\?/, '');
+  var p = 'index.html';
+  q.split('&').forEach(function (kv) { var a = kv.split('='); if (a[0] === 'p' && a[1]) p = decodeURIComponent(a[1]); });
+  var f = document.getElementById('f');
+  f.src = '../' + p;
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var d = f.contentDocument;
+        var diag = d.getElementById('overflow-diag');
+        var err = d.getElementById('js-errors');
+        var head = d.getElementById('headline');
+        var st = d.getElementById('st-struct');
+        var doc = d.documentElement;
+        document.getElementById('out').textContent = JSON.stringify({
+          page: p, innerWidth: f.contentWindow.innerWidth, innerHeight: f.contentWindow.innerHeight,
+          clientWidth: doc.clientWidth, scrollWidth: doc.scrollWidth, scrollHeight: doc.scrollHeight,
+          diag: diag ? JSON.parse(diag.textContent || '{}') : null,
+          errors: err ? err.textContent : 'NO_ELEMENT',
+          headline: head ? head.textContent : null, struct: st ? st.textContent : null
+        });
+      } catch (e) {
+        document.getElementById('out').textContent = JSON.stringify({ page: p, err: String(e) });
+      }
+    }, 2000);
+  });
+</script>
+</body>
+</html>

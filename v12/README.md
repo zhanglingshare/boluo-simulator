@@ -1,0 +1,105 @@
+# 博罗 2032 三次产业协同账本 · v12
+
+> 博罗决策模拟器 v12：一个“正推、透明、可核对”的三次产业协同模拟器。
+> **1:5:4 只是 2032 年的结构愿望，只画虚线；不进目标函数、不作约束、不做反解、不算达标概率。**
+> 本目录独立于 `v11/`、`lab-2032/`；不修改凌哥工作台、不 push、不调用付费模型。
+
+## 1. 打开方式（离线可用）
+
+- 直接双击 `v12/index.html`（`file://` 打开；数据用 `data/*.js` 包装，不依赖 fetch，不需要联网）。
+- 或 `python3 -m http.server 8080` 后访问 `http://localhost:8080/v12/`。
+- 图表只用本目录 `vendor/echarts.min.js`（5.4.3，复制自 `legacy/2026-10-11/lib/`）。
+- 密码门：右上角输入 **`zl888888`** 解锁“内网研判 / 专家直锁 / 课堂汇总底稿 / 修参底稿”等蒙版区；解锁状态记在 `localStorage/sessionStorage`。密码门只防误看，不构成安全边界；真实机密不进公开仓库。
+
+## 2. 六页地图
+
+| 页 | 文件 | 放什么 | 不放什么 |
+|---|---|---|---|
+| 01 结论 | `index.html` | 一句话判断（≤40 字）+ 总体四态 + 1 个核心差距数（三产增长里工业传导份额）+ 三产份额轨迹带（对照 10/50/40 虚线）+ 三张体检灯（增速差 / 二产失速 / 一产缩水）+ 2026 规上工业 9% 盲测窄条 | 达标概率大数（41.4% 已撤）、公式、排名、KPI 墙 |
+| 02 事实 | `facts.html` | 2025 起点结构柱、2026 前三季三业增速温差、2026 1-10 月区块、两本账分块、惠州(5.2:53.2:41.6)/广东(4.0:37.7:58.3)同口径参照、三条口径提醒、关键条目表 | 任何 2032 预测 |
+| 03 风洞 | `tunnel.html` | **100 点推动力分配盘**（恒和 100）+ 外部景气（弱/平/强）+ 协同转化率 ρ（低/中/高）；高级抽屉默认关（专家直锁增速，蒙版）；份额轨迹带（P10–P90）+ 绝对值倍数 + 三产增长来源分解 + 四判据四态 + 一个“不知道”；复制可复现链接 / 结果卡 PNG / 投屏模式；同种子两次复算一致 | 三个直接增速滑块；“距 1:5:4 还差多少” |
+| 04 对撞 | `duel.html` | A/B 两套盘（工业优先 / 三产补短板 / 均衡协同预设）；三把尺子（GDP 年均 / 一产绝对值倍数 / 三产传导份额）+ 就业收入→“不知道”；外×ρ 3×3 翻转扫描；链接对比；本地盲测（本地/课堂模式，未联网计票） | 排名、对赌/押注、人数统计 |
+| 05 证据 | `evidence.html` | 数据血统表（编号/指标/值/期/发布日/口径/状态/分级/原文/核验日 + 引文）、版本与指纹、缺口 null 清单、两本公开账（2026 盲测密封 / 2032 路径核对 0 条）、导出 JSON/CSV、产线五硬指标（n=0 全 null） | 内网草稿原文 |
+| 06 模型室 | `lab.html` | 主公式 + 两条口径（传导份额=增速口径、滞后超额=0 初始化）、折叠《反例警示》、参数表、同种子复算 + Python 对拍、回测区（样本不足）、方法边界、**外部红队复核（认账 6 / 不认账 3 / 待拍板 1）** | 理论名词墙、L1–L4 架构图、演示跑数 |
+
+## 3. 模型（`model/coord2032.py` 单一算法来源；`assets/coord2032.js` 逐位对拍）
+
+- 基数：2025 年 107.44 / 549.01 / 349.00 亿元（A 级快报）；T = 2026…2032 共 7 年。
+- 公式：
+  - `g1 = b1 + η1·a1`
+  - `g2 = ext·(b2 + η2·a2 + σ12·a1·ρ/ρ0 − drag_t)`
+  - `g3 = ext·(b3 + η3·a3 + σ13·a1·ρ/ρ0) + λ·(ρ/ρ0)·Σ_{k=1..3} w_k·max(0, g2_{t−k} − b2)`
+  - `drag_t = min(2.0pp, 0.05pp·max(0, 0.6·a2 − a3))`（t ≥ 2），上限 8% / 15% / 20%
+  - `a1+a2+a3 = 100` 是唯一硬约束。
+- 默认参数（全 D 级）：b = 4.0 / 5.0 / 2.5%；η = 0.05 / 0.08 / 0.08 pp/点；σ12 = 0.02、σ13 = 0.03 pp/点；λ = 0.35；w = 0.30 / 0.35 / 0.35；ρ0 = 0.55（低 0.35 / 中 0.55 / 高 0.75）；ext = 0.85 / 1.00 / 1.12。
+- 默认盘（20/45/35 · 外平 · ρ中）结果：**2032 结构 8.8 : 58.7 : 32.5，GDP 1711 亿元、年均 7.89%，倍数 1.41 / 1.83 / 1.59，传导份额 14.4%**；四态 = 发动机 高兴 / 家底 高兴 / 链条 好奇 / 投入代价 高兴；就业收入 = 不知道。
+- 四判据阈值见 `model/coord2032.py` 的 `simulate()`；参数与阈值如要改，必须走 06 页“修参底稿”并经张凌确认（`yutai_ai.py` 的 schema 闸会拦 `candidate_changes` 非空）。
+
+## 4. 数据（`data/`）
+
+- `facts.json`：**45 条 A 级记录**（2025 公报 / 1-12 月简析 / 2026 政府工作报告 / 惠州日报转载 / 2026 前三季度 / 2026 1-10 月官网简析与月报 / 惠州 2025 公报 / 广东 2025 公报）+ 1 条参照项 T001（1:5:4，C/D 级、无官方出处）+ 5 条 null 缺口（M001 就业、M002 投入产出表、M003 平减指数、M004 1:5:4 出处、M006 镇街明细）。
+- `target_scenario.json`：1:5:4 参照情景（`constraint=false, objective=false`）。
+- `params_2032.json`：D 级参数；`metrics_default.json`：默认盘快照；`meta.json`：版本与 SHA-256 指纹；`ledger_summary.json`：产线五硬指标（n=0）。
+- `*.js` 为同源生成包装（`window.V12_FACTS = …`），供 `file://` 页面直接加载；**不要手改**。
+- 重新生成：`python3 v12/model/build_data.py`（在 `v12/model/` 下运行亦可）。
+
+## 5. 宇泰内网 AI 生产线 CLI（`tools/yutai_ai.py`，纯标准库）
+
+```bash
+cd v12
+python3 tools/yutai_ai.py health
+python3 tools/yutai_ai.py retrieve --corpus public_only --query "规上工业 增加值" --topk 3
+python3 tools/yutai_ai.py draft --template yanpan_public --out /tmp/draft.json      # 生成 outbox/<task_id>/{request.json,prompt.md}
+python3 tools/yutai_ai.py pack <task_id>                                            # 打印可粘贴文本
+python3 tools/yutai_ai.py receive <task_id> --from reply.txt                        # 先过三道代码硬闸，再落 inbox/<task_id>/result.json
+python3 tools/yutai_ai.py verify --draft /tmp/draft.json --semantic semantic.json --out verify.json
+python3 tools/yutai_ai.py ledger-stats --out ledger_summary.json
+```
+
+- 永久 `--corpus public_only`：传 `yutai-docs` 直接返回 `拒绝`。私有产线只在内网闭环。
+- **三道代码硬闸**（不靠 LLM）：① 数字白名单（出现 metrics/facts 之外的数，如 `38.6%`，拒收；0–100 整数为刻度白名单）；② 证据 ID 白名单（`doc-999#p9` / `F999` 拒收）；③ Schema / 越权 / 违禁词（`candidate_changes` 非空、`auto_apply`、押注/对赌/对答案/排名/达标率/综合分/设计者 → 拒收）。
+- 通过后 `verify.json` 里 `code_gate` 与 `semantic_gate` 分开记，`auto_rewrite` 永远 `false`。
+- 五硬指标：证据覆盖率、数字一致率、未确认项数量、复核拦截率、人工改动率；无真实运行样本时一律 `null`（n=0）。
+- 后端：`--backend outbox`（默认）；`gateway` 等 HCY02 开放 text 通道后再接，本仓库不含密钥。
+
+## 6. 测试与验收
+
+```bash
+cd v12
+python3 tests/test_coord2032.py          # Python↔JS 逐位对拍（7 情景）+ 模型不变量（9 用例）
+python3 tools/tests/test_yutai_ai.py     # 产线 CLI：3 个坏草稿被拦 + 好草稿通过 + ledger-stats（8 用例）
+python3 tests/acceptance.py              # Chrome headless 六页 DOM 检查 + 1440/390 双视口截图 → reports/acceptance.md
+# 交互验收（滑块守恒/密码门/投屏/重置/预设/盲测）：Chrome headless 打开 tests/interaction.html 看 #out
+```
+
+- 最近结果：模型对拍 7 情景 `max|Δ| < 1e-9`（实际 0）；CLI 8/8；六页 DOM 全 ✓；390 真视口（iframe 壳）scrollWidth=390 无溢出；截图在 `reports/shots/`。
+- Chrome 在 macOS 上窗口最小宽度是 500px，所以 390 档用 `tests/harness390.html`（iframe 宽 390）+ 裁剪实现。
+
+## 7. 目录
+
+```
+v12/
+├── index.html facts.html tunnel.html duel.html evidence.html lab.html
+├── assets/  v12.css v12.js coord2032.js page-*.js
+├── vendor/  echarts.min.js
+├── data/    facts.json/js target_scenario.json/js params_2032.json/js metrics_default.json/js meta.json/js ledger_summary.json/js
+├── model/   coord2032.py build_data.py
+├── tools/   yutai_ai.py  tests/test_yutai_ai.py  _runtime/(gitignore)
+├── tests/   test_coord2032.py acceptance.py harness390.html interaction.html
+└── reports/ acceptance.md volc_redteam.json(+py) volc_triage.md shots/*.png
+```
+
+## 8. 火山免费链红队复核（2026-12-29）
+
+- 脚本 `reports/volc_redteam.py`，免费文本通道，**0 付费**；结论“可信度低”（D 级情景，不是可发布估计）。
+- 逐条处置见 `reports/volc_triage.md`；06 模型室页内也摊开（认账 6 条 / 不认账 3 条 / 待拍板 1 条：四态“警惕”不可达）。
+
+## 9. 未做 / 待张凌拍板
+
+- 是否 `git push` 到 GitHub（本地分支 `feat/v12-coordination` 已本地提交，未推送，等确认）。
+- 四态“警惕”在默认参数下不可达（红队指出、已复核）：是否改阈值（提议 发动机警惕 g2<4.5% 或 g2<b2+1pp；家底警惕 CAGR<5% 或 一产倍数<1.10）——未改，等张凌拍板。
+- 是否把本站在凌哥工作台加挂载点（`v42/index.html` “区域决策模拟器”链接、`yanpan.html` 外部研判卡）——会先给 diff。
+- ~~惠州 / 广东 2025 同口径参照、2026 年 1-10 月官网原文~~ 已核到并进 A 级账本（F037–F045，见 `reports/volc_triage.md` 第四节）。
+- “1:5:4”官方出处仍未找到 → 按 C/D 级参照情景处理。
+- `yutai_ai.py gateway` 后端待 HCY02 开放 `text` 通道。
+- W-02（41.4%）的重建脚本仍是待办，但不进 v12 六页结论。

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>06 模型室 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">06 · 模型室</div>
+    <h1>公式、参数、边界，全部摊开</h1>
+    <p class="lede">模型只用四则运算和滞后加权；参数全是 D 级设定，逐条写失效条件。1:5:4 只出现在一条参照虚线上。</p>
+  </div>
+
+  <section class="panel">
+    <h2>主公式（正推） <span class="tag d">【模】</span></h2>
+    <div class="mono" style="font-size:14.5px;line-height:2.1;background:#0a1220;padding:14px 16px;border-radius:12px;border:1px solid var(--line);overflow-x:auto">
+      <div>s_i(T) = s_i(0) · (1 + g_i)^T &nbsp;÷&nbsp; Σ_j s_j(0) · (1 + g_j)^T &nbsp;&nbsp;&nbsp;&nbsp;(i, j = 一产, 二产, 三产; T = 2026…2032)</div>
+      <div style="color:var(--dim);margin-top:6px">g1 = b1 + η1 · a1</div>
+      <div style="color:var(--dim)">g2 = ext · ( b2 + η2 · a2 + σ12 · a1 · ρ/ρ0 − drag_t )</div>
+      <div style="color:var(--dim)">g3 = ext · ( b3 + η3 · a3 + σ13 · a1 · ρ/ρ0 ) + λ · (ρ/ρ0) · Σ<sub>k=1..3</sub> w_k · max(0, g2<sub>t−k</sub> − b2)</div>
+      <div style="color:var(--dim)">drag_t = min(2.0pp, 0.05pp · max(0, 0.6·a2 − a3)) &nbsp;(t ≥ 2)，否则 0；&nbsp; g_i 再受上限截断（8% / 15% / 20%）</div>
+    </div>
+    <p class="hint">a1+a2+a3 = 100 是唯一硬约束；约束里没有 1:5:4。<br>
+    口径两条：① 传导份额 = 三产年均增速里 λ·(ρ/ρ0)·Σw·max(0, g2−b2) 这一项所占的比重（<b>增速口径</b>），不是“增加值增量里由工业传导解释的反事实份额”；② 滞后项需要 2023–2025 的二产超额历史，前三年无同口径数，按 <b>超额 = 0</b> 初始化（2026 行无传导，2027 起逐年接上）。</p>
+    <details class="fold" style="margin-top:8px" id="fold-154">
+      <summary>反例警示：如果把结构愿望当成硬命令，会逼出什么畸形增长？</summary>
+      <div class="tbl-wrap" style="margin-top:8px"><table class="tbl" id="tbl-154" style="min-width:640px"></table></div>
+      <p class="note danger">这不是建议，是反面教材（古德哈特陷阱）：若硬要 7 年后精确落在 10:50:40，给定二产年均增速，三产得比二产年均多跑约 3.34 个百分点、一产也得跟着抬；二产越强，“凑结构”要求的增速越离谱（三产 8.9%→12.6%）。所以 1:5:4 只做参照虚线，不进目标函数、不做约束。</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>参数表 <span class="tag d">全部 D 级 · 模型设定，非实证估计</span></h2>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-params" style="min-width:880px"></table></div>
+    <p class="hint">任何修改都要在下方“修参底稿”记一笔并经张凌确认；页面参数表与 data/params_2032.json 同源。结构参照线 10:50:40 仅作虚线，不列为参数。</p>
+  </section>
+
+  <section class="panel">
+    <h2>同种子复算 + Python 快照对拍</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="btn" id="btn-recompute" type="button">同种子复算（两次哈希比对）</button>
+    </div>
+    <div id="recompute-out" class="small mono" style="white-space:pre-wrap;color:var(--dim)">点按钮：用默认盘（20/45/35 · 外平 · ρ中 · seed 20261229）连跑两次，比对规范化 JSON 的哈希；再与 Python 生成的 metrics_default.json 的 final 核心数字对拍。</div>
+  </section>
+
+  <section class="panel">
+    <h2>回测（校准）区</h2>
+    <div class="row">
+      <div class="crit" style="flex:1 1 340px">
+        <div class="crit-head"><span class="crit-name">样本不足，暂不评估校准</span><span class="chip unknown">不知道</span></div>
+        <div class="crit-text">起点只有 2025 一个年度（公报快报）+ 2026 前三季度（初步核算累计）。7 年预测无法在 1–2 个点上谈“校准”；等 2026 年报出来，可做第一个“1 年样本外”核对（2026 实绩 vs 模型 2026 行）。</div>
+      </div>
+      <div class="crit" style="flex:1 1 340px">
+        <div class="crit-head"><span class="crit-name">现在能做的核对</span><span class="chip curious">好奇</span></div>
+        <div class="crit-text">只做“账本对账”：A 级来源核对、口径核对（现价 vs 不变价）、版本指纹核对；不做“模型准不准”的结论。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>方法边界：为什么不用这三样</h2>
+    <div class="grid-3">
+      <div class="crit"><div class="crit-head"><span class="crit-name">DSGE / CGE</span></div><div class="crit-text">县级没有投入产出表、没有部门级价格与工资弹性。硬套会造出“精确的假系数”——不如老实用 D 级设定 + 明说不是预测。</div></div>
+      <div class="crit"><div class="crit-head"><span class="crit-name">LSTM 等时序黑箱</span></div><div class="crit-text">起点只有 1 个年度结构 + 3 个季度，7 年要外推；数据量不足，且黑箱无法让人核对“为什么”。</div></div>
+      <div class="crit"><div class="crit-head"><span class="crit-name">DID / 因果识别</span></div><div class="crit-text">没有政策试点与对照组的干净识别条件；县级政策同时作用于所有镇街，无法构造可信反事实。</div></div>
+    </div>
+    <p class="hint">我们的选择：可核对、可复算、可质疑的正推模型；给条件与区间，不给“达标概率”。</p>
+  </section>
+
+  <section class="panel" id="redteam">
+    <h2>外部红队复核 <span class="tag d">火山引擎·免费链 · 0 付费 · 2026-12-29</span></h2>
+    <p class="hint">把模型与默认盘结果交给火山方舟免费文本通道做了一次“找茬”：总评“<b>可信度低</b>”——意思是“D 级设定的情景推演，不是可发布级估计”。下面是我们<b>认账</b>与<b>不认账</b>的逐条。</p>
+    <details class="fold" id="fold-redteam" open>
+      <summary>认账的 6 条（已写进模型边界，不改数）</summary>
+      <ol class="small" style="line-height:1.9;margin:8px 0 0 18px">
+        <li><b>价格口径是混的。</b>基数是 2025 现价总量，增速是不变价；模型把不变价增速直接复利在现价基数上，没扣三业平减指数。所以结构变化只能读作“不变价简化口径下的情景”，不能当名义结构预测。</li>
+        <li><b>100 点不是钱。</b>是注意力/要素配置的示意刻度，不能换算成财政资金（亿元）；七年按同一盘固定，不分年调整。</li>
+        <li><b>14.4% 是增速口径占比。</b>定义见上方主公式；不是反事实分解。页面只保留一位小数，并标 D 级设定下的情景值。</li>
+        <li><b>滞后初始化是假设。</b>2023–2025 无同口径超额数，按超额=0 起算。若把 2025 年实际超额（二产 +6.9% 对 b2 5.0%，约 1.9pp）放进历史，传导份额会比 14.4% 更高。</li>
+        <li><b>ext 不直接乘 λ 项。</b>ext 通过二产超额进入滞后传导；若同乘，弱景气年份三产会被两次压低。这是设定选择，已写进公式。</li>
+        <li><b>全部参数 D 级、未校准、无回测。</b>输出只叫“本模型假设下的情景”，不叫预测、不叫政策评分、也不代表真实就业或产业链韧性。</li>
+      </ol>
+    </details>
+    <details class="fold" id="fold-redteam-2" style="margin-top:8px">
+      <summary>不认账 / 已回应的 3 条</summary>
+      <ul class="small" style="line-height:1.9;margin:8px 0 0 18px">
+        <li>“1:5:4 被隐式优化”——模型没有目标函数，四态阈值也不看 1:5:4；可逐条复算。</li>
+        <li>“只有单向关联是缺陷”——是刻意选择：县级没有投入产出表，宁可写明只有这三条链，也不造伪系数。</li>
+        <li>“精度过高”（14.4%）——接受为展示问题：只显示一位小数并标“D 级情景”，不改成两位或三位。</li>
+      </ul>
+    </details>
+    <details class="fold" id="fold-redteam-3" style="margin-top:8px">
+      <summary>红队说对了、但改不改要张凌拍板：四态“警惕”在默认参数下不可达</summary>
+      <p class="note danger" style="margin-top:8px">网格穷举（a 取 0–100 每 5 点、ext 三档、ρ 三档，约 2 000 组）实测：二产末年增速下限 <b>4.25%</b>（判“发动机 警惕”要 &lt; 3%）、GDP 年均下限 <b>5.13%</b>（判“家底 警惕”要 &lt; 4%）、一产绝对值倍数下限 <b>×1.32</b>（要 &lt; 1.0）。结论：默认参数下“发动机”“家底”两把尺子只会出 高兴 / 好奇，出不了 警惕。</p>
+      <p class="hint">提议（未改）：把阈值改成相对判据，例如 发动机警惕 = 末年 g2 &lt; 4.5% 或 g2 &lt; b2 + 1pp；家底警惕 = GDP 年均 &lt; 5.0% 或一产倍数 &lt; 1.10。张凌拍板后走“修参底稿”改 <span class="mono">coord2032.py</span> → 重跑对拍 → 重截图验收。</p>
+    </details>
+  </section>
+
+  <section class="panel gated-block" id="internal-06">
+    <div class="gated-inner">
+      <h2>修参底稿 &amp; 内部核对备注 <span class="tag m">仅内网 · 蒙版</span></h2>
+      <div class="small" style="color:var(--dim)">
+        <p><b>修参流程（草稿，待确认）：</b>① 在 <span class="mono">params_2032.json</span> 改值 → ② 跑 <span class="mono">python3 v12/model/build_data.py</span> 重建快照 → ③ 跑 <span class="mono">python3 v12/tests/test_coord2032.py</span> 对拍 → ④ 在本页“修参底稿”登记：参数 / 旧值 / 新值 / 依据 / 影响 / 确认人 → ⑤ 重新截图验收。</p>
+        <p><b>内部核对备注：</b>待填（内网生产线回填）。</p>
+      </div>
+    </div>
+    <div class="gated-lock"><div><b>🔒 修参底稿 · 需密码</b><span>点这里输入密码解锁</span></div></div>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/params_2032.js"></script>
+<script src="data/metrics_default.js"></script>
+<script src="assets/coord2032.js"></script>
+<script src="assets/v12.js"></script>
+<script src="assets/page-lab.js"></script>
+</body>
+</html>

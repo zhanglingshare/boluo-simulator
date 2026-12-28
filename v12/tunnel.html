@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>03 风洞 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">03 · 风洞（第一优先）</div>
+    <h1>分你 100 点推动力，看 2032 怎么长</h1>
+    <p class="lede">钱、地、人、政策折算成 100 点，你只决定往哪三个方向投；增速是模型算出来的结果，不是滑块直接拧出来的。1:5:4 只是虚线，不是目标。</p>
+  </div>
+
+  <section class="panel controls">
+    <div class="grid-2">
+      <div>
+        <h2>① 100 点推动力分配</h2>
+        <div class="alloc">
+          <div class="alloc-row">
+            <span class="nm">农业（一产）</span>
+            <div><input id="sl-agri" type="range" min="0" max="100" step="1" value="20" aria-label="农业推动力"><div class="alloc-bar"><i class="i-agri" id="bar-agri" style="width:20%"></i></div></div>
+            <div class="val" id="v-agri">20</div>
+          </div>
+          <div class="alloc-row">
+            <span class="nm">工业（二产）</span>
+            <div><input id="sl-ind" type="range" min="0" max="100" step="1" value="45" aria-label="工业推动力"><div class="alloc-bar"><i class="i-ind" id="bar-ind" style="width:45%"></i></div></div>
+            <div class="val" id="v-ind">45</div>
+          </div>
+          <div class="alloc-row">
+            <span class="nm">三产配套</span>
+            <div><input id="sl-srv" type="range" min="0" max="100" step="1" value="35" aria-label="三产推动力"><div class="alloc-bar"><i class="i-srv" id="bar-srv" style="width:35%"></i></div></div>
+            <div class="val" id="v-srv">35</div>
+          </div>
+        </div>
+        <div class="alloc-sum"><span>三项合计必须 = 100</span><b id="alloc-total">100</b></div>
+        <p class="hint">拖动其中一根，另外两根按原比例自动让位（总和恒为 100）。</p>
+        <p class="hint">为什么不是三个增速滑块？因为增速是结果：工业 +3.6 个百分点来自 45 点推动力，三产配套太少还会反过来拖累工业（配套承载约束）。</p>
+      </div>
+      <div>
+        <h2>② 外部景气 &nbsp; ③ 本地协同转化率 ρ</h2>
+        <div style="margin:8px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="small">外部景气</span>
+          <div class="seg" id="seg-ext" role="group">
+            <button type="button" data-v="弱">弱</button><button type="button" data-v="平" class="on">平</button><button type="button" data-v="强">强</button>
+          </div>
+          <span class="small" style="color:var(--faint)">外部订单、外贸、地产等外生乘数（0.85 / 1.00 / 1.12 倍）</span>
+        </div>
+        <div style="margin:10px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="small">协同转化率 ρ</span>
+          <div class="seg" id="seg-rho" role="group">
+            <button type="button" data-v="0.35">低</button><button type="button" data-v="0.55" class="on">中</button><button type="button" data-v="0.75">高</button>
+          </div>
+          <span class="small" style="color:var(--faint)">投入变真实产出的效率：产业链配套、审批、用地、招工</span>
+        </div>
+        <details class="drawer" style="margin-top:12px">
+          <summary class="small" style="cursor:pointer;color:var(--dim)">高级抽屉（默认关）：专家直锁增速（需密码）</summary>
+          <div class="gated-block" style="margin-top:8px">
+            <div class="gated-inner">
+              <div class="panel tight flat">
+                <div class="small" style="margin-bottom:6px">打开后覆盖模型里三业的“惯性增速 b”（单位为 %/年）。默认 b = 4.0 / 5.0 / 2.5。仅专家调试用，不改变结构虚线。</div>
+                <div class="row">
+                  <label class="small">b1 <input id="b1" type="number" step="0.1" value="4.0" style="width:70px;background:#0a1220;color:#e6edf7;border:1px solid #28374f;border-radius:7px;padding:4px 6px"></label>
+                  <label class="small">b2 <input id="b2" type="number" step="0.1" value="5.0" style="width:70px;background:#0a1220;color:#e6edf7;border:1px solid #28374f;border-radius:7px;padding:4px 6px"></label>
+                  <label class="small">b3 <input id="b3" type="number" step="0.1" value="2.5" style="width:70px;background:#0a1220;color:#e6edf7;border:1px solid #28374f;border-radius:7px;padding:4px 6px"></label>
+                  <label class="small"><input id="b-on" type="checkbox"> 启用覆盖</label>
+                </div>
+              </div>
+            </div>
+            <div class="gated-lock"><div><b>🔒 专家直锁 · 需密码</b><span>点这里输入密码解锁</span></div></div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="btn-link" type="button">复制可复现链接</button>
+      <button class="btn" id="btn-card" type="button">生成结果卡 PNG</button>
+      <button class="btn ghost" id="btn-present" type="button">投屏模式</button>
+      <button class="btn ghost" id="btn-reset" type="button">回到默认盘</button>
+    </div>
+    <p class="hint" id="det-line" style="margin-top:8px"></p>
+  </section>
+
+  <section class="panel">
+    <div class="grid-3" id="stats">
+      <div>
+        <div class="stat-label">2032 三次产业结构（%，【模】）</div>
+        <div class="mid num" id="st-struct">--</div>
+        <div class="small" id="st-struct-sub"></div>
+      </div>
+      <div>
+        <div class="stat-label">GDP 年均增速（2026–2032，不变价设定）</div>
+        <div class="big color-amber num" id="st-cagr">--</div>
+        <div class="small" id="st-gdp"></div>
+      </div>
+      <div>
+        <div class="stat-label">2032 绝对值相对 2025 的倍数</div>
+        <div class="mid num" id="st-mult">--</div>
+        <div class="small" id="st-mult-sub"></div>
+      </div>
+      <div>
+        <div class="stat-label">三产增长里工业传导的份额</div>
+        <div class="mid color-cyan num" id="st-ts">--</div>
+        <div class="small">判据参照线 25%</div>
+      </div>
+      <div>
+        <div class="stat-label">三产配套欠账对二产的最大拖累</div>
+        <div class="mid num" id="st-drag">--</div>
+        <div class="small" id="st-drag-sub"></div>
+      </div>
+      <div>
+        <div class="stat-label">总体四态（不打分）</div>
+        <div id="st-state" style="margin-top:4px"></div>
+        <div class="small" id="st-state-sub"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>份额轨迹：三条实线 + P10–P90 淡带，对照 1:5:4 参照虚线 <span class="tag d">【模】</span></h2>
+    <div id="chart-share-t" class="chart tall"></div>
+    <p class="hint">淡带来自固定种子（<span id="seed-label" class="mono"></span>）对 D 级参数做小幅抖动（η×exp(N(0,0.15))、b±N(0,0.6pp)、ρ±N(0,0.06)、景气±N(0,0.04)），是“设定不确定性”演示，不是统计置信区间。虚线 10/50/40 只作参照：<b>到了不算赢，没到不算输</b>。</p>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>2032 绝对值倍数（2032 ÷ 2025）</h2>
+      <div id="chart-mult" class="chart short"></div>
+      <p class="hint">倍数大于 1 表示绝对值还在长。“占比下降”≠“绝对值缩水”。</p>
+    </section>
+    <section class="panel">
+      <h2>三产增长来源分解（每年，百分点）</h2>
+      <div id="chart-decomp" class="chart short"></div>
+      <p class="hint">三产增速 = 自然惯性 + 自身投入 + 农业外溢 + 工业滞后传导 + 景气放大。看“传导”那一截厚不厚，就是链条成色。</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>协同四把尺子 + 一个合法的“不知道”</h2>
+    <div class="grid-3" id="crit-list"></div>
+    <p class="hint">四态只描述状态，不是分数：高兴 = 健康；警惕 = 出问题了；好奇 = 不确定要看更多；不知道 = 缺数据，不判断。</p>
+  </section>
+
+  <section class="panel gated-block" id="internal-03">
+    <div class="gated-inner">
+      <h2>内网研判（绑定当前快照） <span class="tag m">仅内网 · 蒙版</span></h2>
+      <div id="snap-flag" class="small" style="margin-bottom:6px"></div>
+      <div id="internal-03-text" class="small" style="color:var(--dim)">内网研判待回填（蒙版位）。</div>
+      <p class="hint">规则：内网研判卡绑定快照 sha；参数一变，旧研判卡立刻变灰条“参数已变：以下为旧快照研判，已失效”——不自动隐藏、不冒充新结论。</p>
+    </div>
+    <div class="gated-lock"><div><b>🔒 内网研判区 · 需密码</b><span>点这里输入密码解锁</span></div></div>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/metrics_default.js"></script>
+<script src="assets/coord2032.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="assets/v12.js"></script>
+<script src="assets/page-tunnel.js"></script>
+</body>
+</html>

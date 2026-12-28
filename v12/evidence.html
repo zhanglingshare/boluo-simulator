@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>05 证据 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">05 · 证据</div>
+    <h1>每个数字都能追到原文</h1>
+    <p class="lede">数据血统表：指标 / 值 / 期 / 发布日 / 口径 / 分级 / 核验日 / 原文链接。缺失一律 null，不编数。</p>
+  </div>
+
+  <section class="panel">
+    <h2>数据版本与指纹</h2>
+    <div id="meta-kv" class="small"></div>
+  </section>
+
+  <section class="panel">
+    <h2>数据血统表 <span class="small" id="lineage-count"></span></h2>
+    <div class="seg" id="lineage-filter" style="margin-bottom:10px"></div>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-lineage" style="min-width:1080px"></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>缺口与 null 清单</h2>
+    <div id="missing-list"></div>
+  </section>
+
+  <section class="panel">
+    <h2>两本公开账</h2>
+    <div class="grid-2">
+      <div class="crit">
+        <div class="crit-head"><span class="crit-name">① 2026 规上工业“9% 以上”盲测</span><span id="blind-acc-state"></span></div>
+        <div class="crit-text" id="blind-acc"></div>
+      </div>
+      <div class="crit">
+        <div class="crit-head"><span class="crit-name">② 2032 路径核对</span><span class="chip unknown">尚无记录</span></div>
+        <div class="crit-text">0 条记录。等 2032 年真实公报回来，再把 2026–2032 的实际数与模型路径逐条对照；现在不“预测对错”。</div>
+      </div>
+    </div>
+    <p class="hint">公开账只记“谁在什么时候密封/核对过”，本地/课堂模式不联网计票，不显示人数。</p>
+  </section>
+
+  <section class="panel">
+    <h2>导出证据包</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="btn-json" type="button">导出 JSON（facts + meta）</button>
+      <button class="btn ghost" id="btn-csv" type="button">导出 CSV（血统表）</button>
+    </div>
+    <p class="hint">下载文件为本地生成，离线可用。JSON 含 data_version / 记录 / 缺失清单 / 目标参照 / 指纹。</p>
+  </section>
+
+  <section class="panel">
+    <h2>宇泰内网产线 · 五硬指标 <span class="tag m">纯统计元数据</span></h2>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-ledger" style="min-width:560px"></table></div>
+    <p class="hint" id="ledger-note"></p>
+    <p class="hint">公开站只收“计数/比率”元数据，不收内网草稿原文；私有产线的研判只在内网闭环。</p>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/ledger_summary.js"></script>
+<script src="assets/v12.js"></script>
+<script src="assets/page-evidence.js"></script>
+</body>
+</html>

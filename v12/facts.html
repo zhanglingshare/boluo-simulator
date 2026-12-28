@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>02 事实 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">02 · 事实</div>
+    <h1>今天是什么家底</h1>
+    <p class="lede">只放能回溯到官方原文的公开数字（A 级）。这一页没有任何 2032 预测；初步数与年报数分块，不混算。</p>
+  </div>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>2025 起点：三次产业结构 <span class="tag a">A 级 · 快报数</span></h2>
+      <div id="chart-base" class="chart short"></div>
+      <p class="hint" id="base-note"></p>
+    </section>
+    <section class="panel">
+      <h2>2026 前三季度：三业增速温差 <span class="tag a">A 级 · 初步核算</span></h2>
+      <div id="chart-q3" class="chart short"></div>
+      <p class="hint">注意这是<b>累计同比、不变价增速</b>，不是全年数——不能拿它直接当 2026 全年结构。</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>两本账分开放：年度数 ｜ 初步数</h2>
+    <div class="grid-2">
+      <div>
+        <h3 style="color:var(--green)">2025 全年（统计公报 · 快报数）</h3>
+        <div id="blk-2025"></div>
+      </div>
+      <div>
+        <h3 style="color:var(--cyan)">2026 前三季度（初步核算 · 累计）</h3>
+        <div id="blk-2026"></div>
+      </div>
+    </div>
+    <div style="margin-top:10px">
+      <h3 style="color:var(--cyan)">2026 年 1-10 月（官网简析 · 累计，和前三季度同口径不同窗口）</h3>
+      <div id="blk-2026m10"></div>
+    </div>
+    <p class="note warn">两本账窗口不同、状态不同（快报 vs 初步核算），不做混合加总；2026 全年数要等 2027 年公报。</p>
+  </section>
+
+  <section class="panel">
+    <h2>同口径参照：惠州 · 广东省</h2>
+    <div id="ref-block" class="small"></div>
+  </section>
+
+  <section class="panel">
+    <h2>三条口径提醒（看任何数字前先看这个）</h2>
+    <div class="grid-3">
+      <div class="crit"><div class="crit-head"><span class="crit-name">① 现价占比 ≠ 不变价增速</span></div><div class="crit-text">“10.7:54.6:34.7”是现价占比；各业增速是不变价。模型只在“2025 年不变价结构”的简化口径下推演，不含相对价格变动。</div></div>
+      <div class="crit"><div class="crit-head"><span class="crit-name">② 规上名录会变</span></div><div class="crit-text">“规上工业”是到一定规模以上企业名录口径，企业升规/退库会改变基数；2026 年目标“9% 以上”与实绩比较时要注意这点。</div></div>
+      <div class="crit"><div class="crit-head"><span class="crit-name">③ 初步核算会修订</span></div><div class="crit-text">季度 GDP 为初步核算，年度有年报，之后还有经济普查修订；引用要带“期别+状态+发布日期”。</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>关键账本条目 <a href="evidence.html" style="font-size:13px;margin-left:8px">→ 全表在 05 证据</a></h2>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-key"></table></div>
+    <p class="hint" id="facts-meta"></p>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/v12.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="assets/page-facts.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>04 对撞 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">04 · 对撞</div>
+    <h1>两套盘摆一起，看结论翻不翻</h1>
+    <p class="lede">A/B 各一套 100 点分配，同一把尺子量；再拿“外部景气 × 协同转化率”做 3×3 翻转扫描。不排名、不打分，只问：换了条件，结论还站得住吗？</p>
+  </div>
+
+  <div class="grid-2">
+    <section class="panel flat">
+      <h2>A 盘 <span class="small" id="a-name"></span></h2>
+      <div class="seg" id="a-presets" style="margin-bottom:8px">
+        <button type="button" data-p="ind" class="on">工业优先 10/70/20</button>
+        <button type="button" data-p="srv">三产补短板 15/30/55</button>
+        <button type="button" data-p="bal">均衡协同 20/45/35</button>
+      </div>
+      <div class="small" id="a-alloc" style="margin-bottom:8px"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+        <span class="small">外部景气</span>
+        <div class="seg" id="a-ext"><button type="button" data-v="弱">弱</button><button type="button" data-v="平" class="on">平</button><button type="button" data-v="强">强</button></div>
+        <span class="small" style="margin-left:6px">ρ</span>
+        <div class="seg" id="a-rho"><button type="button" data-v="0.35">低</button><button type="button" data-v="0.55" class="on">中</button><button type="button" data-v="0.75">高</button></div>
+      </div>
+      <div id="a-state"></div>
+    </section>
+
+    <section class="panel flat">
+      <h2>B 盘 <span class="small" id="b-name"></span></h2>
+      <div class="seg" id="b-presets" style="margin-bottom:8px">
+        <button type="button" data-p="ind">工业优先 10/70/20</button>
+        <button type="button" data-p="srv">三产补短板 15/30/55</button>
+        <button type="button" data-p="bal" class="on">均衡协同 20/45/35</button>
+      </div>
+      <div class="small" id="b-alloc" style="margin-bottom:8px"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+        <span class="small">外部景气</span>
+        <div class="seg" id="b-ext"><button type="button" data-v="弱">弱</button><button type="button" data-v="平" class="on">平</button><button type="button" data-v="强">强</button></div>
+        <span class="small" style="margin-left:6px">ρ</span>
+        <div class="seg" id="b-rho"><button type="button" data-v="0.35">低</button><button type="button" data-v="0.55" class="on">中</button><button type="button" data-v="0.75">高</button></div>
+      </div>
+      <div id="b-state"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>三把尺子 + 一个合法的“不知道”</h2>
+    <div class="seg" id="ruler">
+      <button type="button" data-r="gdp" class="on">GDP 年均</button>
+      <button type="button" data-r="m1">一产绝对值倍数</button>
+      <button type="button" data-r="ts">三产传导份额</button>
+      <button type="button" data-r="jobs">就业与收入</button>
+    </div>
+    <div id="duel-chart-wrap" style="margin-top:10px"><div id="chart-duel" class="chart short"></div></div>
+    <div id="jobs-gap" class="panel tight" style="display:none;margin-top:10px">
+      <span class="chip unknown">不知道</span>
+      <span class="small">县级三次产业就业人数与工资没有同口径公开数据（null）。这一把尺子量不了——这是合法输出，不编数、不估算。</span>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px"><table class="tbl" id="tbl-duel" style="min-width:560px"></table></div>
+    <div style="margin-top:10px"><button class="btn ghost" id="btn-link-duel" type="button">复制当前对比链接</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>A 盘的“外部景气 × 协同转化率 ρ”3×3 翻转扫描</h2>
+    <p class="small" style="margin-top:-4px">同一套 100 点分配（A 盘），只换外生条件看四态结论会不会翻。格子里写的是总体四态 + 2032 结构。</p>
+    <div class="tbl-wrap"><table class="tbl" id="tbl-scan" style="min-width:560px"></table></div>
+    <p class="hint" id="scan-note"></p>
+  </section>
+
+  <section class="panel" id="blind">
+    <h2>本地盲测（2026 年博罗规上工业增加值：能否达到 9% 以上？）<span class="tag a">2026 政府工作报告目标</span></h2>
+    <p class="small">先提交你的判断，密封到 2026 年报公布再揭晓。只显示“已密封 / 未密封”，不显示人数、不排名——本地/课堂模式，未联网计票。</p>
+    <div id="blind-btns" style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0">
+      <button class="btn" type="button" data-c="能">能（≥9%）</button>
+      <button class="btn ghost" type="button" data-c="不能">不能（&lt;9%）</button>
+    </div>
+    <div id="blind-state" class="small"></div>
+  </section>
+
+  <section class="panel gated-block" id="class-gated">
+    <div class="gated-inner">
+      <h2>课堂汇总底稿 <span class="tag m">仅内网 · 蒙版</span></h2>
+      <div id="class-text" class="small" style="color:var(--dim)">课堂汇总底稿：等内网用 ledger-stats 汇总后回填（蒙版位）。公开页不显示人数，不排名。</div>
+    </div>
+    <div class="gated-lock"><div><b>🔒 课堂汇总底稿 · 需密码</b><span>点这里输入密码解锁</span></div></div>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="assets/coord2032.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="assets/v12.js"></script>
+<script src="assets/page-duel.js"></script>
+</body>
+</html>
