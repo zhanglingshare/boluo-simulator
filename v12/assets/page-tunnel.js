@@ -220,8 +220,8 @@
     g.fillText('投入盘：农业 ' + m.inputs.allocation.agri + ' / 工业 ' + m.inputs.allocation.ind + ' / 三产 ' + m.inputs.allocation.srv +
       ' · 外部景气 ' + m.inputs.ext + ' · ρ=' + m.inputs.rho, 56, 500);
     g.fillStyle = '#64748b'; g.font = '400 15px "PingFang SC", "Microsoft YaHei", sans-serif';
-    g.fillText('【模】模拟不是预测：参数全为 D 级模型设定；seed ' + m.meta.seed + ' · 快照 ' + M.fnv1a(M.canonicalJson(m)) + ' · ' + m.meta.data_version, 56, 540);
-    g.fillText('四态不打分、不排名；同种子两次复算一致。  v12 · boluo-simulator', 56, 570);
+    g.fillText('【模】模拟不是预测：参数全为 D 级模型设定。', 56, 540);
+    g.fillText('四态不打分、不排名。', 56, 570);
     return cv;
   }
   function downloadCanvas(cv, name) {
@@ -364,22 +364,6 @@
     drawCritScan(m, inputs, params);
 
     if (window.LabViz && LabViz.onTunnel) { try { LabViz.onTunnel({ alloc: state.allocation, m: m }); } catch (e) { /* ignore */ } }
-    $('det-line').textContent = (same ? '✓ 同种子两次复算一致' : '✗ 复算不一致（请报告）') + ' · 快照 id ' + snap + ' · seed ' + m.meta.seed +
-      ' · 参数+种子已写进地址栏 #（复制链接即可复现）';
-    $('seed-label').textContent = String(m.meta.seed);
-
-    // 内网研判快照绑定
-    var flag = $('snap-flag'), txt = $('internal-03-text');
-    if (internalSnap && internalSnap.snap === snap) {
-      flag.innerHTML = '<span class="tag m">快照一致</span> 当前快照 ' + snap;
-      txt.textContent = internalSnap.text;
-    } else if (internalSnap && internalSnap.snap !== snap) {
-      flag.innerHTML = '<span class="tag d">参数已变</span> 以下为旧快照研判（' + internalSnap.snap + '），已失效；当前快照 ' + snap;
-      txt.textContent = internalSnap.text;
-    } else {
-      flag.innerHTML = '<span class="tag">待回填</span> 当前快照 ' + snap + ' · 绑定 data.v12.20261229';
-      txt.textContent = '内网研判待回填（蒙版位）。回填后才显示，且必须与本快照 id 一致；不一致会提示“参数已变，已失效”。';
-    }
   }
 
   var pending = null;
@@ -393,7 +377,7 @@
     writeHash();
     var url = location.href;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { V12.toast('可复现链接已复制（参数+种子都在里面）'); },
+      navigator.clipboard.writeText(url).then(function () { V12.toast('链接已复制'); },
         function () { V12.toast('复制被浏览器拒绝，请手动复制地址栏'); });
     } else { V12.toast('请手动复制地址栏（已写入参数与种子）'); }
   });

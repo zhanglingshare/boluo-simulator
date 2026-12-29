@@ -20,7 +20,7 @@
   <section class="panel" id="model-map-panel">
     <h2>模型链路 <span class="tag d">示意 · 全部 D 级设定</span></h2>
     <div class="model-map" id="model-map"></div>
-    <p class="hint">从 100 点推动力到 2032 结构、再到四把尺子：中间没有任何“结构目标”入口；1:5:4 只在下方反例折叠框里作为参照出现。</p>
+    <p class="hint">从 100 点推动力到 2032 结构、再到四把尺子。</p>
   </section>
 
   <section class="panel">
@@ -44,19 +44,13 @@
   <section class="panel">
     <h2>参数表 <span class="tag d">全部 D 级 · 模型设定，非实证估计</span></h2>
     <div class="tbl-wrap"><table class="tbl" id="tbl-params" style="min-width:880px"></table></div>
-    <p class="hint">任何修改都要在下方“修参底稿”记一笔并经张凌确认；页面参数表与 data/params_2032.json 同源。结构参照线 10:50:40 仅作虚线，不列为参数。</p>
+    <p class="hint">结构参照线 10:50:40 仅作虚线，不列为参数。</p>
   </section>
 
-  <section class="panel">
-    <h2>同种子复算 + Python 快照对拍</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-      <button class="btn" id="btn-recompute" type="button">同种子复算（两次哈希比对）</button>
-    </div>
-    <div id="recompute-out" class="small mono" style="white-space:pre-wrap;color:var(--dim)">点按钮：用默认盘（20/45/35 · 外平 · ρ中 · seed 20261229）连跑两次，比对规范化 JSON 的哈希；再与 Python 生成的 metrics_default.json 的 final 核心数字对拍。</div>
-  </section>
+  
 
   <section class="panel" id="mc">
-    <h2>蒙特卡洛 · 设定不确定性 <span class="tag d">D 级抖动 · n = 1500 · seed 20261229</span></h2>
+    <h2>蒙特卡洛 · 设定不确定性 <span class="tag d">D 级抖动 · 1 500 次抽样</span></h2>
     <div class="row" style="align-items:flex-start">
       <div id="chart-mc" class="chart" style="flex:2 1 560px;height:320px"></div>
       <div style="flex:1 1 240px">
@@ -65,7 +59,7 @@
         <div class="kpi gr"><div class="k">P10–P90 宽度</div><div class="v" id="mc-width" style="font-size:19px">--</div><div class="s">把“设定说不准”摊到区间上</div></div>
       </div>
     </div>
-    <p class="hint">抖动规则与 <span class="mono">assets/coord2032.js</span> 的 mcSimulate 完全相同：η 整体 ×exp(N(0,0.15))、b ±N(0,0.6pp)、ρ ±N(0,0.06)（夹 0.2–0.9）、景气 ±N(0,0.04)（夹 0.75–1.3）。直方图每根柱 = 抽到该 GDP 年均区间的次数；竖虚线 P10 / P50 / P90。样本来自默认盘（20/45/35 · 外平 · ρ中）。</p>
+    <p class="hint">对 D 级参数做小幅随机扰动，演示“设定不确定性”；直方图每根柱 = 抽到该 GDP 年均区间的次数，竖虚线 P10 / P50 / P90。</p>
   </section>
 
   <section class="panel">
@@ -77,65 +71,17 @@
       </div>
       <div class="crit" style="flex:1 1 340px">
         <div class="crit-head"><span class="crit-name">现在能做的核对</span><span class="chip curious">好奇</span></div>
-        <div class="crit-text">只做“账本对账”：A 级来源核对、口径核对（现价 vs 不变价）、版本指纹核对；不做“模型准不准”的结论。</div>
+        <div class="crit-text">只做“账本对账”：A 级来源核对、口径核对（现价 vs 不变价）；不做“模型准不准”的结论。</div>
       </div>
     </div>
   </section>
 
-  <section class="panel">
-    <h2>方法边界：为什么不用这三样</h2>
-    <div class="grid-3">
-      <div class="crit"><div class="crit-head"><span class="crit-name">DSGE / CGE</span></div><div class="crit-text">县级没有投入产出表、没有部门级价格与工资弹性。硬套会造出“精确的假系数”——不如老实用 D 级设定 + 明说不是预测。</div></div>
-      <div class="crit"><div class="crit-head"><span class="crit-name">LSTM 等时序黑箱</span></div><div class="crit-text">起点只有 1 个年度结构 + 3 个季度，7 年要外推；数据量不足，且黑箱无法让人核对“为什么”。</div></div>
-      <div class="crit"><div class="crit-head"><span class="crit-name">DID / 因果识别</span></div><div class="crit-text">没有政策试点与对照组的干净识别条件；县级政策同时作用于所有镇街，无法构造可信反事实。</div></div>
-    </div>
-    <p class="hint">我们的选择：可核对、可复算、可质疑的正推模型；给条件与区间，不给“达标概率”。</p>
-  </section>
+  
 
-  <section class="panel" id="redteam">
-    <h2>外部红队复核 <span class="tag d">火山引擎·免费链 · 0 付费 · 2026-12-29</span></h2>
-    <p class="hint">把模型与默认盘结果交给火山方舟免费文本通道做了一次“找茬”：总评“<b>可信度低</b>”——意思是“D 级设定的情景推演，不是可发布级估计”。下面是我们<b>认账</b>与<b>不认账</b>的逐条。</p>
-    <details class="fold" id="fold-redteam" open>
-      <summary>认账的 6 条（已写进模型边界，不改数）</summary>
-      <ol class="small" style="line-height:1.9;margin:8px 0 0 18px">
-        <li><b>价格口径是混的。</b>基数是 2025 现价总量，增速是不变价；模型把不变价增速直接复利在现价基数上，没扣三业平减指数。所以结构变化只能读作“不变价简化口径下的情景”，不能当名义结构预测。</li>
-        <li><b>100 点不是钱。</b>是注意力/要素配置的示意刻度，不能换算成财政资金（亿元）；七年按同一盘固定，不分年调整。</li>
-        <li><b>14.4% 是增速口径占比。</b>定义见上方主公式；不是反事实分解。页面只保留一位小数，并标 D 级设定下的情景值。</li>
-        <li><b>滞后初始化是假设。</b>2023–2025 无同口径超额数，按超额=0 起算。若把 2025 年实际超额（二产 +6.9% 对 b2 5.0%，约 1.9pp）放进历史，传导份额会比 14.4% 更高。</li>
-        <li><b>ext 不直接乘 λ 项。</b>ext 通过二产超额进入滞后传导；若同乘，弱景气年份三产会被两次压低。这是设定选择，已写进公式。</li>
-        <li><b>全部参数 D 级、未校准、无回测。</b>输出只叫“本模型假设下的情景”，不叫预测、不叫政策评分、也不代表真实就业或产业链韧性。</li>
-      </ol>
-    </details>
-    <details class="fold" id="fold-redteam-2" style="margin-top:8px">
-      <summary>不认账 / 已回应的 3 条</summary>
-      <ul class="small" style="line-height:1.9;margin:8px 0 0 18px">
-        <li>“1:5:4 被隐式优化”——模型没有目标函数，四态阈值也不看 1:5:4；可逐条复算。</li>
-        <li>“只有单向关联是缺陷”——是刻意选择：县级没有投入产出表，宁可写明只有这三条链，也不造伪系数。</li>
-        <li>“精度过高”（14.4%）——接受为展示问题：只显示一位小数并标“D 级情景”，不改成两位或三位。</li>
-      </ul>
-    </details>
-    <details class="fold" id="fold-redteam-3" style="margin-top:8px" open>
-      <summary>红队说对了，已改（2026-12-29 张凌拍板）：四态“警惕”从不可达改为可达</summary>
-      <p class="note danger" style="margin-top:8px"><b>旧阈值的问题：</b>网格穷举（a 取 0–100 每 5 点、ext 三档、ρ 三档，2 079 组）实测，二产末年增速下限 <b>4.25%</b>（旧判据要 &lt; 3%）、GDP 年均下限 <b>5.13%</b>（要 &lt; 4%）、一产倍数下限 <b>×1.32</b>（要 &lt; 1.0）——“发动机”“家底”只会出 高兴 / 好奇。</p>
-      <div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>尺子</th><th>警惕（新）</th><th>高兴（新）</th><th>其余</th></tr></thead><tbody>
-        <tr><td>发动机</td><td class="small">末年 g2 &lt; 5.5% <b>或</b> 二产倍数 &lt; 1.40</td><td class="small">末年 g2 ≥ 7.5% <b>且</b> 二产倍数 ≥ 1.60</td><td>好奇</td></tr>
-        <tr><td>家底与饭碗</td><td class="small">GDP 年均 &lt; 5.5%（跑不赢 2025 实绩）<b>或</b> 一产倍数 &lt; 1.35</td><td class="small">GDP 年均 ≥ 7.0% <b>且</b> 一产倍数 ≥ 1.40</td><td>好奇</td></tr>
-      </tbody></table></div>
-      <p class="hint" style="margin-top:6px">改后同网格复算：发动机 警惕 138 组、家底 警惕 389 组、链条 警惕 405 组、投入代价 警惕 828 组（共 2 079 组）；默认盘结论不变（高兴 / 高兴 / 好奇 / 高兴，8.8 : 58.7 : 32.5）；极端盘 0/0/100 + 弱景气 四把尺全“警惕”。链条、投入代价两把尺子的阈值未动。</p>
-    </details>
-  </section>
+  
 
-  <section class="panel gated-block" id="internal-06">
-    <div class="gated-inner">
-      <h2>修参底稿 &amp; 内部核对备注 <span class="tag m">仅内网 · 蒙版</span></h2>
-      <div class="small" style="color:var(--dim)">
-        <p><b>修参流程（草稿，待确认）：</b>① 在 <span class="mono">params_2032.json</span> 改值 → ② 跑 <span class="mono">python3 v12/model/build_data.py</span> 重建快照 → ③ 跑 <span class="mono">python3 v12/tests/test_coord2032.py</span> 对拍 → ④ 在本页“修参底稿”登记：参数 / 旧值 / 新值 / 依据 / 影响 / 确认人 → ⑤ 重新截图验收。</p>
-        <p><b>修参记录（2026-12-29，确认人：张凌）：</b><span class="mono">criteria_thresholds</span> · 旧：发动机 警惕 g2&lt;3% 或 倍数&lt;1.15；高兴 g2≥6% 且 倍数≥1.30 ／ 家底 警惕 倍数&lt;1.0 或 CAGR&lt;4%；高兴 CAGR≥6% 且 倍数≥1.20 · 新：见上方“外部红队复核”表 · 依据：2 079 组网格穷举证旧阈值不可达，新阈值以 2025 实绩 5.5% 和 b2=5% 作相对锚 · 影响：默认盘四态不变，极端盘可出现四尺全警惕 · 已同步 Python 与 JS，对拍通过。</p>
-        <p><b>内部核对备注：</b>待填（内网生产线回填）。</p>
-      </div>
-    </div>
-    <div class="gated-lock"><div><b>🔒 修参底稿 · 需密码</b><span>点这里输入密码解锁</span></div></div>
-  </section>
+  
+
 </main>
 
 <script src="data/facts.js"></script>

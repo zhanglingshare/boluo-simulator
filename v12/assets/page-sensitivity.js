@@ -324,8 +324,4 @@
     '<li><b>结构没有免费午餐。</b>有效前沿上三产占比 30%→40%，年均从 ' + (f30 ? f30.y.toFixed(2) : '—') + '% 降到 ' + (f40 ? f40.y.toFixed(2) : '—') + '%；要三产占比就得出增长，要增长就让二产占大头——1:5:4 的 40% 只是参照虚线，不在前沿的免费区里。</li>' +
     '<li><b>默认盘的问题不是“不够激进”，是“离前沿还差 ' + gap.toFixed(2) + 'pp”。</b>想抬三产占比，' + bestSrv.name + ' 能把三产占比抬 ' + pp(bestSrv.dSrv) + '（年均 ' + pp(bestSrv.dCagr) + '）；想当年均最高，试 ' + bestMove.name + '（年均 ' + pp(bestMove.dCagr) + '，三产占比 ' + pp(bestMove.dSrv) + '）。两者不可同时拿。</li>';
 
-  /* ---------- 快照与蒙版位 ---------- */
-  var snap = M.fnv1a(M.canonicalJson({ base: base.final, grid: grid.length, param: specs.length }));
-  $('sens-snapshot').textContent = '快照 id：' + snap + ' · 绑定 data.v12.20261229 · seed 20261229 · 本页不联网、不算达标概率。';
-  $('internal-07-text').textContent = '内网复核待回填（蒙版位）。建议复核顺序：① 龙卷风 Top1–2 参数的公开证据；② 前沿在 30%–40% 三产段是否稳健；③ 九宫格里四态翻转的格子。';
 })();

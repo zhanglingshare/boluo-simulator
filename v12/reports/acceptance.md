@@ -1,6 +1,6 @@
 # 博罗 2032 协同账本 v12 · 验收报告
 
-生成时间：2026-12-29 20:03:45 UTC+08:00
+生成时间：2026-12-29 21:05:12 UTC+08:00
 
 ## 1. 逐页 DOM 检查（Chrome headless，file:// 离线）
 
@@ -8,6 +8,7 @@
 |---|---|---|
 | index.html | JS 运行时报错 | 0 条 ✓ |
 | index.html | 可见文本 NaN / undefined | 无 ✓ |
+| index.html | 内部流程词不出现 | ✓ |
 | index.html | 一句话判断已渲染 | ✓ |
 | index.html | 核心差距数已渲染 | ✓ |
 | index.html | 三张体检灯 | ✓ |
@@ -17,6 +18,7 @@
 | index.html | 结构迁移斜坡图 canvas | ✓ |
 | facts.html | JS 运行时报错 | 0 条 ✓ |
 | facts.html | 可见文本 NaN / undefined | 无 ✓ |
+| facts.html | 内部流程词不出现 | ✓ |
 | facts.html | 关键条目含 F001 | ✓ |
 | facts.html | 2025 块含 1005.45 | ✓ |
 | facts.html | 2026 块含 721.1 | ✓ |
@@ -28,17 +30,17 @@
 | facts.html | 三元相图 canvas | ✓ |
 | tunnel.html | JS 运行时报错 | 0 条 ✓ |
 | tunnel.html | 可见文本 NaN / undefined | 无 ✓ |
+| tunnel.html | 内部流程词不出现 | ✓ |
 | tunnel.html | 结构已渲染 | ✓ |
 | tunnel.html | GDP 年均已渲染 | ✓ |
 | tunnel.html | 份额图 canvas | ✓ |
 | tunnel.html | 分解图 canvas | ✓ |
 | tunnel.html | 四判据 + 不知道 | ✓ |
-| tunnel.html | 同种子两次一致 | ✓ |
-| tunnel.html | 快照 id | ✓ |
 | tunnel.html | 临界线扫描 canvas | ✓ |
 | tunnel.html | 临界线结论 | ✓ |
 | duel.html | JS 运行时报错 | 0 条 ✓ |
 | duel.html | 可见文本 NaN / undefined | 无 ✓ |
+| duel.html | 内部流程词不出现 | ✓ |
 | duel.html | 对比表 | ✓ |
 | duel.html | 3×3 扫描 9 格 | ✓ |
 | duel.html | 翻转扫描结论 | ✓ |
@@ -50,25 +52,25 @@
 | duel.html | A/B 结构路径 canvas | ✓ |
 | evidence.html | JS 运行时报错 | 0 条 ✓ |
 | evidence.html | 可见文本 NaN / undefined | 无 ✓ |
+| evidence.html | 内部流程词不出现 | ✓ |
 | evidence.html | 血统表含 F036 | ✓ |
 | evidence.html | 血统表含 T001 | ✓ |
 | evidence.html | 缺口清单含 M004 | ✓ |
-| evidence.html | 五硬指标 n=0 null | ✓ |
 | evidence.html | 导出按钮 | ✓ |
 | evidence.html | KPI 账本 45 条 | ✓ |
 | evidence.html | 证据星座 SVG | ✓ |
 | lab.html | JS 运行时报错 | 0 条 ✓ |
 | lab.html | 可见文本 NaN / undefined | 无 ✓ |
+| lab.html | 内部流程词不出现 | ✓ |
 | lab.html | 反例表含 8.92% | ✓ |
 | lab.html | 反例表含 12.64% | ✓ |
 | lab.html | 参数表 | ✓ |
-| lab.html | 复算按钮 | ✓ |
-| lab.html | 方法边界三项 | ✓ |
 | lab.html | 蒙特卡洛分布 canvas | ✓ |
 | lab.html | 蒙特卡洛 P10/P50/P90 | ✓ |
 | lab.html | ρ×景气 增速地形 canvas | ✓ |
 | sensitivity.html | JS 运行时报错 | 0 条 ✓ |
 | sensitivity.html | 可见文本 NaN / undefined | 无 ✓ |
+| sensitivity.html | 内部流程词不出现 | ✓ |
 | sensitivity.html | KPI 结构 8.8 : 58.7 : 32.5 | ✓ |
 | sensitivity.html | KPI 网格 2079 | ✓ |
 | sensitivity.html | 龙卷风图 canvas | ✓ |
@@ -86,13 +88,13 @@
 
 | 页面 | 1440×1000 | 390×844 | 390 innerWidth | 390 scrollWidth | 390 溢出 | 390 JS 报错 |
 |---|---|---|---|---|---|---|
-| index.html | ✓ 815 KB | ✓ 230 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| facts.html | ✓ 621 KB | ✓ 210 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| tunnel.html | ✓ 640 KB | ✓ 210 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| duel.html | ✓ 621 KB | ✓ 204 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| evidence.html | ✓ 778 KB | ✓ 210 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| lab.html | ✓ 502 KB | ✓ 188 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| sensitivity.html | ✓ 626 KB | ✓ 221 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| index.html | ✓ 806 KB | ✓ 255 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| facts.html | ✓ 616 KB | ✓ 228 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| tunnel.html | ✓ 633 KB | ✓ 225 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| duel.html | ✓ 618 KB | ✓ 222 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| evidence.html | ✓ 770 KB | ✓ 223 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| lab.html | ✓ 494 KB | ✓ 200 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| sensitivity.html | ✓ 623 KB | ✓ 237 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
 
 ## 4. 结论
 

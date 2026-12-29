@@ -21,7 +21,7 @@
     <div class="kpi am"><div class="k">公开来源</div><div class="v" id="ek-src">--</div><div class="s">官方公报 / 简析 / 月报</div></div>
     <div class="kpi gr"><div class="k">缺口（null）</div><div class="v" id="ek-miss">--</div><div class="s">缺就写 null，不编</div></div>
     <div class="kpi vi"><div class="k">参照项</div><div class="v" id="ek-target">--</div><div class="s">T001 · 1:5:4 无官方出处</div></div>
-    <div class="kpi wh"><div class="k">账本指纹</div><div class="v mono" id="ek-fp" style="font-size:17px">--</div><div class="s" id="ek-ver">数据版本 —</div></div>
+    <div class="kpi wh"><div class="k">占比口径</div><div class="v" style="font-size:19px">现价</div><div class="s">结构占比 = 当年价</div></div>
   </section>
 
 
@@ -31,10 +31,7 @@
     <p class="hint">中心 = 45 条 A 级账本；外圈 = 9 个公开出处，圆越大撑起的条目越多（博罗 2025 公报 13 条最重）；每个小光点 = 1 条记录，颜色越亮发布越新；悬停可看原文出处与发布日。</p>
   </section>
 
-  <section class="panel">
-    <h2>数据版本与指纹</h2>
-    <div id="meta-kv" class="small"></div>
-  </section>
+  
 
   <section class="panel">
     <h2>数据血统表 <span class="small" id="lineage-count"></span></h2>
@@ -68,20 +65,15 @@
       <button class="btn" id="btn-json" type="button">导出 JSON（facts + meta）</button>
       <button class="btn ghost" id="btn-csv" type="button">导出 CSV（血统表）</button>
     </div>
-    <p class="hint">下载文件为本地生成，离线可用。JSON 含 data_version / 记录 / 缺失清单 / 目标参照 / 指纹。</p>
+    <p class="hint">下载文件为本地生成，离线可用。</p>
   </section>
 
-  <section class="panel">
-    <h2>宇泰内网产线 · 五硬指标 <span class="tag m">纯统计元数据</span></h2>
-    <div class="tbl-wrap"><table class="tbl" id="tbl-ledger" style="min-width:560px"></table></div>
-    <p class="hint" id="ledger-note"></p>
-    <p class="hint">公开站只收“计数/比率”元数据，不收内网草稿原文；私有产线的研判只在内网闭环。</p>
-  </section>
+  
+
 </main>
 
 <script src="data/facts.js"></script>
 <script src="data/meta.js"></script>
-<script src="data/ledger_summary.js"></script>
 <script src="vendor/echarts.min.js"></script>
 <script src="assets/v13-charts.js"></script>
 <script src="assets/v12.js"></script>

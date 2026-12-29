@@ -52,7 +52,7 @@
         </div>
         <div class="alloc-sum"><span>三项合计必须 = 100</span><b id="alloc-total">100</b></div>
         <p class="hint">拖动其中一根，另外两根按原比例自动让位（总和恒为 100）。</p>
-        <p class="hint">为什么不是三个增速滑块？因为增速是结果：工业 +3.6 个百分点来自 45 点推动力，三产配套太少还会反过来拖累工业（配套承载约束）。</p>
+        <p class="hint">增速是结果：工业 +3.6 个百分点来自 45 点推动力，三产配套太少还会反过来拖累工业（配套承载约束）。</p>
       </div>
       <div>
         <h2>② 外部景气 &nbsp; ③ 本地协同转化率 ρ</h2>
@@ -90,7 +90,7 @@
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-      <button class="btn" id="btn-link" type="button">复制可复现链接</button>
+      <button class="btn" id="btn-link" type="button">复制当前参数链接</button>
       <button class="btn" id="btn-card" type="button">生成结果卡 PNG</button>
       <button class="btn ghost" id="btn-present" type="button">投屏模式</button>
       <button class="btn ghost" id="btn-reset" type="button">回到默认盘</button>
@@ -136,7 +136,7 @@
   <section class="panel">
     <h2>份额轨迹：三条实线 + P10–P90 淡带，对照 1:5:4 参照虚线 <span class="tag d">【模】</span></h2>
     <div id="chart-share-t" class="chart tall"></div>
-    <p class="hint">淡带来自固定种子（<span id="seed-label" class="mono"></span>）对 D 级参数做小幅抖动（η×exp(N(0,0.15))、b±N(0,0.6pp)、ρ±N(0,0.06)、景气±N(0,0.04)），是“设定不确定性”演示，不是统计置信区间。虚线 10/50/40 只作参照：<b>到了不算赢，没到不算输</b>。</p>
+    <p class="hint">淡带 = 对 D 级参数做小幅随机扰动后的结果区间（设定不确定性演示，不是统计置信区间）。虚线 10/50/40 只作参照：<b>到了不算赢，没到不算输</b>。</p>
   </section>
 
   <div class="grid-2">
@@ -165,15 +165,8 @@
     <p class="hint">四态只描述状态，不是分数：高兴 = 健康；警惕 = 出问题了；好奇 = 不确定要看更多；不知道 = 缺数据，不判断。</p>
   </section>
 
-  <section class="panel gated-block" id="internal-03">
-    <div class="gated-inner">
-      <h2>内网研判（绑定当前快照） <span class="tag m">仅内网 · 蒙版</span></h2>
-      <div id="snap-flag" class="small" style="margin-bottom:6px"></div>
-      <div id="internal-03-text" class="small" style="color:var(--dim)">内网研判待回填（蒙版位）。</div>
-      <p class="hint">规则：内网研判卡绑定快照 sha；参数一变，旧研判卡立刻变灰条“参数已变：以下为旧快照研判，已失效”——不自动隐藏、不冒充新结论。</p>
-    </div>
-    <div class="gated-lock"><div><b>🔒 内网研判区 · 需密码</b><span>点这里输入密码解锁</span></div></div>
-  </section>
+  
+
 </main>
 
 <script src="data/facts.js"></script>

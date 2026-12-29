@@ -51,8 +51,6 @@ PAGES = [
         ("份额图 canvas", r'id="chart-share-t"[\s\S]*?<canvas', False),
         ("分解图 canvas", r'id="chart-decomp"[\s\S]*?<canvas', False),
         ("四判据 + 不知道", r'id="crit-list"[\s\S]*?不知道', False),
-        ("同种子两次一致", r'✓ 同种子两次复算一致', False),
-        ("快照 id", r'快照 id [0-9a-f]{8}', False),
         ("临界线扫描 canvas", r'id="chart-scan-crit"[\s\S]*?<canvas', False),
         ("临界线结论", r'id="crit-scan-note"[\s\S]*?GDP 年均最高点', False),
     ]),
@@ -72,7 +70,6 @@ PAGES = [
         ("血统表含 T001", r'id="tbl-lineage"[\s\S]*?T001', False),
         ("缺口清单含 M004", r'id="missing-list"[\s\S]*?M004', False),
         
-        ("五硬指标 n=0 null", r'id="tbl-ledger"[\s\S]*?null', False),
         ("导出按钮", r'id="btn-csv"', False),
         ("KPI 账本 45 条", r'id="ek-rec"[^>]*>45 条<', False),
         ("证据星座 SVG", r'id="source-net"[\s\S]*?<(svg|canvas)', False),
@@ -81,8 +78,6 @@ PAGES = [
         ("反例表含 8.92%", r'id="tbl-154"[\s\S]*?8\.92%', False),
         ("反例表含 12.64%", r'id="tbl-154"[\s\S]*?12\.64%', False),
         ("参数表", r'id="tbl-params"[\s\S]*?spill_a1_to_ind', False),
-        ("复算按钮", r'id="btn-recompute"', False),
-        ("方法边界三项", r'DSGE[\s\S]*?LSTM[\s\S]*?DID', False),
         ("蒙特卡洛分布 canvas", r'id="chart-mc"[\s\S]*?<canvas', False),
         ("蒙特卡洛 P10/P50/P90", r'id="mc-cagr"[^>]*>\d+\.\d+% / \d+\.\d+% / \d+\.\d+%<', False),
         ("ρ×景气 增速地形 canvas", r'id="v13-heat"[\s\S]*?<canvas', False),
@@ -172,9 +167,11 @@ def main() -> int:
         visible = strip_scripts(dom)
         nan = "NaN" in visible
         undef = "undefined" in visible
-        page_ok = (err == "") and not nan and not undef
+        leak = re.search(r'内网|回填|红队|修参底稿|快照 id|账本指纹|yutai|reply\.txt|硬闸|修参流程|认账|不认账', visible)
+        page_ok = (err == "") and not nan and not undef and (leak is None)
         lines.append(f"| {page} | JS 运行时报错 | {'0 条 ✓' if err == '' else '✗ ' + err[:200]} |")
         lines.append(f"| {page} | 可见文本 NaN / undefined | {'无 ✓' if not (nan or undef) else '✗ 有'} |")
+        lines.append(f"| {page} | 内部流程词不出现 | {'✓' if leak is None else '✗ 泄露: ' + leak.group(0)} |")
         for label, pat, flags in checks:
             hit = re.search(pat, dom, re.S) is not None
             page_ok = page_ok and hit

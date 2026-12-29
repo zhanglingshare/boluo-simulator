@@ -6,13 +6,6 @@
   var $ = function (id) { return document.getElementById(id); };
   var CHECKED_AT = '2026-12-29';
 
-  /* 版本指纹 */
-  $('meta-kv').innerHTML = [
-    ['数据版本', META.data_version], ['模型版本', META.model_version + '（coord2032）'],
-    ['账本指纹 facts_sha16', META.facts_sha16], ['facts.json SHA-256', META.facts_file_sha256],
-    ['metrics_default.json SHA-256', META.metrics_file_sha256], ['默认参数指纹 params_sha', META.params_sha],
-    ['生成时间', META.generated_at], ['核验日', CHECKED_AT]
-  ].map(function (kv) { return '<div class="kv"><b>' + kv[0] + '</b><span class="mono" style="word-break:break-all">' + V12.esc(kv[1]) + '</span></div>'; }).join('');
 
   /* 血统表 */
   var all = F.records.map(function (r) { return Object.assign({ group: '年度数' }, r); })
@@ -57,8 +50,7 @@
   try { sealed = JSON.parse(localStorage.getItem('v12_blind_2026') || 'null'); } catch (e) { sealed = null; }
   if (sealed && sealed.sealed) {
     $('blind-acc-state').innerHTML = '<span class="chip warn" style="border-color:rgba(251,191,36,.6);color:var(--amber)">已密封</span>';
-    $('blind-acc').innerHTML = '本地已密封 1 条（' + V12.esc(sealed.choice) + '，' + new Date(sealed.at).toLocaleString('zh-CN') + '）。<br>密封指纹：<span class="mono">' +
-      V12.fnv1a(sealed.choice + '|' + sealed.at + '|20261229') + '</span> · 本地/课堂模式，未联网计票；揭晓前不公布汇总。';
+    $('blind-acc').innerHTML = '本地已密封 1 条（' + V12.esc(sealed.choice) + '，' + new Date(sealed.at).toLocaleString('zh-CN') + '）。本地/课堂模式，未联网计票；揭晓前不公布汇总。';
   } else {
     $('blind-acc-state').innerHTML = '<span class="chip unknown">未密封</span>';
     $('blind-acc').innerHTML = '尚未密封。去 <a href="duel.html#blind">04 对撞页</a> 提交你的判断；2026 年报公布后揭晓。';
@@ -89,16 +81,6 @@
   });
 
   /* 产线五硬指标 */
-  var lm = LEDGER.metrics || {};
-  var names = [['evidence_coverage', '证据覆盖率'], ['number_consistency', '数字一致率'], ['unconfirmed_items', '未确认项数量'], ['review_intercept_rate', '复核拦截率'], ['human_edit_rate', '人工改动率']];
-  $('tbl-ledger').innerHTML = '<thead><tr><th>硬指标</th><th class="num">值</th><th>说明</th></tr></thead><tbody>' +
-    names.map(function (n) {
-      var v = lm[n[0]];
-      return '<tr><td>' + n[1] + '</td><td class="num">' + (v === null || v === undefined ? '<span class="chip unknown">null</span>' : v) + '</td><td class="small">' +
-        ({ evidence_coverage: 'findings 里带 F/T 证据编号的比例', number_consistency: '1 − 数字违规数 / 抽检数字总数', unconfirmed_items: 'missing + warnings 条数',
-          review_intercept_rate: '被三道代码硬闸拦下的比例', human_edit_rate: '人工确认改动比例（需留痕）' })[n[0]] + '</td></tr>';
-    }).join('') + '</tbody>';
-  $('ledger-note').textContent = '产线样本 n=' + LEDGER.n + '。' + LEDGER.note;
 
   /* ================= v12.2 证据仪表盘：KPI 带 + 来源发布时间轴 ================= */
   (function () {
@@ -106,8 +88,6 @@
     $('ek-src').textContent = F.sources.length + ' 个';
     $('ek-miss').textContent = F.missing.length + ' 条';
     $('ek-target').textContent = (F.targets || []).length + ' 条';
-    $('ek-fp').textContent = META.facts_sha16 || '—';
-    $('ek-ver').textContent = '数据版本 ' + (F.data_version || '—');
 
   })();
 

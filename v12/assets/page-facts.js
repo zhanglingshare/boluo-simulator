@@ -84,7 +84,7 @@
     rows.map(function (r) {
       return '<tr><td class="mono">' + r.id + '</td><td>' + V12.esc(r.indicator) + '</td><td class="num">' + V12.esc(String(r.value)) + ' <span class="small">' + V12.esc(r.unit) + '</span></td><td>' + r.period + '</td><td>' + r.status + '</td><td><span class="tag ' + r.grade.toLowerCase() + '">' + r.grade + '</span></td><td><a href="' + r.url + '" target="_blank" rel="noopener">原文</a> <span class="small">' + r.publish_date + '</span></td></tr>';
     }).join('') + '</tbody>';
-  document.getElementById('facts-meta').textContent = '数据版本 ' + F.data_version + ' · 生成于 ' + F.generated_at + ' · 共 ' + F.records.length + ' 条 A 级记录 + ' + F.targets.length + ' 条参照项 + ' + F.missing.length + ' 条 null 缺口。';
+  document.getElementById('facts-meta').textContent = '共 ' + F.records.length + ' 条 A 级记录 + ' + F.targets.length + ' 条参照项 + ' + F.missing.length + ' 条 null 缺口，来自 ' + F.sources.length + ' 个公开出处。';
 
   /* ================= v12.2 事实仪表盘：KPI 带 + 三地结构对照 + 来源分布 ================= */
   (function () {
@@ -93,8 +93,6 @@
     $id('fk-src').textContent = F.sources.length + ' 个';
     $id('fk-ref').textContent = byId.F005 ? byId.F005.value.replace(/:/g, ' : ') : '—';
     $id('fk-miss').textContent = F.missing.length + ' 条';
-    $id('fk-fp').textContent = META.facts_sha16 || '—';
-    $id('fk-ver').textContent = '数据版本 ' + (F.data_version || '—');
 
     function parseStruct(v) { return String(v).split(':').map(Number); }
     var rowsC = [

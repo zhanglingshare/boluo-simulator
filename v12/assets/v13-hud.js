@@ -14,11 +14,11 @@
     hud.className = 'hud';
     hud.setAttribute('aria-hidden', 'true');
     hud.innerHTML =
-      '<div class="cell"><span class="k">DATA VERSION</span><span class="v">' + dv + '</span></div>' +
-      '<div class="cell"><span class="k">LEDGER FP</span><span class="v">' + fp + '</span></div>' +
-      '<div class="cell"><span class="k">SEED</span><span class="v"><em>20261229</em></span></div>' +
-      '<div class="cell"><span class="k">CHECKED</span><span class="v">2026-12-29</span></div>' +
-      '<div class="cell wide"><span class="led"><i></i>LOCAL MODEL · READY</span>' +
+      '<div class="cell"><span class="k">范围</span><span class="v">博罗 · 2032</span></div>' +
+      '<div class="cell"><span class="k">基准年</span><span class="v"><em>2025</em></span></div>' +
+      '<div class="cell"><span class="k">口径</span><span class="v">现价占比</span></div>' +
+      '<div class="cell"><span class="k">更新</span><span class="v">2026-12-29</span></div>' +
+      '<div class="cell wide"><span class="led"><i></i>四态 · 不打分 · 不排名</span>' +
       '<span class="eq"><i></i><i></i><i></i><i></i><i></i></span></div>';
     head.appendChild(hud);
   });

@@ -144,9 +144,4 @@
     bs.className = 'color-dim';
   }
 
-  /* ---- 内网研判蒙版位 ---- */
-  document.getElementById('snapshot-line').textContent = '快照 id：' + M.fnv1a(M.canonicalJson(m)) +
-    ' · 绑定 data.v12.20261229 · 内网研判回填后显示在此；数字始终来自本地模型，不来自 AI 文字。';
-  document.getElementById('internal-text').innerHTML =
-    '内网研判待回填（蒙版位）。回填流程：① 运行 <span class="mono">yutai_ai.py draft</span> 生成任务信封 → ② 内网 AI 回复存 <span class="mono">reply.txt</span> → ③ <span class="mono">receive</span> 过三道代码硬闸 → ④ 通过后才把研判粘到此处。本页不自撰冒充内网。';
 })();

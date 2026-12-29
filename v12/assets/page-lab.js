@@ -44,33 +44,6 @@
     rows.map(function (r) { return '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td class="num" style="white-space:normal">' + r[2] + '</td><td><span class="tag d">D</span></td><td class="small">' + r[3] + '</td></tr>'; }).join('') +
     '</tbody>';
 
-  /* ---- 同种子复算 + Python 快照对拍 ---- */
-  $('btn-recompute').addEventListener('click', function () {
-    var t0 = performance.now();
-    var a = M.simulate(M.DEFAULT_INPUTS);
-    var b = M.simulate(M.DEFAULT_INPUTS);
-    var ha = M.fnv1a(M.canonicalJson(a)), hb = M.fnv1a(M.canonicalJson(b));
-    var ms = (performance.now() - t0).toFixed(1);
-    var py = window.V12_METRICS_DEFAULT && window.V12_METRICS_DEFAULT.final;
-    var lines = [];
-    lines.push('JS 复算 #1 哈希：' + ha);
-    lines.push('JS 复算 #2 哈希：' + hb + '  → ' + (ha === hb ? '一致 ✓（同种子两次结果完全相同）' : '不一致 ✗'));
-    lines.push('耗时：' + ms + ' ms（两次模拟）');
-    if (py) {
-      var maxd = 0;
-      ['shares', 'multiples', 'avg_g'].forEach(function (k) {
-        for (var i = 0; i < py[k].length; i++) maxd = Math.max(maxd, Math.abs(Number(a.final[k][i]) - Number(py[k][i])));
-      });
-      maxd = Math.max(maxd, Math.abs(a.final.gdp_cagr - py.gdp_cagr), Math.abs(a.final.gdp - py.gdp));
-      lines.push('与 Python 生成的 metrics_default.json（v' + window.V12_METRICS_DEFAULT.meta.version + '）对拍：最大绝对差 = ' + maxd.toExponential(2) + ' → ' + (maxd < 1e-4 ? '一致 ✓' : '不一致 ✗'));
-      lines.push('Python 快照：结构 ' + py.shares.map(function (x) { return x.toFixed(2); }).join(' : ') + ' · GDP 年均 ' + (py.gdp_cagr * 100).toFixed(2) + '%');
-      lines.push('JS 实时：    结构 ' + a.final.shares.map(function (x) { return x.toFixed(2); }).join(' : ') + ' · GDP 年均 ' + (a.final.gdp_cagr * 100).toFixed(2) + '%');
-      lines.push('数据版本：' + (window.V12_META ? window.V12_META.data_version : '—') + ' · 模型版本 v' + a.meta.version + ' · seed ' + a.meta.seed);
-    }
-    $('recompute-out').textContent = lines.join('\n');
-    $('recompute-out').style.color = '#e6edf7';
-    V12.toast('复算完成：' + (ha === hb ? '两次一致' : '不一致！'));
-  });
 
   /* ---- 蒙特卡洛：设定不确定性分布（与 coord2032.mcSimulate 同款抖动规则、同 RNG 顺序） ---- */
   (function () {

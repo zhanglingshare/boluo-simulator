@@ -105,7 +105,7 @@
     modal.className = 'modal';
     modal.id = 'gate-modal';
     modal.innerHTML = '<div class="box"><h3>输入访问密码</h3>' +
-      '<div class="small">密码门只防误看，不构成安全边界；真正机密内容不得进公开仓库或公开页面。</div>' +
+      '<div class="small">解锁后可查看完整内容。</div>' +
       '<input type="password" id="gate-input" autocomplete="off" placeholder="密码">' +
       '<div class="err" id="gate-err"></div>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end">' +
@@ -141,8 +141,6 @@
       var blk = e.target.closest && e.target.closest('.gated-block');
       if (blk && !isUnlocked()) openGateModal();
     });
-    var ml = document.getElementById('v12-meta-line');
-    if (ml && window.V12_META) ml.textContent = '数据版本 ' + window.V12_META.data_version + ' · 模型版本 ' + window.V12_META.model_version + ' · 账本指纹 ' + window.V12_META.facts_sha16;
     applyGate();
   }
   function openGateModal() {
