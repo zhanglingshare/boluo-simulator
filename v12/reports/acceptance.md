@@ -1,6 +1,6 @@
 # 博罗 2032 协同账本 v12 · 验收报告
 
-生成时间：2026-12-29 17:43:19 UTC+08:00
+生成时间：2026-12-29 18:02:25 UTC+08:00
 
 ## 1. 逐页 DOM 检查（Chrome headless，file:// 离线）
 
@@ -20,6 +20,9 @@
 | facts.html | 2026 块含 721.1 | ✓ |
 | facts.html | 起点图 canvas | ✓ |
 | facts.html | 口径提醒三条 | ✓ |
+| facts.html | KPI 账本 45 条 | ✓ |
+| facts.html | 三地结构对照 canvas | ✓ |
+| facts.html | 来源分布 canvas | ✓ |
 | tunnel.html | JS 运行时报错 | 0 条 ✓ |
 | tunnel.html | 可见文本 NaN / undefined | 无 ✓ |
 | tunnel.html | 结构已渲染 | ✓ |
@@ -29,6 +32,8 @@
 | tunnel.html | 四判据 + 不知道 | ✓ |
 | tunnel.html | 同种子两次一致 | ✓ |
 | tunnel.html | 快照 id | ✓ |
+| tunnel.html | 临界线扫描 canvas | ✓ |
+| tunnel.html | 临界线结论 | ✓ |
 | duel.html | JS 运行时报错 | 0 条 ✓ |
 | duel.html | 可见文本 NaN / undefined | 无 ✓ |
 | duel.html | 对比表 | ✓ |
@@ -36,6 +41,9 @@
 | duel.html | 翻转扫描结论 | ✓ |
 | duel.html | 盲测按钮 | ✓ |
 | duel.html | 对撞图 canvas | ✓ |
+| duel.html | 六维雷达 canvas | ✓ |
+| duel.html | ρ 翻转边界 canvas | ✓ |
+| duel.html | 翻转边界结论 | ✓ |
 | evidence.html | JS 运行时报错 | 0 条 ✓ |
 | evidence.html | 可见文本 NaN / undefined | 无 ✓ |
 | evidence.html | 血统表含 F036 | ✓ |
@@ -43,6 +51,8 @@
 | evidence.html | 缺口清单含 M004 | ✓ |
 | evidence.html | 五硬指标 n=0 null | ✓ |
 | evidence.html | 导出按钮 | ✓ |
+| evidence.html | KPI 账本 45 条 | ✓ |
+| evidence.html | 来源时间轴 canvas | ✓ |
 | lab.html | JS 运行时报错 | 0 条 ✓ |
 | lab.html | 可见文本 NaN / undefined | 无 ✓ |
 | lab.html | 反例表含 8.92% | ✓ |
@@ -72,10 +82,10 @@
 | 页面 | 1440×1000 | 390×844 | 390 innerWidth | 390 scrollWidth | 390 溢出 | 390 JS 报错 |
 |---|---|---|---|---|---|---|
 | index.html | ✓ 303 KB | ✓ 115 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| facts.html | ✓ 319 KB | ✓ 88 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| tunnel.html | ✓ 254 KB | ✓ 112 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| duel.html | ✓ 177 KB | ✓ 102 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| evidence.html | ✓ 248 KB | ✓ 121 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| facts.html | ✓ 233 KB | ✓ 96 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| tunnel.html | ✓ 246 KB | ✓ 112 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| duel.html | ✓ 167 KB | ✓ 102 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| evidence.html | ✓ 193 KB | ✓ 96 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
 | lab.html | ✓ 244 KB | ✓ 98 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
 | sensitivity.html | ✓ 231 KB | ✓ 115 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
 

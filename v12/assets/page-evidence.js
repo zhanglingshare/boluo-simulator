@@ -99,4 +99,59 @@
           review_intercept_rate: '被三道代码硬闸拦下的比例', human_edit_rate: '人工确认改动比例（需留痕）' })[n[0]] + '</td></tr>';
     }).join('') + '</tbody>';
   $('ledger-note').textContent = '产线样本 n=' + LEDGER.n + '。' + LEDGER.note;
+
+  /* ================= v12.2 证据仪表盘：KPI 带 + 来源发布时间轴 ================= */
+  (function () {
+    $('ek-rec').textContent = F.records.length + ' 条';
+    $('ek-src').textContent = F.sources.length + ' 个';
+    $('ek-miss').textContent = F.missing.length + ' 条';
+    $('ek-target').textContent = (F.targets || []).length + ' 条';
+    $('ek-fp').textContent = META.facts_sha16 || '—';
+    $('ek-ver').textContent = '数据版本 ' + (F.data_version || '—');
+
+    var srcByUrl = {};
+    F.sources.forEach(function (s) { srcByUrl[s.url] = s; });
+    var cnt = {};
+    F.records.forEach(function (r) { cnt[r.url] = (cnt[r.url] || 0) + 1; });
+    function shortName(n) {
+      if (n.indexOf('统计公报') >= 0) return n.indexOf('惠州') >= 0 ? '惠州 2025 公报' : (n.indexOf('广东') >= 0 ? '广东 2025 公报' : '博罗 2025 公报');
+      if (n.indexOf('政府工作报告') >= 0) return '2026 政府工作报告';
+      if (n.indexOf('1-12月') >= 0) return '2025 1-12 月简析';
+      if (n.indexOf('前三季度') >= 0) return '2026 前三季简析';
+      if (n.indexOf('1-10月') >= 0) return '2026 1-10 月简析';
+      if (n.indexOf('月报') >= 0) return '2026 10 月月报';
+      if (n.indexOf('惠州日报') >= 0) return '惠州日报转载';
+      return n.slice(0, 12);
+    }
+    var rows = F.sources.map(function (s) {
+      return { name: shortName(s.name || ''), date: s.publish_date || '', n: cnt[s.url] || 0 };
+    }).sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+
+    var chart = V12.guardChart($('chart-timeline'));
+    if (chart) {
+      chart.setOption({
+        backgroundColor: 'transparent',
+        grid: { left: 136, right: 30, top: 16, bottom: 34 },
+        tooltip: {
+          backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 },
+          formatter: function (p) { var r = rows[p.value[1]]; return '<b>' + r.name + '</b><br>发布 ' + r.date + '<br>支撑 ' + r.n + ' 条'; }
+        },
+        xAxis: {
+          type: 'time', axisLabel: { color: '#93a3b8', fontSize: 10.5, formatter: '{MM}-{dd}' },
+          splitLine: { lineStyle: { color: 'rgba(40,55,79,0.5)' } }, axisLine: { lineStyle: { color: '#28374f' } }
+        },
+        yAxis: {
+          type: 'category', data: rows.map(function (r) { return r.name; }),
+          axisLabel: { color: '#cbd5e1', fontSize: 10.5 }, axisLine: { lineStyle: { color: '#28374f' } }
+        },
+        series: [{
+          type: 'scatter',
+          data: rows.map(function (r, i) { return { value: [r.date, i], symbolSize: Math.max(8, Math.min(34, 6 + r.n * 1.6)), itemStyle: { color: 'rgba(56,189,248,0.85)', borderColor: '#04121d', borderWidth: 1 } }; }),
+          label: { show: true, position: 'right', color: '#93a3b8', fontSize: 10, formatter: function (p) { return rows[p.value[1]].n + ' 条'; } }
+        }]
+      });
+      window.addEventListener('resize', function () { chart.resize(); });
+    }
+  })();
+
 })();

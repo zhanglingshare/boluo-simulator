@@ -16,6 +16,8 @@
   var slotB = { alloc: cloneAlloc(PRESETS.bal), ext: '平', rho: 0.55, preset: 'bal' };
   var ruler = 'gdp';
   var ch = V12.guardChart($('chart-duel'));
+  var chRadar = V12.guardChart($('chart-radar'));
+  var chEdge = V12.guardChart($('chart-edge'));
 
   /* ---------- hash ---------- */
   function parseHash() {
@@ -79,6 +81,87 @@
   }
   function simOf(slot) { return M.simulate({ allocation: slot.alloc, ext: slot.ext, rho: slot.rho, seed: SEED }); }
 
+
+  /* ---------- v12.2 六维雷达 + ρ 翻转边界 ---------- */
+  var RADAR = [
+    { name: 'GDP 年均', lo: 4, hi: 10, get: function (m) { return m.final.gdp_cagr * 100; } },
+    { name: '二产末年增速', lo: 2, hi: 12, get: function (m) { return m.final.last_g[1] * 100; } },
+    { name: '三产末年增速', lo: 0, hi: 12, get: function (m) { return m.final.last_g[2] * 100; } },
+    { name: '2032 三产占比', lo: 20, hi: 60, get: function (m) { return m.final.shares[2]; } },
+    { name: '传导份额', lo: 0, hi: 50, get: function (m) { return m.trans_share * 100; } },
+    { name: '一产倍数', lo: 0.9, hi: 1.8, get: function (m) { return m.final.multiples[0]; } }
+  ];
+  function norm(v, lo, hi) { var x = (v - lo) / (hi - lo) * 100; return Math.max(0, Math.min(100, x)); }
+
+  function drawRadar(mA, mB) {
+    if (!chRadar) return;
+    chRadar.setOption({
+      backgroundColor: 'transparent',
+      legend: { top: 0, right: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: '#93a3b8', fontSize: 11 }, data: ['A 盘', 'B 盘'] },
+      tooltip: { backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 } },
+      radar: {
+        center: ['50%', '55%'], radius: '64%',
+        indicator: RADAR.map(function (r) { return { name: r.name, max: 100 }; }),
+        axisName: { color: '#93a3b8', fontSize: 11 },
+        splitLine: { lineStyle: { color: 'rgba(40,55,79,0.75)' } },
+        splitArea: { areaStyle: { color: ['rgba(13,20,34,0.35)', 'rgba(13,20,34,0.1)'] } },
+        axisLine: { lineStyle: { color: 'rgba(40,55,79,0.9)' } }
+      },
+      series: [{
+        type: 'radar', symbolSize: 4,
+        data: [
+          { name: 'A 盘', value: RADAR.map(function (r) { return +norm(r.get(mA), r.lo, r.hi).toFixed(1); }),
+            lineStyle: { color: '#38bdf8', width: 2 }, itemStyle: { color: '#38bdf8' }, areaStyle: { color: 'rgba(56,189,248,0.16)' } },
+          { name: 'B 盘', value: RADAR.map(function (r) { return +norm(r.get(mB), r.lo, r.hi).toFixed(1); }),
+            lineStyle: { color: '#fbbf24', width: 2 }, itemStyle: { color: '#fbbf24' }, areaStyle: { color: 'rgba(251,191,36,0.14)' } }
+        ]
+      }]
+    }, true);
+  }
+
+  function drawEdge() {
+    if (!chEdge) return;
+    var xs = [], a = [], b = [];
+    for (var i = 0; i <= 14; i++) {
+      var rr = 0.2 + i * 0.05;
+      xs.push(+rr.toFixed(2));
+      var ra = M.simulate({ allocation: slotA.alloc, ext: slotA.ext, rho: rr, seed: SEED });
+      var rb = M.simulate({ allocation: slotB.alloc, ext: slotB.ext, rho: rr, seed: SEED });
+      a.push(+(ra.final.gdp_cagr * 100).toFixed(3));
+      b.push(+(rb.final.gdp_cagr * 100).toFixed(3));
+    }
+    chEdge.setOption({
+      backgroundColor: 'transparent',
+      grid: { left: 48, right: 20, top: 30, bottom: 34 },
+      legend: { top: 0, right: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: '#93a3b8', fontSize: 11 }, data: ['A 盘', 'B 盘'] },
+      tooltip: { trigger: 'axis', backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 },
+        formatter: function (ps) { var out = ['ρ = ' + ps[0].axisValue]; ps.forEach(function (p) { out.push(p.marker + p.seriesName + ' ' + Number(p.value).toFixed(2) + '%'); }); return out.join('<br>'); } },
+      xAxis: { type: 'category', data: xs, axisLabel: { color: '#93a3b8', fontSize: 10.5, interval: 1 }, axisLine: { lineStyle: { color: '#28374f' } } },
+      yAxis: { type: 'value', scale: true, axisLabel: { color: '#93a3b8', fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.55)' } } },
+      series: [
+        { name: 'A 盘', type: 'line', data: a, smooth: 0.2, symbol: 'circle', symbolSize: 4, lineStyle: { color: '#38bdf8', width: 2.4 }, itemStyle: { color: '#38bdf8' },
+          markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', width: 1, color: '#f87171' }, label: { color: '#f87171', fontSize: 10, formatter: '家底警惕 5.5%' },
+            data: [{ yAxis: 5.5 }, { yAxis: 7.0, lineStyle: { color: '#34d399' }, label: { color: '#34d399', fontSize: 10, formatter: '家底高兴 7.0%' } }] } },
+        { name: 'B 盘', type: 'line', data: b, smooth: 0.2, symbol: 'circle', symbolSize: 4, lineStyle: { color: '#fbbf24', width: 2.4 }, itemStyle: { color: '#fbbf24' } }
+      ]
+    }, true);
+    // 交叉点
+    var cross = null;
+    for (var j = 1; j < xs.length; j++) {
+      if ((a[j] - b[j]) * (a[j - 1] - b[j - 1]) <= 0 && a[j] !== b[j]) {
+        var t = (b[j - 1] - a[j - 1]) / ((a[j] - a[j - 1]) - (b[j] - b[j - 1]));
+        cross = xs[j - 1] + (xs[j] - xs[j - 1]) * Math.max(0, Math.min(1, t));
+        break;
+      }
+    }
+    var head = a[0] > b[0] ? 'A 盘' : 'B 盘', tail = a[a.length - 1] > b[b.length - 1] ? 'A 盘' : 'B 盘';
+    var note = cross === null
+      ? '两条线不交叉：ρ 从 0.2 到 0.9，<b>' + tail + ' 一直更高</b>（ρ=0.2 时 ' + a[0].toFixed(2) + '% vs ' + b[0].toFixed(2) + '%；ρ=0.9 时 ' + a[a.length - 1].toFixed(2) + '% vs ' + b[b.length - 1].toFixed(2) + '%）。'
+      : '两条线在 <b>ρ ≈ ' + cross.toFixed(2) + '</b> 交叉：低于它 <b>' + head + '</b> 更高，高于它 <b>' + tail + '</b> 更高。ρ=0.2 时 ' + a[0].toFixed(2) + '% vs ' + b[0].toFixed(2) + '%；ρ=0.9 时 ' + a[a.length - 1].toFixed(2) + '% vs ' + b[b.length - 1].toFixed(2) + '%。';
+    note += '<span style="color:var(--faint)">（ρ 只改协同转化率，分配与景气各自不动；交叉即“谁更好”的翻转点。）</span>';
+    $('edge-note').innerHTML = note;
+  }
+
   function slotHtml(tag, slot, m) {
     $(tag + '-name').textContent = slot.preset ? '· ' + PRESETS[slot.preset].name : '· 自定义';
     $(tag + '-alloc').innerHTML = '农业 <b>' + slot.alloc.agri + '</b> / 工业 <b>' + slot.alloc.ind + '</b> / 三产 <b>' + slot.alloc.srv + '</b>（合计 100） · 外部景气 <b>' + slot.ext + '</b> · ρ <b>' + slot.rho + '</b>';
@@ -95,6 +178,8 @@
     var mA = simOf(slotA), mB = simOf(slotB);
     slotHtml('a', slotA, mA); slotHtml('b', slotB, mB);
     markSeg('ruler', 'data-r', ruler);
+    drawRadar(mA, mB);
+    drawEdge();
 
     // 尺子
     var useJobs = ruler === 'jobs';
@@ -189,7 +274,7 @@
     } else V12.toast('请手动复制地址栏');
   });
 
-  window.addEventListener('resize', function () { if (ch) ch.resize(); });
+  window.addEventListener('resize', function () { [ch, chRadar, chEdge].forEach(function (c) { if (c) c.resize(); }); });
 
   parseHash();
   render();

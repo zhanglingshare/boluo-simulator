@@ -38,6 +38,9 @@ PAGES = [
         ("2026 块含 721.1", r'id="blk-2026"[\s\S]*?721\.1', False),
         ("起点图 canvas", r'id="chart-base"[\s\S]*?<canvas', False),
         ("口径提醒三条", r'现价占比 ≠ 不变价增速', False),
+        ("KPI 账本 45 条", r'id="fk-rec"[^>]*>45 条<', False),
+        ("三地结构对照 canvas", r'id="chart-compare"[\s\S]*?<canvas', False),
+        ("来源分布 canvas", r'id="chart-src"[\s\S]*?<canvas', False),
     ]),
     ("tunnel.html", "03 风洞", [
         ("结构已渲染", r'id="st-struct"[^>]*>\d+\.\d : \d+\.\d : \d+\.\d<', False),
@@ -47,6 +50,8 @@ PAGES = [
         ("四判据 + 不知道", r'id="crit-list"[\s\S]*?不知道', False),
         ("同种子两次一致", r'✓ 同种子两次复算一致', False),
         ("快照 id", r'快照 id [0-9a-f]{8}', False),
+        ("临界线扫描 canvas", r'id="chart-scan-crit"[\s\S]*?<canvas', False),
+        ("临界线结论", r'id="crit-scan-note"[\s\S]*?GDP 年均最高点', False),
     ]),
     ("duel.html", "04 对撞", [
         ("对比表", r'id="tbl-duel"[\s\S]*?A 盘', False),
@@ -54,6 +59,9 @@ PAGES = [
         ("翻转扫描结论", r'id="scan-note"[^>]*>[^<]{8,}', False),
         ("盲测按钮", r'data-c="能"', False),
         ("对撞图 canvas", r'id="chart-duel"[\s\S]*?<canvas', False),
+        ("六维雷达 canvas", r'id="chart-radar"[\s\S]*?<canvas', False),
+        ("ρ 翻转边界 canvas", r'id="chart-edge"[\s\S]*?<canvas', False),
+        ("翻转边界结论", r'id="edge-note"[\s\S]*?(交叉|不交叉)', False),
     ]),
     ("evidence.html", "05 证据", [
         ("血统表含 F036", r'id="tbl-lineage"[\s\S]*?F036', False),
@@ -62,6 +70,8 @@ PAGES = [
         
         ("五硬指标 n=0 null", r'id="tbl-ledger"[\s\S]*?null', False),
         ("导出按钮", r'id="btn-csv"', False),
+        ("KPI 账本 45 条", r'id="ek-rec"[^>]*>45 条<', False),
+        ("来源时间轴 canvas", r'id="chart-timeline"[\s\S]*?<canvas', False),
     ]),
     ("lab.html", "06 模型室", [
         ("反例表含 8.92%", r'id="tbl-154"[\s\S]*?8\.92%', False),

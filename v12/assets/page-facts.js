@@ -3,6 +3,7 @@
   'use strict';
   V12.mountChrome('facts');
   var F = window.V12_FACTS, byId = {};
+  function $id(id) { return document.getElementById(id); }
   F.records.concat(F.targets || []).forEach(function (r) { byId[r.id] = r; });
 
   function li(id) {
@@ -84,4 +85,82 @@
       return '<tr><td class="mono">' + r.id + '</td><td>' + V12.esc(r.indicator) + '</td><td class="num">' + V12.esc(String(r.value)) + ' <span class="small">' + V12.esc(r.unit) + '</span></td><td>' + r.period + '</td><td>' + r.status + '</td><td><span class="tag ' + r.grade.toLowerCase() + '">' + r.grade + '</span></td><td><a href="' + r.url + '" target="_blank" rel="noopener">原文</a> <span class="small">' + r.publish_date + '</span></td></tr>';
     }).join('') + '</tbody>';
   document.getElementById('facts-meta').textContent = '数据版本 ' + F.data_version + ' · 生成于 ' + F.generated_at + ' · 共 ' + F.records.length + ' 条 A 级记录 + ' + F.targets.length + ' 条参照项 + ' + F.missing.length + ' 条 null 缺口。';
+
+  /* ================= v12.2 事实仪表盘：KPI 带 + 三地结构对照 + 来源分布 ================= */
+  (function () {
+    var META = window.V12_META || {};
+    $id('fk-rec').textContent = F.records.length + ' 条';
+    $id('fk-src').textContent = F.sources.length + ' 个';
+    $id('fk-ref').textContent = byId.F005 ? byId.F005.value.replace(/:/g, ' : ') : '—';
+    $id('fk-miss').textContent = F.missing.length + ' 条';
+    $id('fk-fp').textContent = META.facts_sha16 || '—';
+    $id('fk-ver').textContent = '数据版本 ' + (F.data_version || '—');
+
+    function parseStruct(v) { return String(v).split(':').map(Number); }
+    var rowsC = [
+      { name: '博罗 2025', v: parseStruct(byId.F005.value) },
+      { name: '惠州 2025', v: parseStruct(byId.F043.value) },
+      { name: '广东 2025', v: parseStruct(byId.F045.value) }
+    ];
+    var cCmp = V12.guardChart($id('chart-compare'));
+    if (cCmp) {
+      var cols = ['#4ade80', '#60a5fa', '#fbbf24'];
+      cCmp.setOption({
+        backgroundColor: 'transparent',
+        grid: { left: 78, right: 18, top: 18, bottom: 26 },
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 } },
+        legend: { show: true, top: 0, right: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: '#93a3b8', fontSize: 11 }, data: ['一产', '二产', '三产'] },
+        xAxis: { type: 'value', max: 100, axisLabel: { color: '#93a3b8', fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.5)' } } },
+        yAxis: { type: 'category', data: rowsC.map(function (r) { return r.name; }).reverse(), axisLabel: { color: '#cbd5e1', fontSize: 12 }, axisLine: { lineStyle: { color: '#28374f' } } },
+        series: ['一产', '二产', '三产'].map(function (nm, i) {
+          return {
+            name: nm, type: 'bar', stack: 's', barWidth: 26,
+            data: rowsC.map(function (r) { return r.v[i]; }).reverse(),
+            itemStyle: { color: cols[i] },
+            label: { show: true, color: '#04121d', fontWeight: 700, fontSize: 11, formatter: function (p) { return p.value.toFixed(1) + '%'; } }
+          };
+        })
+      });
+      window.addEventListener('resize', function () { cCmp.resize(); });
+    }
+
+    /* 来源分布 */
+    var srcByUrl = {};
+    F.sources.forEach(function (s) { srcByUrl[s.url] = s; });
+    var cnt = {};
+    F.records.forEach(function (r) { cnt[r.url] = (cnt[r.url] || 0) + 1; });
+    function shortName(n) {
+      if (n.indexOf('统计公报') >= 0) return n.indexOf('惠州') >= 0 ? '惠州 2025 公报' : (n.indexOf('广东') >= 0 ? '广东 2025 公报' : '博罗 2025 公报');
+      if (n.indexOf('政府工作报告') >= 0) return '博罗 2026 政府工作报告';
+      if (n.indexOf('1-12月') >= 0) return '2025 1-12 月简析';
+      if (n.indexOf('前三季度') >= 0) return '2026 前三季简析';
+      if (n.indexOf('1-10月') >= 0) return '2026 1-10 月简析';
+      if (n.indexOf('月报') >= 0) return '2026 10 月月报';
+      if (n.indexOf('惠州日报') >= 0) return '惠州日报转载';
+      return n.slice(0, 12);
+    }
+    var srcRows = Object.keys(cnt).map(function (u) {
+      var s = srcByUrl[u] || {};
+      return { name: shortName(s.name || u), date: (s.publish_date || '').slice(5), n: cnt[u] };
+    }).sort(function (a, b) { return b.n - a.n; });
+    var cSrc = V12.guardChart($id('chart-src'));
+    if (cSrc) {
+      cSrc.setOption({
+        backgroundColor: 'transparent',
+        grid: { left: 152, right: 40, top: 10, bottom: 24 },
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 },
+          formatter: function (ps) { var r = srcRows[ps[0].dataIndex]; return '<b>' + r.name + '</b><br>支撑 ' + r.n + ' 条 · 发布 ' + (r.date || '—'); } },
+        xAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#93a3b8', fontSize: 11 }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.5)' } } },
+        yAxis: { type: 'category', data: srcRows.map(function (r) { return r.name + (r.date ? '（' + r.date + '）' : ''); }).reverse(),
+          axisLabel: { color: '#cbd5e1', fontSize: 11 }, axisLine: { lineStyle: { color: '#28374f' } } },
+        series: [{
+          name: '条目数', type: 'bar', barWidth: 14,
+          data: srcRows.map(function (r) { return r.n; }).reverse(),
+          itemStyle: { color: 'rgba(56,189,248,0.75)', borderRadius: [0, 4, 4, 0] },
+          label: { show: true, position: 'right', color: '#93a3b8', fontSize: 11, formatter: '{c} 条' }
+        }]
+      });
+      window.addEventListener('resize', function () { cSrc.resize(); });
+    }
+  })();
 })();

@@ -88,6 +88,7 @@
   var chShare = V12.guardChart($('chart-share-t'));
   var chMult = V12.guardChart($('chart-mult'));
   var chDecomp = V12.guardChart($('chart-decomp'));
+  var chCrit = V12.guardChart($('chart-scan-crit'));
   var COL = ['#4ade80', '#60a5fa', '#fbbf24'];
   var NM = ['一产', '二产', '三产'];
 
@@ -236,6 +237,93 @@
   }
 
   /* ---------- 主渲染 ---------- */
+
+  function drawCritScan(m, inputs, params) {
+    if (!chCrit) return;
+    var a = inputs.allocation;
+    var baseRem = a.agri + a.ind;
+    var xs = [], cagr = [], g2 = [];
+    for (var s3 = 0; s3 <= 100; s3 += 5) {
+      var rem = 100 - s3;
+      var a1 = baseRem > 0 ? rem * a.agri / baseRem : rem / 2;
+      var a2 = rem - a1;
+      var r = M.simulate(Object.assign({}, inputs, { allocation: { agri: a1, ind: a2, srv: s3 } }), params);
+      xs.push(s3);
+      cagr.push(+(r.final.gdp_cagr * 100).toFixed(3));
+      g2.push(+(r.final.last_g[1] * 100).toFixed(3));
+    }
+    // 重新组装为 [x, y]
+    var dCagr = xs.map(function (x, i) { return [x, cagr[i]]; });
+    var dG2 = xs.map(function (x, i) { return [x, g2[i]]; });
+    var curSrv = a.srv;
+
+    function crossBelow(arr, thr) {
+      for (var i = 1; i < xs.length; i++) {
+        if (arr[i] < thr && arr[i - 1] >= thr) return xs[i];
+      }
+      if (arr[0] < thr) return xs[0];
+      return null;
+    }
+    var peakI = 0;
+    for (var k = 1; k < cagr.length; k++) if (cagr[k] > cagr[peakI]) peakI = k;
+
+    chCrit.setOption({
+      backgroundColor: 'transparent',
+      grid: { left: 50, right: 26, top: 34, bottom: 34 },
+      legend: { top: 0, right: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: '#93a3b8', fontSize: 11 }, data: ['GDP 年均', '二产末年增速'] },
+      tooltip: {
+        trigger: 'axis', backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 },
+        formatter: function (ps) {
+          var out = ['三产点数 ' + ps[0].axisValue + '（其余两业按比例分）'];
+          ps.forEach(function (p) { out.push(p.marker + p.seriesName + ' ' + Number(p.value[1]).toFixed(2) + '%'); });
+          return out.join('<br>');
+        }
+      },
+      xAxis: {
+        type: 'value', min: 0, max: 100, interval: 10,
+        name: '三产推动力点数', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: '#93a3b8', fontSize: 11 },
+        axisLabel: { color: '#93a3b8', fontSize: 11 }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.45)' } }
+      },
+      yAxis: {
+        type: 'value', name: '%', nameTextStyle: { color: '#93a3b8', fontSize: 11 },
+        axisLabel: { color: '#93a3b8', fontSize: 11, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: 'rgba(40,55,79,0.55)' } }, scale: true
+      },
+      series: [
+        {
+          name: 'GDP 年均', type: 'line', data: dCagr, smooth: 0.2, symbol: 'circle', symbolSize: 4,
+          lineStyle: { color: '#38bdf8', width: 2.4 }, itemStyle: { color: '#38bdf8' }, z: 5,
+          markLine: {
+            silent: true, symbol: 'none',
+            lineStyle: { type: 'dashed', width: 1, color: '#f87171' },
+            label: { color: '#f87171', fontSize: 10, position: 'insideEndTop' },
+            data: [{ yAxis: 5.5, label: { formatter: '家底警惕 5.5%' } }, { yAxis: 7.0, label: { formatter: '家底高兴 7.0%' } },
+              { xAxis: curSrv, lineStyle: { color: '#e2e8f0', type: 'solid', width: 1.2, opacity: 0.8 }, label: { color: '#e2e8f0', fontSize: 11, formatter: '当前 三产 ' + curSrv, position: 'insideEndTop' } }]
+          }
+        },
+        {
+          name: '二产末年增速', type: 'line', data: dG2, smooth: 0.2, symbol: 'circle', symbolSize: 4,
+          lineStyle: { color: '#60a5fa', width: 2.4 }, itemStyle: { color: '#60a5fa' }, z: 4,
+          markLine: {
+            silent: true, symbol: 'none',
+            lineStyle: { type: 'dashed', width: 1, color: '#fbbf24' },
+            label: { color: '#fbbf24', fontSize: 10, position: 'insideEndTop' },
+            data: [{ yAxis: 5.5, label: { formatter: '发动机警惕 5.5%' } }, { yAxis: 7.5, label: { formatter: '发动机高兴 7.5%' } }]
+          }
+        }
+      ]
+    }, true);
+
+    var g2w = crossBelow(g2, 5.5);
+    var capw = crossBelow(cagr, 5.5);
+    var note = '<b>当前盘（三产 ' + curSrv + ' 点）：</b>GDP 年均 ' + (m.final.gdp_cagr * 100).toFixed(2) + '%，二产末年增速 ' + (m.final.last_g[1] * 100).toFixed(2) + '%。';
+    note += ' 在这条扫描线上，GDP 年均最高点在<b>三产 ' + xs[peakI] + ' 点（' + cagr[peakI].toFixed(2) + '%）</b>，再往三产挪就开始往下走。';
+    if (g2w !== null) note += ' 三产超过 <b>' + (g2w - 5) + '→' + g2w + ' 点</b>之间，二产末年增速跌破 5.5%，发动机转警惕。';
+    if (capw !== null) note += ' 三产约 <b>' + (capw - 5) + '→' + capw + ' 点</b>以上，GDP 年均跌破 5.5%，家底转警惕。';
+    note += '<span style="color:var(--faint)">（扫描只改三产点数、其余按比例分，外/ρ/参数都用当前档；不是“凑 1:5:4”。）</span>';
+    $('crit-scan-note').innerHTML = note;
+  }
+
   var lastRendered = null;
   var internalSnap = null; // 预留：内网研判回填时存 {snap, text}
   function render() {
@@ -273,6 +361,7 @@
     drawShare(m, mc);
     drawMult(m);
     drawDecomp(m);
+    drawCritScan(m, inputs, params);
 
     $('det-line').textContent = (same ? '✓ 同种子两次复算一致' : '✗ 复算不一致（请报告）') + ' · 快照 id ' + snap + ' · seed ' + m.meta.seed +
       ' · 参数+种子已写进地址栏 #（复制链接即可复现）';
@@ -315,7 +404,7 @@
     document.body.classList.toggle('present');
     var on = document.body.classList.contains('present');
     this.textContent = on ? '退出投屏' : '投屏模式';
-    setTimeout(function () { [chShare, chMult, chDecomp].forEach(function (c) { if (c) c.resize(); }); }, 60);
+    setTimeout(function () { [chShare, chMult, chDecomp, chCrit].forEach(function (c) { if (c) c.resize(); }); }, 60);
   });
   $('btn-reset').addEventListener('click', function () {
     state = { allocation: { agri: 20, ind: 45, srv: 35 }, ext: '平', rho: 0.55, seed: 20261229 };
@@ -324,7 +413,7 @@
     V12.toast('已回到默认盘（20 / 45 / 35 · 外平 · ρ中）');
   });
 
-  window.addEventListener('resize', function () { [chShare, chMult, chDecomp].forEach(function (c) { if (c) c.resize(); }); });
+  window.addEventListener('resize', function () { [chShare, chMult, chDecomp, chCrit].forEach(function (c) { if (c) c.resize(); }); });
 
   syncSliders(); markSeg('seg-ext', state.ext); markSeg('seg-rho', state.rho);
   render();

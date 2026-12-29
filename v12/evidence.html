@@ -14,6 +14,20 @@
     <p class="lede">数据血统表：指标 / 值 / 期 / 发布日 / 口径 / 分级 / 核验日 / 原文链接。缺失一律 null，不编数。</p>
   </div>
 
+  <section class="kpi-band" id="ev-kpis">
+    <div class="kpi cy"><div class="k">账本条目</div><div class="v" id="ek-rec">--</div><div class="s">A 级 · 逐条引文</div></div>
+    <div class="kpi am"><div class="k">公开来源</div><div class="v" id="ek-src">--</div><div class="s">官方公报 / 简析 / 月报</div></div>
+    <div class="kpi gr"><div class="k">缺口（null）</div><div class="v" id="ek-miss">--</div><div class="s">缺就写 null，不编</div></div>
+    <div class="kpi vi"><div class="k">参照项</div><div class="v" id="ek-target">--</div><div class="s">T001 · 1:5:4 无官方出处</div></div>
+    <div class="kpi wh"><div class="k">账本指纹</div><div class="v mono" id="ek-fp" style="font-size:17px">--</div><div class="s" id="ek-ver">数据版本 —</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>来源发布时间轴 <span class="tag a">9 个出处 · 点大小 = 支撑条目数</span></h2>
+    <div id="chart-timeline" class="chart"></div>
+    <p class="hint">横轴 = 发布日期；纵轴 = 出处。越靠右越新；高频简析/月报在右侧。一个来源出问题，右侧受影响的条目最多——这就是“来源集中度”的风险。</p>
+  </section>
+
   <section class="panel">
     <h2>数据版本与指纹</h2>
     <div id="meta-kv" class="small"></div>
@@ -65,6 +79,7 @@
 <script src="data/facts.js"></script>
 <script src="data/meta.js"></script>
 <script src="data/ledger_summary.js"></script>
+<script src="vendor/echarts.min.js"></script>
 <script src="assets/v12.js"></script>
 <script src="assets/page-evidence.js"></script>
 </body>

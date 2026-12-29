@@ -14,6 +14,27 @@
     <p class="lede">只放能回溯到官方原文的公开数字（A 级）。这一页没有任何 2032 预测；初步数与年报数分块，不混算。</p>
   </div>
 
+  <section class="kpi-band" id="facts-kpis">
+    <div class="kpi cy"><div class="k">账本条目</div><div class="v" id="fk-rec">--</div><div class="s">全部 A 级 · 逐条带原文与发布日</div></div>
+    <div class="kpi am"><div class="k">公开来源</div><div class="v" id="fk-src">--</div><div class="s">公报 / 简析 / 月报 / 政府工作报告</div></div>
+    <div class="kpi gr"><div class="k">结构参照</div><div class="v" id="fk-ref" style="font-size:19px">--</div><div class="s">博罗 2025（现价占比 %）</div></div>
+    <div class="kpi vi"><div class="k">缺口（null）</div><div class="v" id="fk-miss">--</div><div class="s">公开渠道没有就写 null，不编</div></div>
+    <div class="kpi wh"><div class="k">账本指纹</div><div class="v mono" id="fk-fp" style="font-size:17px">--</div><div class="s" id="fk-ver">数据版本 —</div></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>同一个 2025：博罗 vs 惠州 vs 广东 <span class="tag a">A 级 · 现价占比</span></h2>
+      <div id="chart-compare" class="chart short"></div>
+      <p class="hint">三地同口径（2025 年、现价占比）并排：博罗二产占比 54.6%，高于惠州 53.2%、远高于广东 37.7%；三产 34.7%，低于惠州 41.6%、广东 58.3%。<b>只是对照，不是目标</b>。</p>
+    </section>
+    <section class="panel">
+      <h2>来源分布：45 条数从哪来 <span class="tag a">9 个公开出处</span></h2>
+      <div id="chart-src" class="chart short"></div>
+      <p class="hint">每条柱子 = 该出处支撑的账本条目数，括号里是发布日。来源越集中，单点失真的风险越高；月报/简析类为月度高频。</p>
+    </section>
+  </div>
+
   <div class="grid-2">
     <section class="panel">
       <h2>2025 起点：三次产业结构 <span class="tag a">A 级 · 快报数</span></h2>
