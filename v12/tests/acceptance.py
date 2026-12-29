@@ -27,7 +27,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = [
     ("index.html", "01 结论", [
         ("一句话判断已渲染", r'id="headline"[^>]*>(?!加载中)[^<]{10,}', False),
-        ("核心差距数已渲染", r'id="core-gap"[^>]*>\d+%', False),
+        ("核心差距数已渲染", r'id="core-gap"[^>]*>\d+(\.\d+)?%', False),
         ("三张体检灯", r'id="lamps"[^>]*>[\s\S]*?chip', False),
         ("图表 canvas 已出", r'id="chart-share"[\s\S]*?<canvas', False),
         ("盲测窄条", r'id="blind-status"', False),
@@ -69,6 +69,18 @@ PAGES = [
         ("参数表", r'id="tbl-params"[\s\S]*?spill_a1_to_ind', False),
         ("复算按钮", r'id="btn-recompute"', False),
         ("方法边界三项", r'DSGE[\s\S]*?LSTM[\s\S]*?DID', False),
+        ("蒙特卡洛分布 canvas", r'id="chart-mc"[\s\S]*?<canvas', False),
+        ("蒙特卡洛 P10/P50/P90", r'id="mc-cagr"[^>]*>\d+\.\d+% / \d+\.\d+% / \d+\.\d+%<', False),
+    ]),
+    ("sensitivity.html", "07 敏感度", [
+        ("KPI 结构 8.8 : 58.7 : 32.5", r'id="k-struct"[^>]*>8\.8 : 58\.7 : 32\.5<', False),
+        ("KPI 网格 2079", r'id="k-grid"[^>]*>2079<', False),
+        ("龙卷风图 canvas", r'id="chart-tornado"[\s\S]*?<canvas', False),
+        ("龙卷风 Top3 含外部景气", r'id="tornado-top3"[\s\S]*?外部景气', False),
+        ("前沿图 canvas", r'id="chart-frontier"[\s\S]*?<canvas', False),
+        ("九宫格 9 格", r'id="mx-scen"[\s\S]*?class="cell"[\s\S]*?class="cell"[\s\S]*?class="cell"', False),
+        ("边际回报表", r'id="tbl-marginal"[\s\S]*?工业 −10 → 三产 \+10', False),
+        ("三条读法", r'id="rules"[\s\S]*?免费午餐', False),
     ]),
 ]
 

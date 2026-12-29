@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>07 敏感度实验室 · 博罗 2032 协同账本 v12</title>
+  <link rel="stylesheet" href="assets/v12.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="page-head">
+    <div class="kicker">07 · 敏感度实验室</div>
+    <h1>哪根绳子最值得先拉：把 2032 账本翻过来看</h1>
+    <p class="lede">固定默认盘（20 / 45 / 35 · 外平 · ρ中）与固定种子，把 D 级参数逐根拨到低/高两端，看 2032 怎么动；再把 2 079 个分配组合铺开，找那条“不可兼得”的边界。敏感性是设定演示，不是预测精度。</p>
+  </div>
+
+  <section class="kpi-band" id="sens-kpis">
+    <div class="kpi cy"><div class="k">默认盘 · 2032 结构</div><div class="v" id="k-struct" style="font-size:clamp(16px,1.7vw,21px);letter-spacing:0">--</div><div class="s">一产 : 二产 : 三产（%）</div></div>
+    <div class="kpi am"><div class="k">默认盘 · GDP 年均</div><div class="v" id="k-cagr">--</div><div class="s" id="k-gdp-sub">—</div></div>
+    <div class="kpi vi"><div class="k">默认盘 · 传导份额</div><div class="v" id="k-ts">--</div><div class="s">三产增长里工业传导的份额</div></div>
+    <div class="kpi wh"><div class="k">扫描网格</div><div class="v" id="k-grid">--</div><div class="s">分配 231 组 × 9 情景（景气 × ρ）</div></div>
+    <div class="kpi gr"><div class="k">扰动参数</div><div class="v" id="k-nparam">--</div><div class="s">每根只动一次，其他不动</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>01 · 参数龙卷风 <span class="tag d">D 级设定 · 单参数扰动</span></h2>
+    <div class="row" style="align-items:center;gap:12px;margin-bottom:6px">
+      <div class="seg" id="seg-metric">
+        <button data-v="cagr" class="on" type="button">GDP 年均</button>
+        <button data-v="srv" type="button">三产占比</button>
+        <button data-v="trans" type="button">传导份额</button>
+      </div>
+      <span class="small" id="tornado-note">—</span>
+    </div>
+    <div id="chart-tornado" class="chart tall"></div>
+    <p class="hint">每根条 = 只把这根参数拨到「低 / 高」端、其余不动，2032 结果相对默认盘的偏移。条越长越该盯；左右不对称 = 模型在这里有非线性。</p>
+    <div id="tornado-top3" class="note">计算中…</div>
+  </section>
+
+  <section class="panel">
+    <h2>02 · 分配的有效前沿 <span class="tag d">2 079 组 · 步长 5 点</span></h2>
+    <div id="chart-frontier" class="chart tall"></div>
+    <p class="hint">每点 = 一个分配组合（农业 / 工业 / 三产推动力合计 100）在 9 种「景气 × 协同转化率」下的平均表现。横轴 2032 三产占比，纵轴 GDP 年均，颜色 = 传导份额。细线 = 给定三产占比能拿到的最高 GDP 年均（前沿）；<b>竖虚线 40% 只作 1:5:4 参照，不是目标，不计算达标概率</b>。</p>
+    <div id="frontier-note" class="note">计算中…</div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>03 · 景气 × 转化率 九宫格 <span class="tag d">默认分配</span></h2>
+      <div id="mx-scen" class="mx"></div>
+      <p class="hint">每格显示 2032 结构、GDP 年均、总体四态；点格子可把这组（外生 + ρ）带进 03 风洞继续拧。底色深浅只按 GDP 年均。</p>
+    </section>
+
+    <section class="panel">
+      <h2>04 · 边际回报：从默认盘挪 10 点 <span class="tag d">一次只挪一格</span></h2>
+      <div class="tbl-wrap"><table class="tbl" id="tbl-marginal" style="min-width:520px"></table></div>
+      <p class="hint">“谁减 → 谁加”：从默认盘 20 / 45 / 35 出发，单向挪 10 点，看 2032 的 Δ。Δ 为相对默认盘的变化（百分点）。</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>05 · 三条读法 <span class="tag">本页自动生成</span></h2>
+    <ol class="ol" id="rules"></ol>
+    <p class="hint" style="margin-top:10px">本页所有数字来自 <span class="mono">assets/coord2032.js</span> 实时计算；固定 seed 20261229；与 03 风洞、06 模型室同一套代码。1:5:4 只作参照虚线，不入目标函数、不作约束。</p>
+  </section>
+
+  <section class="panel gated-block" id="internal-07">
+    <div class="gated-inner">
+      <h2>内网复核位 <span class="tag m">仅内网 · 蒙版</span></h2>
+      <div id="internal-07-text" class="small" style="color:var(--dim)">内网复核待回填（蒙版位）。</div>
+      <p class="hint" id="sens-snapshot"></p>
+    </div>
+    <div class="gated-lock"><div><b>🔒 内部研判区 · 需密码</b><span>点这里输入密码解锁</span></div></div>
+  </section>
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/metrics_default.js"></script>
+<script src="assets/coord2032.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="assets/v12.js"></script>
+<script src="assets/page-sensitivity.js"></script>
+</body>
+</html>

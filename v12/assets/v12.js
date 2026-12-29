@@ -21,7 +21,8 @@
     { id: 'tunnel', href: 'tunnel.html', label: '03 风洞' },
     { id: 'duel', href: 'duel.html', label: '04 对撞' },
     { id: 'evidence', href: 'evidence.html', label: '05 证据' },
-    { id: 'lab', href: 'lab.html', label: '06 模型室' }
+    { id: 'lab', href: 'lab.html', label: '06 模型室' },
+    { id: 'sensitivity', href: 'sensitivity.html', label: '07 敏感度' }
   ];
 
   function hex(buf) {

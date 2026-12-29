@@ -46,6 +46,19 @@
     <div id="recompute-out" class="small mono" style="white-space:pre-wrap;color:var(--dim)">点按钮：用默认盘（20/45/35 · 外平 · ρ中 · seed 20261229）连跑两次，比对规范化 JSON 的哈希；再与 Python 生成的 metrics_default.json 的 final 核心数字对拍。</div>
   </section>
 
+  <section class="panel" id="mc">
+    <h2>蒙特卡洛 · 设定不确定性 <span class="tag d">D 级抖动 · n = 1500 · seed 20261229</span></h2>
+    <div class="row" style="align-items:flex-start">
+      <div id="chart-mc" class="chart" style="flex:2 1 560px;height:320px"></div>
+      <div style="flex:1 1 240px">
+        <div class="kpi cy" style="margin-bottom:10px"><div class="k">GDP 年均 P10 / P50 / P90</div><div class="v" id="mc-cagr" style="font-size:19px">--</div><div class="s">“设定不确定性”演示，不是统计置信区间</div></div>
+        <div class="kpi am" style="margin-bottom:10px"><div class="k">三产占比 P10 / P50 / P90</div><div class="v" id="mc-srv" style="font-size:19px">--</div><div class="s">2032 年，默认分配</div></div>
+        <div class="kpi gr"><div class="k">P10–P90 宽度</div><div class="v" id="mc-width" style="font-size:19px">--</div><div class="s">把“设定说不准”摊到区间上</div></div>
+      </div>
+    </div>
+    <p class="hint">抖动规则与 <span class="mono">assets/coord2032.js</span> 的 mcSimulate 完全相同：η 整体 ×exp(N(0,0.15))、b ±N(0,0.6pp)、ρ ±N(0,0.06)（夹 0.2–0.9）、景气 ±N(0,0.04)（夹 0.75–1.3）。直方图每根柱 = 抽到该 GDP 年均区间的次数；竖虚线 P10 / P50 / P90。样本来自默认盘（20/45/35 · 外平 · ρ中）。</p>
+  </section>
+
   <section class="panel">
     <h2>回测（校准）区</h2>
     <div class="row">
@@ -121,6 +134,7 @@
 <script src="data/params_2032.js"></script>
 <script src="data/metrics_default.js"></script>
 <script src="assets/coord2032.js"></script>
+<script src="vendor/echarts.min.js"></script>
 <script src="assets/v12.js"></script>
 <script src="assets/page-lab.js"></script>
 </body>

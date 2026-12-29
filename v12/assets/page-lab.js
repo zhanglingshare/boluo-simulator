@@ -71,4 +71,80 @@
     $('recompute-out').style.color = '#e6edf7';
     V12.toast('复算完成：' + (ha === hb ? '两次一致' : '不一致！'));
   });
+
+  /* ---- 蒙特卡洛：设定不确定性分布（与 coord2032.mcSimulate 同款抖动规则、同 RNG 顺序） ---- */
+  (function () {
+    var D = M.DEFAULTS, rng = M.mulberry32(20261229);
+    function normal() {
+      var u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+    function quantile(sorted, p) {
+      var idx = (sorted.length - 1) * p, lo = Math.floor(idx), hi = Math.ceil(idx);
+      return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+    }
+    var n = 1500, cagr = [], srv = [];
+    for (var i = 0; i < n; i++) {
+      var etaJit = Math.exp(normal() * 0.15);
+      var bJit = [D.base_growth[0] + normal() * 0.006, D.base_growth[1] + normal() * 0.006, D.base_growth[2] + normal() * 0.006];
+      var rhoJit = Math.min(0.9, Math.max(0.2, 0.55 + normal() * 0.06));
+      var extJit = Math.min(1.3, Math.max(0.75, 1.0 + normal() * 0.04));
+      var p = { eta: [D.eta[0] * etaJit, D.eta[1] * etaJit, D.eta[2] * etaJit], base_growth: bJit, ext: { '弱': extJit, '平': extJit, '强': extJit } };
+      var r = M.simulate({ allocation: { agri: 20, ind: 45, srv: 35 }, ext: '平', rho: rhoJit, seed: 20261229 }, p);
+      cagr.push(r.final.gdp_cagr * 100);
+      srv.push(r.final.shares[2]);
+    }
+    var sc = cagr.slice().sort(function (a, b) { return a - b; });
+    var ss = srv.slice().sort(function (a, b) { return a - b; });
+    var c10 = quantile(sc, 0.10), c50 = quantile(sc, 0.50), c90 = quantile(sc, 0.90);
+    var s10 = quantile(ss, 0.10), s50 = quantile(ss, 0.50), s90 = quantile(ss, 0.90);
+    $('mc-cagr').textContent = c10.toFixed(2) + '% / ' + c50.toFixed(2) + '% / ' + c90.toFixed(2) + '%';
+    $('mc-srv').textContent = s10.toFixed(1) + '% / ' + s50.toFixed(1) + '% / ' + s90.toFixed(1) + '%';
+    $('mc-width').textContent = (c90 - c10).toFixed(2) + ' pp';
+
+    var lo = sc[0], hi = sc[sc.length - 1], nb = 22, w = (hi - lo) / nb || 1;
+    var bins = [];
+    for (var b = 0; b < nb; b++) bins.push(0);
+    sc.forEach(function (v) { var k = Math.max(0, Math.min(nb - 1, Math.floor((v - lo) / w))); bins[k]++; });
+    var data = bins.map(function (c, idx) { return [Number((lo + (idx + 0.5) * w).toFixed(3)), c]; });
+
+    var chart = V12.guardChart($('chart-mc'));
+    if (!chart) return;
+    chart.setOption({
+      backgroundColor: 'transparent',
+      grid: { left: 46, right: 20, top: 22, bottom: 40 },
+      tooltip: {
+        trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f1726', borderColor: '#28374f',
+        textStyle: { color: '#e6edf7', fontSize: 12 },
+        formatter: function (ps) { var p0 = ps[0]; return 'GDP 年均 ≈ ' + Number(p0.value[0]).toFixed(2) + '%<br>抽到 ' + p0.value[1] + ' 次（共 ' + n + ' 次）'; }
+      },
+      xAxis: {
+        type: 'value', min: Math.floor(lo * 10) / 10, max: Math.ceil(hi * 10) / 10,
+        name: 'GDP 年均（%）', nameLocation: 'middle', nameGap: 26, nameTextStyle: { color: '#93a3b8', fontSize: 11 },
+        axisLabel: { color: '#93a3b8', fontSize: 11 }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.45)' } }
+      },
+      yAxis: {
+        type: 'value', name: '次数', nameTextStyle: { color: '#93a3b8', fontSize: 11 },
+        axisLabel: { color: '#93a3b8', fontSize: 11 }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.55)' } }
+      },
+      series: [{
+        name: '抽样分布', type: 'bar', data: data, barWidth: '82%',
+        itemStyle: { color: 'rgba(56,189,248,0.55)', borderColor: 'rgba(56,189,248,0.9)', borderWidth: 0.5 },
+        markLine: {
+          symbol: 'none', silent: true,
+          lineStyle: { color: '#fbbf24', type: 'dashed', width: 1.2 },
+          label: { color: '#fbbf24', fontSize: 10, position: 'insideEndTop' },
+          data: [
+            { xAxis: Number(c10.toFixed(2)), label: { formatter: 'P10 ' + c10.toFixed(2) + '%' } },
+            { xAxis: Number(c50.toFixed(2)), label: { formatter: 'P50 ' + c50.toFixed(2) + '%' } },
+            { xAxis: Number(c90.toFixed(2)), label: { formatter: 'P90 ' + c90.toFixed(2) + '%' } }
+          ]
+        }
+      }]
+    });
+    chart.resize();
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
 })();

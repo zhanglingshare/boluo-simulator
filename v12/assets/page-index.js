@@ -27,7 +27,15 @@
     m.criteria.map(function (x) { return '<span style="white-space:nowrap">' + x.name + ' ' + V12.chip(x.state) + '</span>'; }).join(' ') +
     ' <span style="white-space:nowrap">就业与收入 ' + V12.chip('不知道') + '</span>';
 
-  document.getElementById('core-gap').textContent = Math.round(m.trans_share * 100) + '%';
+  /* ---- 顶部 KPI 简报带（v12.1）：五个数先给结论 ---- */
+  document.getElementById('kpi-struct').textContent = f.shares.map(function (x) { return x.toFixed(1); }).join(' : ');
+  document.getElementById('kpi-cagr').textContent = (f.gdp_cagr * 100).toFixed(2) + '%';
+  document.getElementById('kpi-cagr-s').textContent = '2032 GDP ' + Math.round(f.gdp) + ' 亿元（2025 为 1005.45）';
+  document.getElementById('kpi-m1').textContent = '×' + f.multiples[0].toFixed(2);
+  document.getElementById('kpi-ts').textContent = (m.trans_share * 100).toFixed(1) + '%';
+  document.getElementById('kpi-state').innerHTML = V12.chip(ov);
+
+  document.getElementById('core-gap').textContent = (m.trans_share * 100).toFixed(1) + '%';
   document.getElementById('core-gap-note').innerHTML = '三产年均增速 ' + V12.pct(f.avg_g[2]) + ' 里，只有 ' + V12.pct(m.decomp_avg.trans) +
     ' 个百分点来自工业扩张的滞后传导。判据参照线 25%。<br><span style="color:var(--faint)">不是“离 1:5:4 还差多少”——这里不量那个。</span>';
 

@@ -1,6 +1,6 @@
 # 博罗 2032 协同账本 v12 · 验收报告
 
-生成时间：2026-12-29 07:07:02 UTC+08:00
+生成时间：2026-12-29 17:43:19 UTC+08:00
 
 ## 1. 逐页 DOM 检查（Chrome headless，file:// 离线）
 
@@ -50,6 +50,18 @@
 | lab.html | 参数表 | ✓ |
 | lab.html | 复算按钮 | ✓ |
 | lab.html | 方法边界三项 | ✓ |
+| lab.html | 蒙特卡洛分布 canvas | ✓ |
+| lab.html | 蒙特卡洛 P10/P50/P90 | ✓ |
+| sensitivity.html | JS 运行时报错 | 0 条 ✓ |
+| sensitivity.html | 可见文本 NaN / undefined | 无 ✓ |
+| sensitivity.html | KPI 结构 8.8 : 58.7 : 32.5 | ✓ |
+| sensitivity.html | KPI 网格 2079 | ✓ |
+| sensitivity.html | 龙卷风图 canvas | ✓ |
+| sensitivity.html | 龙卷风 Top3 含外部景气 | ✓ |
+| sensitivity.html | 前沿图 canvas | ✓ |
+| sensitivity.html | 九宫格 9 格 | ✓ |
+| sensitivity.html | 边际回报表 | ✓ |
+| sensitivity.html | 三条读法 | ✓ |
 
 ## 2. 可复现性（URL hash）
 
@@ -59,15 +71,16 @@
 
 | 页面 | 1440×1000 | 390×844 | 390 innerWidth | 390 scrollWidth | 390 溢出 | 390 JS 报错 |
 |---|---|---|---|---|---|---|
-| index.html | ✓ 287 KB | ✓ 125 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| facts.html | ✓ 318 KB | ✓ 87 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| tunnel.html | ✓ 253 KB | ✓ 110 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| duel.html | ✓ 176 KB | ✓ 100 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| evidence.html | ✓ 246 KB | ✓ 119 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| lab.html | ✓ 244 KB | ✓ 96 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| index.html | ✓ 303 KB | ✓ 115 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| facts.html | ✓ 319 KB | ✓ 88 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| tunnel.html | ✓ 254 KB | ✓ 112 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| duel.html | ✓ 177 KB | ✓ 102 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| evidence.html | ✓ 248 KB | ✓ 121 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| lab.html | ✓ 244 KB | ✓ 98 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| sensitivity.html | ✓ 231 KB | ✓ 115 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
 
 ## 4. 结论
 
 全部通过 ✓
 
-逐页汇总：index.html ✓；facts.html ✓；tunnel.html ✓；duel.html ✓；evidence.html ✓；lab.html ✓
+逐页汇总：index.html ✓；facts.html ✓；tunnel.html ✓；duel.html ✓；evidence.html ✓；lab.html ✓；sensitivity.html ✓
