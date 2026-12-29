@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>06 模型室 · 博罗 2032 协同账本 v12</title>
   <link rel="stylesheet" href="assets/v12.css">
+  <link rel="stylesheet" href="assets/lab-viz.css">
+  <link rel="stylesheet" href="assets/v13-art.css">
 </head>
 <body>
 <main class="wrap">
@@ -13,6 +15,13 @@
     <h1>公式、参数、边界，全部摊开</h1>
     <p class="lede">模型只用四则运算和滞后加权；参数全是 D 级设定，逐条写失效条件。1:5:4 只出现在一条参照虚线上。</p>
   </div>
+
+
+  <section class="panel" id="model-map-panel">
+    <h2>模型链路 <span class="tag d">示意 · 全部 D 级设定</span></h2>
+    <div class="model-map" id="model-map"></div>
+    <p class="hint">从 100 点推动力到 2032 结构、再到四把尺子：中间没有任何“结构目标”入口；1:5:4 只在下方反例折叠框里作为参照出现。</p>
+  </section>
 
   <section class="panel">
     <h2>主公式（正推） <span class="tag d">【模】</span></h2>
@@ -135,7 +144,11 @@
 <script src="data/metrics_default.js"></script>
 <script src="assets/coord2032.js"></script>
 <script src="vendor/echarts.min.js"></script>
+<script src="assets/v13-charts.js"></script>
 <script src="assets/v12.js"></script>
+<script src="assets/v13-hud.js"></script>
+<script src="assets/lab-viz.js"></script>
 <script src="assets/page-lab.js"></script>
+<script src="assets/v13-viz.js"></script>
 </body>
 </html>

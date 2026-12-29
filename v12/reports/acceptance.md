@@ -1,6 +1,6 @@
 # 博罗 2032 协同账本 v12 · 验收报告
 
-生成时间：2026-12-29 18:02:25 UTC+08:00
+生成时间：2026-12-29 20:03:45 UTC+08:00
 
 ## 1. 逐页 DOM 检查（Chrome headless，file:// 离线）
 
@@ -13,6 +13,8 @@
 | index.html | 三张体检灯 | ✓ |
 | index.html | 图表 canvas 已出 | ✓ |
 | index.html | 盲测窄条 | ✓ |
+| index.html | 页头 HUD 遥测 | ✓ |
+| index.html | 结构迁移斜坡图 canvas | ✓ |
 | facts.html | JS 运行时报错 | 0 条 ✓ |
 | facts.html | 可见文本 NaN / undefined | 无 ✓ |
 | facts.html | 关键条目含 F001 | ✓ |
@@ -23,6 +25,7 @@
 | facts.html | KPI 账本 45 条 | ✓ |
 | facts.html | 三地结构对照 canvas | ✓ |
 | facts.html | 来源分布 canvas | ✓ |
+| facts.html | 三元相图 canvas | ✓ |
 | tunnel.html | JS 运行时报错 | 0 条 ✓ |
 | tunnel.html | 可见文本 NaN / undefined | 无 ✓ |
 | tunnel.html | 结构已渲染 | ✓ |
@@ -44,6 +47,7 @@
 | duel.html | 六维雷达 canvas | ✓ |
 | duel.html | ρ 翻转边界 canvas | ✓ |
 | duel.html | 翻转边界结论 | ✓ |
+| duel.html | A/B 结构路径 canvas | ✓ |
 | evidence.html | JS 运行时报错 | 0 条 ✓ |
 | evidence.html | 可见文本 NaN / undefined | 无 ✓ |
 | evidence.html | 血统表含 F036 | ✓ |
@@ -52,7 +56,7 @@
 | evidence.html | 五硬指标 n=0 null | ✓ |
 | evidence.html | 导出按钮 | ✓ |
 | evidence.html | KPI 账本 45 条 | ✓ |
-| evidence.html | 来源时间轴 canvas | ✓ |
+| evidence.html | 证据星座 SVG | ✓ |
 | lab.html | JS 运行时报错 | 0 条 ✓ |
 | lab.html | 可见文本 NaN / undefined | 无 ✓ |
 | lab.html | 反例表含 8.92% | ✓ |
@@ -62,6 +66,7 @@
 | lab.html | 方法边界三项 | ✓ |
 | lab.html | 蒙特卡洛分布 canvas | ✓ |
 | lab.html | 蒙特卡洛 P10/P50/P90 | ✓ |
+| lab.html | ρ×景气 增速地形 canvas | ✓ |
 | sensitivity.html | JS 运行时报错 | 0 条 ✓ |
 | sensitivity.html | 可见文本 NaN / undefined | 无 ✓ |
 | sensitivity.html | KPI 结构 8.8 : 58.7 : 32.5 | ✓ |
@@ -81,13 +86,13 @@
 
 | 页面 | 1440×1000 | 390×844 | 390 innerWidth | 390 scrollWidth | 390 溢出 | 390 JS 报错 |
 |---|---|---|---|---|---|---|
-| index.html | ✓ 303 KB | ✓ 115 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| facts.html | ✓ 233 KB | ✓ 96 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| tunnel.html | ✓ 246 KB | ✓ 112 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| duel.html | ✓ 167 KB | ✓ 102 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| evidence.html | ✓ 193 KB | ✓ 96 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| lab.html | ✓ 244 KB | ✓ 98 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
-| sensitivity.html | ✓ 231 KB | ✓ 115 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| index.html | ✓ 815 KB | ✓ 230 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| facts.html | ✓ 621 KB | ✓ 210 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| tunnel.html | ✓ 640 KB | ✓ 210 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| duel.html | ✓ 621 KB | ✓ 204 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| evidence.html | ✓ 778 KB | ✓ 210 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| lab.html | ✓ 502 KB | ✓ 188 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
+| sensitivity.html | ✓ 626 KB | ✓ 221 KB | 390 | 390 | 无 ✓ | 0 条 ✓ |
 
 ## 4. 结论
 

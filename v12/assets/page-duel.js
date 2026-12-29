@@ -177,6 +177,7 @@
     writeHash();
     var mA = simOf(slotA), mB = simOf(slotB);
     slotHtml('a', slotA, mA); slotHtml('b', slotB, mB);
+    if (window.LabViz && LabViz.onDuel) { try { LabViz.onDuel(mA, mB, slotA.preset ? PRESETS[slotA.preset].name : '自定义', slotB.preset ? PRESETS[slotB.preset].name : '自定义'); } catch (e) { /* ignore */ } }
     markSeg('ruler', 'data-r', ruler);
     drawRadar(mA, mB);
     drawEdge();

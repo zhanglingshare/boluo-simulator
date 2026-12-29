@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>01 结论 · 博罗 2032 协同账本 v12</title>
   <link rel="stylesheet" href="assets/v12.css">
+  <link rel="stylesheet" href="assets/lab-viz.css">
+  <link rel="stylesheet" href="assets/v13-art.css">
 </head>
 <body>
 <main class="wrap">
@@ -13,6 +15,22 @@
     <h1>2032 这笔协同账，今天怎么看</h1>
     <p class="lede">先给判断，再给一个数，然后放你自己去 03 风洞拧。这里只做正推，不算“达标概率”。</p>
   </div>
+
+
+  <section class="hero-stage" id="hero-stage" aria-label="2032 默认盘三次产业结构">
+    <div class="hero-left">
+      <div class="hero-eyebrow">默认盘 · 2032 三次产业结构（%） · 【模】</div>
+      <div class="hero-big" id="hero-big"><span class="hb g" id="hb1">--</span><span class="hb-sep">:</span><span class="hb b" id="hb2">--</span><span class="hb-sep">:</span><span class="hb a" id="hb3">--</span></div>
+      <div class="hero-sub" id="hero-base">2025 起点 —</div>
+      <div class="hero-ribbon-wrap">
+        <div class="hero-ribbon" aria-hidden="true"><i class="rb g" id="hrb1"></i><i class="rb b" id="hrb2"></i><i class="rb a" id="hrb3"></i></div>
+        <div class="hero-ticks" aria-hidden="true"><i style="left:10%">10</i><i style="left:40%" class="lo">40</i><i style="left:50%">50</i></div>
+        <div class="hero-ticks-cap">刻度 = 1:5:4 结构愿望的参照位置（只作对照，不是目标，不计算达标概率）</div>
+      </div>
+      <div class="hero-deltas" id="hero-deltas"></div>
+    </div>
+    <div class="hero-right"><div class="tower-wrap" id="tower-wrap"></div></div>
+  </section>
 
   <section class="kpi-band" id="brief">
     <div class="kpi cy"><div class="k">2032 结构（%）</div><div class="v" id="kpi-struct" style="font-size:clamp(16px,1.7vw,21px);letter-spacing:0">--</div><div class="s">一产 : 二产 : 三产</div></div>
@@ -78,7 +96,11 @@
 <script src="data/metrics_default.js"></script>
 <script src="assets/coord2032.js"></script>
 <script src="vendor/echarts.min.js"></script>
+<script src="assets/v13-charts.js"></script>
 <script src="assets/v12.js"></script>
+<script src="assets/v13-hud.js"></script>
+<script src="assets/lab-viz.js"></script>
 <script src="assets/page-index.js"></script>
+<script src="assets/v13-viz.js"></script>
 </body>
 </html>

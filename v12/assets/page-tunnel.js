@@ -363,6 +363,7 @@
     drawDecomp(m);
     drawCritScan(m, inputs, params);
 
+    if (window.LabViz && LabViz.onTunnel) { try { LabViz.onTunnel({ alloc: state.allocation, m: m }); } catch (e) { /* ignore */ } }
     $('det-line').textContent = (same ? '✓ 同种子两次复算一致' : '✗ 复算不一致（请报告）') + ' · 快照 id ' + snap + ' · seed ' + m.meta.seed +
       ' · 参数+种子已写进地址栏 #（复制链接即可复现）';
     $('seed-label').textContent = String(m.meta.seed);

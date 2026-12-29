@@ -31,6 +31,8 @@ PAGES = [
         ("三张体检灯", r'id="lamps"[^>]*>[\s\S]*?chip', False),
         ("图表 canvas 已出", r'id="chart-share"[\s\S]*?<canvas', False),
         ("盲测窄条", r'id="blind-status"', False),
+        ("页头 HUD 遥测", r'class="hud"', False),
+        ("结构迁移斜坡图 canvas", r'id="v13-slope"[\s\S]*?<canvas', False),
     ]),
     ("facts.html", "02 事实", [
         ("关键条目含 F001", r'id="tbl-key"[\s\S]*?F001', False),
@@ -41,6 +43,7 @@ PAGES = [
         ("KPI 账本 45 条", r'id="fk-rec"[^>]*>45 条<', False),
         ("三地结构对照 canvas", r'id="chart-compare"[\s\S]*?<canvas', False),
         ("来源分布 canvas", r'id="chart-src"[\s\S]*?<canvas', False),
+        ("三元相图 canvas", r'id="v13-ternary"[\s\S]*?<canvas', False),
     ]),
     ("tunnel.html", "03 风洞", [
         ("结构已渲染", r'id="st-struct"[^>]*>\d+\.\d : \d+\.\d : \d+\.\d<', False),
@@ -62,6 +65,7 @@ PAGES = [
         ("六维雷达 canvas", r'id="chart-radar"[\s\S]*?<canvas', False),
         ("ρ 翻转边界 canvas", r'id="chart-edge"[\s\S]*?<canvas', False),
         ("翻转边界结论", r'id="edge-note"[\s\S]*?(交叉|不交叉)', False),
+        ("A/B 结构路径 canvas", r'id="v13-path"[\s\S]*?<canvas', False),
     ]),
     ("evidence.html", "05 证据", [
         ("血统表含 F036", r'id="tbl-lineage"[\s\S]*?F036', False),
@@ -71,7 +75,7 @@ PAGES = [
         ("五硬指标 n=0 null", r'id="tbl-ledger"[\s\S]*?null', False),
         ("导出按钮", r'id="btn-csv"', False),
         ("KPI 账本 45 条", r'id="ek-rec"[^>]*>45 条<', False),
-        ("来源时间轴 canvas", r'id="chart-timeline"[\s\S]*?<canvas', False),
+        ("证据星座 SVG", r'id="source-net"[\s\S]*?<(svg|canvas)', False),
     ]),
     ("lab.html", "06 模型室", [
         ("反例表含 8.92%", r'id="tbl-154"[\s\S]*?8\.92%', False),
@@ -81,6 +85,7 @@ PAGES = [
         ("方法边界三项", r'DSGE[\s\S]*?LSTM[\s\S]*?DID', False),
         ("蒙特卡洛分布 canvas", r'id="chart-mc"[\s\S]*?<canvas', False),
         ("蒙特卡洛 P10/P50/P90", r'id="mc-cagr"[^>]*>\d+\.\d+% / \d+\.\d+% / \d+\.\d+%<', False),
+        ("ρ×景气 增速地形 canvas", r'id="v13-heat"[\s\S]*?<canvas', False),
     ]),
     ("sensitivity.html", "07 敏感度", [
         ("KPI 结构 8.8 : 58.7 : 32.5", r'id="k-struct"[^>]*>8\.8 : 58\.7 : 32\.5<', False),

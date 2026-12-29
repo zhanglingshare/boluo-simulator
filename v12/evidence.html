@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>05 证据 · 博罗 2032 协同账本 v12</title>
   <link rel="stylesheet" href="assets/v12.css">
+  <link rel="stylesheet" href="assets/lab-viz.css">
+  <link rel="stylesheet" href="assets/v13-art.css">
 </head>
 <body>
 <main class="wrap">
@@ -22,10 +24,11 @@
     <div class="kpi wh"><div class="k">账本指纹</div><div class="v mono" id="ek-fp" style="font-size:17px">--</div><div class="s" id="ek-ver">数据版本 —</div></div>
   </section>
 
-  <section class="panel">
-    <h2>来源发布时间轴 <span class="tag a">9 个出处 · 点大小 = 支撑条目数</span></h2>
-    <div id="chart-timeline" class="chart"></div>
-    <p class="hint">横轴 = 发布日期；纵轴 = 出处。越靠右越新；高频简析/月报在右侧。一个来源出问题，右侧受影响的条目最多——这就是“来源集中度”的风险。</p>
+
+  <section class="panel" id="source-net-panel">
+    <h2>证据星座 <span class="tag a">45 条证据 → 9 个公开出处</span></h2>
+    <div id="source-net"></div>
+    <p class="hint">中心 = 45 条 A 级账本；外圈 = 9 个公开出处，圆越大撑起的条目越多（博罗 2025 公报 13 条最重）；每个小光点 = 1 条记录，颜色越亮发布越新；悬停可看原文出处与发布日。</p>
   </section>
 
   <section class="panel">
@@ -80,7 +83,11 @@
 <script src="data/meta.js"></script>
 <script src="data/ledger_summary.js"></script>
 <script src="vendor/echarts.min.js"></script>
+<script src="assets/v13-charts.js"></script>
 <script src="assets/v12.js"></script>
+<script src="assets/v13-hud.js"></script>
+<script src="assets/lab-viz.js"></script>
 <script src="assets/page-evidence.js"></script>
+<script src="assets/v13-viz.js"></script>
 </body>
 </html>

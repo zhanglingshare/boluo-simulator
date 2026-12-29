@@ -115,9 +115,13 @@
         series: ['一产', '二产', '三产'].map(function (nm, i) {
           return {
             name: nm, type: 'bar', stack: 's', barWidth: 26,
-            data: rowsC.map(function (r) { return r.v[i]; }).reverse(),
+            data: rowsC.map(function (r) {
+              var v = r.v[i];
+              return v < 8 ? { value: v, label: { position: 'top', color: '#dbe9fb', textBorderColor: 'rgba(4,8,15,.9)', textBorderWidth: 3 } } : v;
+            }).reverse(),
             itemStyle: { color: cols[i] },
-            label: { show: true, color: '#04121d', fontWeight: 700, fontSize: 11, formatter: function (p) { return p.value.toFixed(1) + '%'; } }
+            label: { show: true, color: '#04121d', fontWeight: 700, fontSize: 11,
+              formatter: function (p) { return p.value.toFixed(1) + '%'; } }
           };
         })
       });
@@ -131,7 +135,7 @@
     F.records.forEach(function (r) { cnt[r.url] = (cnt[r.url] || 0) + 1; });
     function shortName(n) {
       if (n.indexOf('统计公报') >= 0) return n.indexOf('惠州') >= 0 ? '惠州 2025 公报' : (n.indexOf('广东') >= 0 ? '广东 2025 公报' : '博罗 2025 公报');
-      if (n.indexOf('政府工作报告') >= 0) return '博罗 2026 政府工作报告';
+      if (n.indexOf('政府工作报告') >= 0) return '2026 政府工作报告';
       if (n.indexOf('1-12月') >= 0) return '2025 1-12 月简析';
       if (n.indexOf('前三季度') >= 0) return '2026 前三季简析';
       if (n.indexOf('1-10月') >= 0) return '2026 1-10 月简析';
@@ -147,7 +151,7 @@
     if (cSrc) {
       cSrc.setOption({
         backgroundColor: 'transparent',
-        grid: { left: 152, right: 40, top: 10, bottom: 24 },
+        grid: { left: 166, right: 44, top: 10, bottom: 24 },
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f1726', borderColor: '#28374f', textStyle: { color: '#e6edf7', fontSize: 12 },
           formatter: function (ps) { var r = srcRows[ps[0].dataIndex]; return '<b>' + r.name + '</b><br>支撑 ' + r.n + ' 条 · 发布 ' + (r.date || '—'); } },
         xAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#93a3b8', fontSize: 11 }, splitLine: { lineStyle: { color: 'rgba(40,55,79,0.5)' } } },

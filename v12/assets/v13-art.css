@@ -1,0 +1,230 @@
+/* ==========================================================================
+   v13-art.css —— 博罗 2032 协同账本 · 美术/UI 重铸层（叠加在 v12.css + lab-viz.css 之上）
+   深空实验室：等高线底纹 / 玻璃描边 / 角标刻度 / 巨型数字 / 流光按钮 / 玻璃表格
+   只做视觉叠加，不改动任何布局结构、不遮挡交互
+   ========================================================================== */
+:root {
+  --ink: #03050b;
+  --cy: #38e1ff;
+  --cb: #7aa2ff;
+  --am: #ffc247;
+  --em: #34e6a8;
+  --rd: #ff6b7a;
+  --mag: #c084fc;
+  --hair: rgba(120, 170, 235, 0.16);
+  --hair2: rgba(120, 170, 235, 0.30);
+}
+
+html { background: var(--ink); }
+body {
+  background:
+    radial-gradient(1300px 660px at 50% -14%, rgba(56, 225, 255, 0.17), transparent 60%),
+    radial-gradient(900px 560px at 104% 2%, rgba(192, 132, 252, 0.13), transparent 58%),
+    radial-gradient(900px 620px at -8% 104%, rgba(255, 194, 71, 0.08), transparent 60%),
+    linear-gradient(180deg, #050912 0%, #04070e 45%, #02040a 100%);
+  background-attachment: fixed;
+}
+/* 等高线 / 轨迹线底纹（只在顶部弧区可见） */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at 78% -18%, rgba(96, 175, 255, 0.055) 0 1px, transparent 1px 62px),
+    repeating-radial-gradient(circle at 12% 118%, rgba(192, 132, 252, 0.045) 0 1px, transparent 1px 74px);
+  -webkit-mask-image: radial-gradient(1200px 700px at 80% 0%, #000 0%, transparent 68%);
+          mask-image: radial-gradient(1200px 700px at 80% 0%, #000 0%, transparent 68%);
+  opacity: 0.9;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  background: linear-gradient(180deg, rgba(6, 11, 21, 0.94), rgba(5, 9, 17, 0.72));
+  border-bottom: 1px solid var(--hair);
+  box-shadow: 0 22px 46px -34px rgba(0, 0, 0, 0.95), inset 0 -1px 0 rgba(90, 190, 255, 0.10);
+}
+.brand b { letter-spacing: 0.04em; }
+.nav a { position: relative; font-variant-numeric: tabular-nums; }
+.nav a.on {
+  background: linear-gradient(120deg, #5be3ff, #7fa8ff 60%, #b892ff);
+  box-shadow: 0 0 26px -6px rgba(70, 200, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.gate-btn { background: rgba(9, 16, 30, 0.65); border-color: var(--hair2); }
+
+/* ---------- 页头：左标题 + 右 HUD 遥测 ---------- */
+.page-head {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px 28px; align-items: end;
+  padding: 6px 0 4px; margin-bottom: 20px;
+}
+.page-head::before {
+  content: ""; position: absolute; left: 0; top: -10px; width: 64px; height: 2px;
+  background: linear-gradient(90deg, var(--cy), transparent); border-radius: 2px;
+}
+.page-head > .kicker { grid-column: 1; }
+.page-head > h1 { grid-column: 1; }
+.page-head > .lede { grid-column: 1; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.20em; color: #7fe4ff;
+  padding: 3px 10px 3px 8px; border: 1px solid rgba(56, 225, 255, 0.32); border-radius: 999px;
+  background: rgba(56, 225, 255, 0.07); text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 10px var(--cy); }
+h1 {
+  font-size: clamp(28px, 3.5vw, 46px); line-height: 1.18; letter-spacing: -0.015em; font-weight: 850;
+  background: linear-gradient(96deg, #ffffff 8%, #cfe9ff 46%, #8fc7ff 78%, #b9a6ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 46px rgba(80, 190, 255, 0.14);
+}
+.lede { color: #9db0ca; font-size: 15px; max-width: 84ch; }
+
+/* HUD 遥测条 */
+.hud {
+  grid-column: 2; grid-row: 1 / span 3; align-self: end;
+  display: grid; grid-template-columns: repeat(2, minmax(120px, auto)); gap: 1px;
+  background: var(--hair); border: 1px solid var(--hair); border-radius: 12px; overflow: hidden;
+  font-family: var(--mono); min-width: 270px;
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(56, 225, 255, 0.04);
+}
+.hud .cell { background: rgba(7, 13, 24, 0.9); padding: 7px 11px 6px; }
+.hud .cell .k { font-size: 9.5px; letter-spacing: 0.16em; color: #5f7896; text-transform: uppercase; display: block; }
+.hud .cell .v { font-size: 12.5px; color: #cfe4fb; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+.hud .cell .v em { font-style: normal; color: var(--cy); }
+.hud .cell.wide { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hud .led { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 0.14em; color: #6ee7b7; }
+.hud .led i { width: 6px; height: 6px; border-radius: 50%; background: #34e6a8; box-shadow: 0 0 10px #34e6a8; animation: hudPulse 1.8s ease-in-out infinite; }
+.hud .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+.hud .eq i { width: 2px; background: linear-gradient(180deg, #5be3ff, #7aa2ff); border-radius: 1px; animation: eq 1.2s ease-in-out infinite alternate; }
+.hud .eq i:nth-child(2) { animation-delay: 0.15s; }
+.hud .eq i:nth-child(3) { animation-delay: 0.3s; }
+.hud .eq i:nth-child(4) { animation-delay: 0.45s; }
+.hud .eq i:nth-child(5) { animation-delay: 0.6s; }
+@keyframes hudPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes eq { from { height: 3px; } to { height: 12px; } }
+
+/* ---------- 玻璃面板 + 角标刻度 ---------- */
+.panel {
+  position: relative; border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(17, 27, 46, 0.86), rgba(8, 14, 26, 0.9)) padding-box,
+    linear-gradient(155deg, rgba(100, 190, 255, 0.34), rgba(80, 120, 190, 0.06) 38%, rgba(192, 132, 252, 0.22) 100%) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 26px 60px -42px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(190, 225, 255, 0.05);
+  backdrop-filter: blur(2px);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.panel:hover { box-shadow: 0 32px 70px -40px rgba(0, 0, 0, 0.98), 0 0 0 1px rgba(90, 190, 255, 0.10), inset 0 1px 0 rgba(190, 225, 255, 0.08); }
+.panel::before, .panel::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; opacity: 0.75;
+}
+.panel::before {
+  left: -1px; top: -1px; border-top: 2px solid rgba(90, 220, 255, 0.75); border-left: 2px solid rgba(90, 220, 255, 0.75);
+  border-radius: 16px 0 0 0;
+}
+.panel::after {
+  right: -1px; bottom: -1px; border-bottom: 2px solid rgba(255, 194, 71, 0.55); border-right: 2px solid rgba(255, 194, 71, 0.55);
+  border-radius: 0 0 16px 0;
+}
+.panel > h2 {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 17.5px; letter-spacing: 0.01em; font-weight: 800;
+}
+.panel > h2::before {
+  content: ""; width: 3px; height: 1.05em; border-radius: 2px;
+  background: linear-gradient(180deg, #5be3ff, #7aa2ff 60%, #c084fc);
+  box-shadow: 0 0 14px rgba(80, 200, 255, 0.65);
+}
+.panel > h2 .tag { font-weight: 600; white-space: normal; max-width: 100%; }
+.panel .hint { color: #6b819d; }
+.tag { font-family: var(--mono); letter-spacing: 0.02em; }
+.tag.a { background: rgba(52, 230, 168, 0.06); }
+.tag.d { background: rgba(255, 194, 71, 0.06); }
+.tag.m { background: rgba(192, 132, 252, 0.08); }
+.tag.s { background: rgba(255, 107, 122, 0.07); }
+
+/* ---------- KPI 卡 ---------- */
+.kpi-band { gap: 14px; }
+.kpi {
+  border-radius: 15px; padding: 14px 16px 13px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(90, 190, 255, 0.10), transparent 58%),
+    linear-gradient(180deg, rgba(19, 30, 52, 0.92), rgba(8, 14, 26, 0.95)) padding-box,
+    linear-gradient(160deg, rgba(110, 190, 255, 0.35), rgba(30, 50, 80, 0.25) 45%, rgba(255, 194, 71, 0.22)) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 22px 50px -38px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(200, 230, 255, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.kpi:hover { transform: translateY(-2px); box-shadow: 0 28px 56px -34px rgba(0, 0, 0, 0.98), 0 0 0 1px rgba(90, 190, 255, 0.16); }
+.kpi::after {
+  content: ""; position: absolute; right: -30px; top: -36px; width: 110px; height: 110px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--kglow, rgba(56, 225, 255, 0.24)), transparent 70%);
+  pointer-events: none;
+}
+.kpi.cy { --kglow: rgba(56, 225, 255, 0.26); }
+.kpi.am { --kglow: rgba(255, 194, 71, 0.22); }
+.kpi.gr { --kglow: rgba(52, 230, 168, 0.22); }
+.kpi.vi { --kglow: rgba(192, 132, 252, 0.24); }
+.kpi.wh { --kglow: rgba(200, 220, 245, 0.16); }
+.kpi .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f88a6; }
+.kpi .v { font-size: clamp(24px, 2.7vw, 34px); font-weight: 850; letter-spacing: -0.02em; margin: 4px 0 2px; line-height: 1.12; }
+.kpi.cy .v { background: linear-gradient(96deg, #dff8ff, #5be3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi.am .v { background: linear-gradient(96deg, #fff3d0, #ffc247); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi.gr .v { background: linear-gradient(96deg, #dcfff3, #34e6a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi.vi .v { background: linear-gradient(96deg, #efe2ff, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi.wh .v { background: linear-gradient(96deg, #ffffff, #b8cbe4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi .v .chip { -webkit-text-fill-color: initial; }
+.kpi .s { color: #6b819d; }
+
+/* ---------- 按钮 / 分段控件 ---------- */
+.btn {
+  border: 1px solid rgba(90, 205, 255, 0.55); border-radius: 11px; padding: 8px 15px; font-weight: 700;
+  background: linear-gradient(120deg, rgba(56, 210, 255, 0.22), rgba(122, 162, 255, 0.18));
+  box-shadow: 0 10px 26px -18px rgba(60, 200, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: all 0.18s ease;
+}
+.btn:hover { background: linear-gradient(120deg, rgba(56, 210, 255, 0.40), rgba(122, 162, 255, 0.32)); box-shadow: 0 12px 28px -14px rgba(60, 200, 255, 0.95); text-decoration: none; }
+.btn.ghost { background: rgba(9, 16, 30, 0.55); border-color: var(--hair2); color: #a9bdd6; font-weight: 600; box-shadow: none; }
+.btn.ghost:hover { color: #eaf4ff; border-color: rgba(90, 205, 255, 0.6); background: rgba(56, 189, 248, 0.10); }
+.seg { border-radius: 12px; border-color: var(--hair2); background: rgba(7, 12, 22, 0.85); padding: 2px; gap: 2px; }
+.seg button { border-right: 0; border-radius: 9px; }
+.seg button.on { background: linear-gradient(120deg, rgba(56, 225, 255, 0.26), rgba(122, 162, 255, 0.22)); box-shadow: inset 0 0 0 1px rgba(90, 205, 255, 0.35); color: #eaf7ff; }
+.alloc-bar { height: 10px; border-color: var(--hair); background: #060b15; }
+.alloc-bar i { box-shadow: 0 0 12px currentColor; }
+
+/* ---------- 四态灯 / 判据卡 ---------- */
+.crit { border-radius: 13px; background: linear-gradient(180deg, rgba(12, 21, 37, 0.9), rgba(7, 12, 22, 0.9)); border-color: var(--hair); }
+.chip { letter-spacing: 0.02em; }
+.chip.happy::before { animation: hudPulse 2.2s ease-in-out infinite; }
+.chip.warn::before { animation: hudPulse 1.0s ease-in-out infinite; }
+
+/* ---------- 表格：玻璃头 + 行 hover 流光 ---------- */
+.tbl-wrap { border-color: var(--hair); border-radius: 13px; background: rgba(6, 11, 20, 0.55); }
+table.tbl th { background: linear-gradient(180deg, rgba(16, 28, 48, 0.98), rgba(11, 19, 33, 0.98)); color: #9fb6d2; border-bottom: 1px solid var(--hair2); }
+table.tbl td { border-bottom: 1px solid rgba(120, 170, 235, 0.09); }
+table.tbl tbody tr:nth-child(even) { background: rgba(90, 150, 220, 0.025); }
+table.tbl tbody tr:hover { background: linear-gradient(90deg, rgba(56, 225, 255, 0.08), transparent 70%); }
+.kv b { color: #7d94b1; }
+
+/* ---------- 图表容器：轻量底纹与角 ---------- */
+.chart {
+  position: relative; border-radius: 12px;
+  background: radial-gradient(110% 80% at 50% 100%, rgba(56, 140, 220, 0.06), transparent 62%);
+}
+
+/* ---------- 页脚声明 ---------- */
+.disclaimer { color: #566b86; border-top-color: var(--hair); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+  .page-head { grid-template-columns: minmax(0, 1fr); }
+  .hud { grid-column: 1; grid-row: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); min-width: 0; width: 100%; }
+  .hud .cell.wide { grid-column: span 4; }
+}
+@media (max-width: 680px) {
+  h1 { font-size: clamp(24px, 7vw, 30px); }
+  .hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hud .cell.wide { grid-column: span 2; }
+  .panel { padding: 14px; border-radius: 14px; }
+  .kpi .v { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud .led i, .hud .eq i, .chip::before { animation: none !important; }
+}

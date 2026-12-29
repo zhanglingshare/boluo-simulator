@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>03 风洞 · 博罗 2032 协同账本 v12</title>
   <link rel="stylesheet" href="assets/v12.css">
+  <link rel="stylesheet" href="assets/lab-viz.css">
+  <link rel="stylesheet" href="assets/v13-art.css">
 </head>
 <body>
 <main class="wrap">
@@ -13,6 +15,19 @@
     <h1>分你 100 点推动力，看 2032 怎么长</h1>
     <p class="lede">钱、地、人、政策折算成 100 点，你只决定往哪三个方向投；增速是模型算出来的结果，不是滑块直接拧出来的。1:5:4 只是虚线，不是目标。</p>
   </div>
+
+
+  <section class="panel arena-panel" id="arena-panel">
+    <h2>100 点流向 · 三产承接区 <span class="tag d">实时联动</span></h2>
+    <div class="arena-box"><canvas id="flow-arena" aria-label="100 点推动力流向三产"></canvas></div>
+    <div class="arena-legend">
+      <span style="color:#3ee6a8"><i style="background:#3ee6a8"></i>一产 · 农业推动力</span>
+      <span style="color:#6ab8ff"><i style="background:#6ab8ff"></i>二产 · 工业推动力</span>
+      <span style="color:#ffc247"><i style="background:#ffc247"></i>三产 · 配套推动力</span>
+      <span style="color:#7f95b1">每个光点 = 1 点推动力 · 柱高 = 2032 三产结构（%）</span>
+    </div>
+    <p class="hint">拖动下方任何一根滑杆，100 个光点立刻改道、三根柱子在半秒内重新长到你选的结构——增速不是滑块拧出来的，是这 100 点流向的结果。</p>
+  </section>
 
   <section class="panel controls">
     <div class="grid-2">
@@ -166,7 +181,11 @@
 <script src="data/metrics_default.js"></script>
 <script src="assets/coord2032.js"></script>
 <script src="vendor/echarts.min.js"></script>
+<script src="assets/v13-charts.js"></script>
 <script src="assets/v12.js"></script>
+<script src="assets/v13-hud.js"></script>
+<script src="assets/lab-viz.js"></script>
 <script src="assets/page-tunnel.js"></script>
+<script src="assets/v13-viz.js"></script>
 </body>
 </html>
