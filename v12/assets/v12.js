@@ -116,10 +116,8 @@
     var disc = document.createElement('div');
     disc.className = 'disclaimer';
     disc.id = 'v12-disclaimer';
-    disc.innerHTML = '<b>声明：</b>模拟不是预测，只给条件与区间；全部模型参数为 D 级【模型设定】；数据分 A/B/C/D 级并逐条给出来源与发布日；缺失一律 null。' +
-      '<br><b>密码门：</b>只防误看，不冒充安全；看不到 = 未解锁（点右上角），不是不存在。' +
-      '<br><b>1:5:4：</b>只是 2032 年的结构愿望，只作参照虚线，不入目标函数、不作约束、不算达标概率。' +
-      ' <span id="v12-meta-line" class="mono"></span>';
+    disc.innerHTML = '<b>声明：</b>模拟不是预测，只给条件与区间；模型参数为情景设定（D 级）；数据分 A/B/C/D 级并标注来源与发布日；缺失一律 null。' +
+      '<br><b>1:5:4：</b>只是 2032 年的结构愿望，仅作参照虚线，不作约束，不算达标概率。';
     var wrap = document.querySelector('.wrap');
     if (wrap) wrap.appendChild(disc);
     // 底部诊断

@@ -99,6 +99,7 @@
     var el = $('v13-ternary');
     var chart = V12.guardChart(el);
     if (!chart) return;
+    var moveShares = null;
     var H3 = Math.sqrt(3) / 2;
     function tx(a1, a2, a3) { var s = a1 + a2 + a3; return [(a3 + a1 / 2) / s * 100, (a1 * H3) / s * 100]; }
     var pts = [
@@ -212,7 +213,12 @@
           lineSeries(gridSegs(), { color: 'rgba(125,175,235,0.16)', width: 1 }, 1),
           [{ type: 'line', xAxisIndex: 1, yAxisIndex: 1, silent: true, symbol: ['circle', 'arrow'], symbolSize: [4, 12], z: 4,
              lineStyle: { color: 'rgba(255,194,71,0.85)', width: 1.6, type: 'dashed' }, data: disp, tooltip: { show: false } }],
-          [{ type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, data: points(1, true), z: 10, emphasis: { scale: 1.2 } }]
+          [{ type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, data: points(1, true), z: 10, emphasis: { scale: 1.2 } }],
+          [{ id: 'v13-move', type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, silent: true, z: 20,
+             symbol: 'circle', symbolSize: 16,
+             itemStyle: { color: '#ffffff', borderColor: '#38e1ff', borderWidth: 3, shadowBlur: 26, shadowColor: '#38e1ff' },
+             label: { show: false }, tooltip: { show: false },
+             data: moveShares ? [tx(moveShares[0], moveShares[1], moveShares[2])] : [] }]
         )
       };
       // 给放大区点加图注（用 graphic 不方便，改用 tooltip + 位置）
@@ -220,6 +226,15 @@
     }
     draw();
     bindResize(chart, draw);
+    window.V13_TERNARY = {
+      chart: chart,
+      setMove: function (a1, a2, a3) {
+        moveShares = [a1, a2, a3];
+        var c = tx(a1, a2, a3);
+        chart.setOption({ series: [{ id: 'v13-move', data: [[c[0], c[1]]] }] });
+      },
+      clearMove: function () { moveShares = null; chart.setOption({ series: [{ id: 'v13-move', data: [] }] }); }
+    };
   }
 
   /* ====================== 04 A/B 结构路径分流 ====================== */

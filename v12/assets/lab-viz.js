@@ -516,6 +516,8 @@
     $('model-map').innerHTML = s;
   }
 
+  LabViz.towerSvg = towerSvg;
+
   /* ====================== 引导 ====================== */
   initStars();
   initScrollProgress();

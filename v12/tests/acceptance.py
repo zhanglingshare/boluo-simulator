@@ -33,6 +33,7 @@ PAGES = [
         ("盲测窄条", r'id="blind-status"', False),
         ("页头 HUD 遥测", r'class="hud"', False),
         ("结构迁移斜坡图 canvas", r'id="v13-slope"[\s\S]*?<canvas', False),
+        ("试拧盘交互条", r'id="v14-try"[\s\S]*?id="v14-srv"', False),
     ]),
     ("facts.html", "02 事实", [
         ("关键条目含 F001", r'id="tbl-key"[\s\S]*?F001', False),
@@ -44,6 +45,7 @@ PAGES = [
         ("三地结构对照 canvas", r'id="chart-compare"[\s\S]*?<canvas', False),
         ("来源分布 canvas", r'id="chart-src"[\s\S]*?<canvas', False),
         ("三元相图 canvas", r'id="v13-ternary"[\s\S]*?<canvas', False),
+        ("迁移播放器", r'id="v14-play"[\s\S]*?id="v14-year"', False),
     ]),
     ("tunnel.html", "03 风洞", [
         ("结构已渲染", r'id="st-struct"[^>]*>\d+\.\d : \d+\.\d : \d+\.\d<', False),
@@ -53,6 +55,7 @@ PAGES = [
         ("四判据 + 不知道", r'id="crit-list"[\s\S]*?不知道', False),
         ("临界线扫描 canvas", r'id="chart-scan-crit"[\s\S]*?<canvas', False),
         ("临界线结论", r'id="crit-scan-note"[\s\S]*?GDP 年均最高点', False),
+        ("风洞快捷情景条", r'id="v14-tunnel-presets"[\s\S]*?默认盘 20/45/35', False),
     ]),
     ("duel.html", "04 对撞", [
         ("对比表", r'id="tbl-duel"[\s\S]*?A 盘', False),
@@ -73,6 +76,7 @@ PAGES = [
         ("导出按钮", r'id="btn-csv"', False),
         ("KPI 账本 45 条", r'id="ek-rec"[^>]*>45 条<', False),
         ("证据星座 SVG", r'id="source-net"[\s\S]*?<(svg|canvas)', False),
+        ("血统表搜索条", r'id="v14-q"', False),
     ]),
     ("lab.html", "06 模型室", [
         ("反例表含 8.92%", r'id="tbl-154"[\s\S]*?8\.92%', False),
@@ -81,6 +85,7 @@ PAGES = [
         ("蒙特卡洛分布 canvas", r'id="chart-mc"[\s\S]*?<canvas', False),
         ("蒙特卡洛 P10/P50/P90", r'id="mc-cagr"[^>]*>\d+\.\d+% / \d+\.\d+% / \d+\.\d+%<', False),
         ("ρ×景气 增速地形 canvas", r'id="v13-heat"[\s\S]*?<canvas', False),
+        ("参数试验台 + 联动图", r'id="v14-param-lab"[\s\S]*?id="v14-lab-chart"[\s\S]*?<canvas', False),
     ]),
     ("sensitivity.html", "07 敏感度", [
         ("KPI 结构 8.8 : 58.7 : 32.5", r'id="k-struct"[^>]*>8\.8 : 58\.7 : 32\.5<', False),
@@ -91,6 +96,7 @@ PAGES = [
         ("九宫格 9 格", r'id="mx-scen"[\s\S]*?class="cell"[\s\S]*?class="cell"[\s\S]*?class="cell"', False),
         ("边际回报表", r'id="tbl-marginal"[\s\S]*?工业 −10 → 三产 \+10', False),
         ("三条读法", r'id="rules"[\s\S]*?免费午餐', False),
+        ("九宫格自动巡游按钮", r'id="v14-tour-btn"', False),
     ]),
 ]
 
