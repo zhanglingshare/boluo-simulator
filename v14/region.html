@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03070e">
+<meta name="description" content="博罗产业风洞 · V14 · 东江夜航 · 10 区域：把博罗放进大湾区再看一次，三地产业结构对照。">
+<title>10 区域｜博罗产业风洞 · V14 · 东江夜航</title>
+<link rel="stylesheet" href="./assets/boluo-v13.css">
+<link rel="stylesheet" href="./assets/boluo-v14.css">
+<style>
+.place-stack{margin-top:14px}
+.place-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 12px;cursor:pointer;border-left:2px solid transparent;transition:.2s}
+.place-item.on{border-left-color:var(--cyan);background:rgba(88,211,255,.05)}
+.place-item .sh{display:flex;justify-content:space-between;align-items:baseline;color:var(--ink2);font-size:13px;font-weight:700}
+.place-item .sh span{color:#7d90a6;font-size:11px;font-weight:600}
+.place-item .sh b{font:700 14px/1 var(--num);color:#eaf5ff}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="./index.html"><span class="mark">博</span><span><b>博罗产业风洞</b><span>BOLUO INDUSTRIAL WIND TUNNEL</span></span></a>
+  <nav class="nav">
+    <a href="./index.html">首页</a><a href="./holo.html">关系</a><a href="./base.html">基本盘</a><a href="./structure.html">产业</a><a href="./impact.html">影响</a><a href="./plan.html">规划</a><a href="./wind.html">风洞测试</a><a class="is-current" href="./region.html">区域</a><a href="./insights.html">忽略</a><a href="./challenge.html">判断</a><a href="./brief.html">档案</a><a href="./future.html">未来</a>
+  </nav>
+  <div class="meta"><span class="dot"></span><span>公开数据 · 可复跑模型</span><span>/</span><span><b>10</b> — 区域</span></div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="inner">
+    <div class="crumb"><a href="./index.html">01 开篇</a><span>/</span><b>10 区域</b><span>/</span><span>走出县域看博罗</span></div>
+    <h1>东莞有的，<br><em>博罗都要有吗？</em></h1>
+    <p class="sub">把博罗放进大湾区再看一次。需要的可能不是复制另一座城市，而是弄清楚：自己擅长什么，依赖什么，缺少哪条联系。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="sec-head">
+    <div class="lbl cy">01 / SITUATE BOLUO · 把博罗放回地图</div>
+    <div class="src-note">地图边界：本地 GeoJSON（惠州 5 区县 + 东莞 / 深圳 / 河源）· 点地图或右侧条目切换</div>
+  </div>
+  <div class="region-grid">
+    <div class="glass map-wrap">
+      <div id="map" role="img" aria-label="博罗县及周边区域地图"></div>
+      <div class="legend-chips">
+        <span><i style="background:rgba(88,211,255,.9)"></i>博罗县 · 观察主体</span>
+        <span><i style="background:rgba(52,211,153,.9)"></i>同口径对照：惠城区 / 东莞市</span>
+        <span><i style="background:rgba(148,163,184,.6)"></i>周边参照，暂无同口径数据</span>
+      </div>
+    </div>
+
+    <div class="glass" style="padding:20px 18px">
+      <div class="lbl" style="margin-bottom:4px">02 / 2025 三次产业结构 · 占 GDP 比重</div>
+      <div class="stack-legend" style="margin-top:8px">
+        <span><i style="background:#58d3ff"></i>第一产业</span>
+        <span><i style="background:#a78bfa"></i>第二产业</span>
+        <span><i style="background:#ffb85c"></i>第三产业</span>
+      </div>
+      <div class="place-stack" id="placeStack"></div>
+      <div class="detail-box" id="placeDetail">点地图或上面任一条，查看这块地方和博罗的关系。</div>
+      <p class="src-note" style="margin-top:12px">数据口径：2025 年现价 GDP 三次产业构成，四舍五入至 0.1 个百分点（源自 v11/region.js REGIONS）。来源：南方日报 2026-10-30 报道。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="lbl cy">03 / SAME RATIO, DIFFERENT NETWORK · 比例接近 ≠ 结构相同</div>
+  </div>
+  <div class="grid-3 reveal">
+    <div class="glass core">
+      <div class="cn">第一眼</div>
+      <h3>工业占比接近</h3>
+      <p>博罗二产占 GDP 54.6%，东莞 56.1%，只差 1.5 个百分点。占比相近，不等于产业网络相同：供应链深度、研发服务、生产效率与实际利润，都可能差很远。</p>
+    </div>
+    <div class="glass core">
+      <div class="cn">差在哪</div>
+      <h3>缺的是联系证据</h3>
+      <p>跨市采购合同、企业客户与供应商所在地、研发与生产性服务采购——这些才说明博罗和东莞、深圳、惠城之间到底接上了什么。</p>
+    </div>
+    <div class="glass core">
+      <div class="cn">怎么用</div>
+      <h3>别照抄，要找接口</h3>
+      <p>问题不是“东莞有的博罗要不要有”，而是博罗现有的产业与镇域，能接住大湾区哪一段需求，本地又能留下多少。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  博罗产业风洞 · V14 · 东江夜航 · 10 区域 · 三次产业结构数据原样取自 v11/region.js（未改动数值）· 公开数据整理，非官方统计平台。
+</footer>
+<script src="./assets/data/region-geo.js"></script>
+<script src="./assets/vendor/echarts.min.js"></script>
+<script src="./assets/boluo-v13.js"></script>
+<script src="./assets/boluo-v14.js"></script>
+<script>
+(function(){
+  'use strict';
+  var REGIONS = {
+    boluo:    { name: '博罗县', scope: '县域',     d: [10.7, 54.6, 34.7], short: '二产 54.6%' },
+    dongguan: { name: '东莞市', scope: '地级市',   d: [0.3, 56.1, 43.6],  short: '二产 56.1%' },
+    huicheng: { name: '惠城区', scope: '中心城区', d: [3.4, 27.6, 69.0],  short: '三产 69.0%' }
+  };
+  var DETAIL = {
+    boluo: '<b>博罗县 · 县域</b>：三次产业 10.7 / 54.6 / 34.7。二产比重比东莞低 1.5 个百分点，比惠城高 27.0 个百分点。占比只能说明三次产业结构，不能说明产业链深度；要看的三份证据：采购合同、真实产业链分工、研发和生产性服务。',
+    dongguan: '<b>东莞市 · 地级市</b>：三次产业 0.3 / 56.1 / 43.6。制造业结构与博罗可比，但可比不等于有交易——博罗与东莞之间的跨市采购与订单份额未核实，缺跨市采购合同、企业客户与供应商所在地。',
+    huicheng: '<b>惠城区 · 中心城区</b>：三次产业 3.4 / 27.6 / 69.0。服务业占比高不等于服务能力强；与博罗的互补关系要看服务采购合同、服务质量与实际使用情况。'
+  };
+  var OTHER = '<b>周边参照区域</b>：本地暂无同口径的三次产业结构数据，不拿来做排名或比较，只作为位置参照。';
+  var NAMES = { '博罗县': 'boluo', '东莞市': 'dongguan', '惠城区': 'huicheng' };
+
+  var stack = document.getElementById('placeStack');
+  Object.keys(REGIONS).forEach(function(k){
+    var r = REGIONS[k], el = document.createElement('button');
+    el.type = 'button'; el.className = 'place-item'; el.dataset.place = k;
+    el.innerHTML = '<div class="sh"><span>' + r.name + ' <span>· ' + r.scope + '</span></span><b>' + r.short + '</b></div>' +
+      '<div class="stack-bar" aria-hidden="true">' +
+      '<i style="width:' + r.d[0] + '%;background:#58d3ff"></i>' +
+      '<i style="width:' + r.d[1] + '%;background:#a78bfa"></i>' +
+      '<i style="width:' + r.d[2] + '%;background:#ffb85c"></i></div>' +
+      '<div class="src-note" style="margin-top:6px">一产 ' + r.d[0] + '% · 二产 ' + r.d[1] + '% · 三产 ' + r.d[2] + '%</div>';
+    el.addEventListener('click', function(){ selectPlace(k); });
+    stack.appendChild(el);
+  });
+
+  var chart = echarts.init(document.getElementById('map'), null, { renderer: 'canvas' });
+  window.addEventListener('resize', function(){ chart.resize(); });
+  var geo = window.BOLUO_REGION_GEO;
+  echarts.registerMap('boluoRegion', geo);
+
+  var STYLE = {
+    '博罗县': { areaColor: 'rgba(88,211,255,.34)', borderColor: '#58d3ff', borderWidth: 1.8 },
+    '惠城区': { areaColor: 'rgba(52,211,153,.22)', borderColor: 'rgba(52,211,153,.75)', borderWidth: 1.2 },
+    '东莞市': { areaColor: 'rgba(167,139,250,.24)', borderColor: 'rgba(167,139,250,.8)', borderWidth: 1.2 },
+    '深圳市': { areaColor: 'rgba(148,163,184,.14)', borderColor: 'rgba(148,163,184,.45)', borderWidth: 1 },
+    '惠阳区': { areaColor: 'rgba(148,163,184,.12)', borderColor: 'rgba(148,163,184,.4)', borderWidth: 1 },
+    '惠东县': { areaColor: 'rgba(148,163,184,.10)', borderColor: 'rgba(148,163,184,.4)', borderWidth: 1 },
+    '龙门县': { areaColor: 'rgba(148,163,184,.10)', borderColor: 'rgba(148,163,184,.4)', borderWidth: 1 },
+    '河源市': { areaColor: 'rgba(148,163,184,.08)', borderColor: 'rgba(148,163,184,.35)', borderWidth: 1 }
+  };
+  var data = geo.features.map(function(f){
+    var n = f.properties.name;
+    return { name: n, itemStyle: STYLE[n] || STYLE['河源市'],
+      label: { color: (n === '博罗县') ? '#dff6ff' : '#8fa3b8', fontWeight: (n === '博罗县' || n === '东莞市' || n === '惠城区') ? 700 : 400 } };
+  });
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'item', backgroundColor: 'rgba(6,12,22,.94)', borderColor: 'rgba(255,255,255,.16)', textStyle: { color: '#f2f6fb', fontSize: 12 },
+      formatter: function(p){
+        var k = NAMES[p.name];
+        if (!k) return p.name + '<br>周边参照（无同口径数据）';
+        var r = REGIONS[k];
+        return '<b>' + p.name + '</b> · ' + r.scope + '<br>一产 ' + r.d[0] + '% · 二产 ' + r.d[1] + '% · 三产 ' + r.d[2] + '%';
+      } },
+    series: [{
+      type: 'map', map: 'boluoRegion', roam: false, selectedMode: false, zoom: 1.04,
+      layoutCenter: ['50%', '50%'], layoutSize: '108%',
+      itemStyle: { areaColor: 'rgba(148,163,184,.1)', borderColor: 'rgba(148,163,184,.35)', borderWidth: 1 },
+      label: { show: true, fontSize: 11, color: '#8fa3b8' },
+      emphasis: { itemStyle: { areaColor: 'rgba(88,211,255,.45)', borderColor: '#9fe4ff', borderWidth: 1.8 }, label: { color: '#ffffff', fontSize: 12 } },
+      data: data
+    }]
+  });
+  chart.on('click', function(p){ if (p && p.name) selectPlace(NAMES[p.name] || null); });
+
+  function selectPlace(k){
+    document.querySelectorAll('.place-item').forEach(function(el){ el.classList.toggle('on', el.dataset.place === k); });
+    document.getElementById('placeDetail').innerHTML = k ? DETAIL[k] : OTHER;
+    window.__V13_REGION__ = { place: k || 'other' };
+  }
+  selectPlace('boluo');
+})();
+</script>
+</body>
+</html>
+

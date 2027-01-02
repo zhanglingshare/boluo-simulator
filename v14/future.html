@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03070e">
+<meta name="description" content="博罗产业风洞 · V14 · 东江夜航 · 12 未来实验室：改一条连接，博罗会走成什么样？">
+<title>12 未来实验室｜博罗产业风洞 · V14 · 东江夜航</title>
+<link rel="stylesheet" href="./assets/boluo-v13.css">
+<link rel="stylesheet" href="./assets/boluo-v14.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="./index.html"><span class="mark">博</span><span><b>博罗产业风洞</b><span>BOLUO INDUSTRIAL WIND TUNNEL</span></span></a>
+  <nav class="nav">
+    <a href="./index.html">首页</a><a href="./holo.html">关系</a><a href="./base.html">基本盘</a><a href="./structure.html">产业</a><a href="./impact.html">影响</a><a href="./plan.html">规划</a><a href="./wind.html">风洞测试</a><a href="./region.html">区域</a><a href="./insights.html">忽略</a><a href="./challenge.html">判断</a><a href="./brief.html">档案</a><a class="is-current" href="./future.html">未来</a>
+  </nav>
+  <div class="meta"><span class="dot"></span><span>受控结构演示 · 非预测</span><span>/</span><span><b>12</b> — 未来实验室</span></div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="inner">
+    <div class="crumb"><a href="./index.html">首页</a><span>/</span><b>12 未来实验室</b><span>/</span><span>改一条连接</span></div>
+    <h1>改一条连接，<br><em>博罗会走成什么样？</em></h1>
+    <p class="sub">不只调 GDP。加强、削弱、断开或新增一条关系，两个世界的结构会慢慢分叉。</p>
+    <div class="hero-chips">
+      <span><b>01</b>双世界对照</span><span><b>02</b>结构传播</span><span><b>03</b>副作用提醒</span><span><b>04</b>本机保存</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">01 / CHOOSE A STRUCTURE · 候选结构</div>
+      <h2>你想先改变哪个世界？</h2>
+    </div>
+    <p>三个候选结构，节点与联系都是待核验的候选关系，不是已核实的真实交易。选一个世界，再挑其中一条联系。</p>
+  </div>
+  <div class="fw-scenes" id="fwScenes"></div>
+  <div class="fw-cands" id="fwCands"></div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">02 / REWIRE THE WORLD · 改造台</div>
+      <h2>每次只改一条联系，<br>其余保持一致。</h2>
+    </div>
+    <p>拖动时间，看两个世界怎样逐渐分叉。所有指数都是 0—100 的结构演示指标，不是 GDP、收益或概率。</p>
+  </div>
+  <div class="fw-grid">
+    <div class="glass panel fw-ctl">
+      <div class="pt"><span>EDIT ONE LINK</span><b>改造台</b></div>
+      <div class="cur" id="ctlCur">—</div>
+      <div class="field">
+        <label><span>你想怎么改变？</span></label>
+        <div class="modes" id="modeRow" role="group" aria-label="选择改造方式"></div>
+      </div>
+      <div class="field">
+        <label for="fwIntensity"><span>改变程度</span><b id="fwIntensityVal">65%</b></label>
+        <input type="range" id="fwIntensity" min="0" max="100" step="5" value="65">
+        <div class="f-ends"><span>很小</span><span>较大</span></div>
+      </div>
+      <div class="fw-change" id="fwChange">本次关系变化（仅示意权重）<b>+0.0 百分点</b></div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="fwReset" style="flex:1 1 auto">恢复当前场景初始设置</button>
+      </div>
+      <p class="exp-note">本次关系变化是模型中的候选联系权重变化，不代表真实采购额、岗位或收入。</p>
+    </div>
+
+    <div class="glass fw-out">
+      <div class="fw-q" id="fwQ">—</div>
+      <p class="fw-ins" id="fwIns">—</p>
+      <div class="chips" id="fwChips"></div>
+      <div class="kpi4 fw-kpi" id="fwKpi"></div>
+
+      <div class="fw-time">
+        <button type="button" class="play" id="playBtn">▶ 播放</button>
+        <input type="range" id="fwYear" min="2026" max="2030" step="1" value="2030" aria-label="年份">
+        <span class="yl" id="fwYearLabel">2030 年 · 条件演示</span>
+      </div>
+      <p class="exp-note">时间推进表示假设的调整逐步发挥作用，不是对 2027—2030 年真实经济数据的预测。</p>
+
+      <div class="fw-chart">
+        <div class="chartbox">
+          <div class="ct" id="fwChartTitle">2026—2030 · 结构指数轨迹</div>
+          <div class="seg-row" id="metricRow" style="margin-top:10px"></div>
+          <div id="fwChart" role="img" aria-label="2026 到 2030 年世界 A 与世界 B 的结构指数轨迹"></div>
+          <div class="cs" id="fwChartNote">世界 A＝原有演示结构；世界 B＝只改一条联系后的平行结构。</div>
+        </div>
+        <div class="chartbox">
+          <div class="ct">世界 B 结构图 · 橙色发光 = 本次改造</div>
+          <div id="fwGraph" role="img" aria-label="改造后的候选结构关系图"></div>
+          <div class="cs">连线粗细为示意权重，不是实际交易额或因果系数；虚线外部节点代表博罗以外的环节。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">03 / WHAT YOU MAY HAVE MISSED · 副作用</div>
+      <h2>最有价值的，<br>可能是副作用。</h2>
+    </div>
+    <p>一条联系被改变，往往同时带来机会与代价。看清代价，才知道下一步要补什么证据。</p>
+  </div>
+  <div class="fw-effects">
+    <div class="glass fact up"><div class="fk">机会 / UPSIDE</div><div class="fv" id="effUp">—</div><div class="fd">可能带来的新机会，方向取决于改造方式与强度。</div></div>
+    <div class="glass fact down"><div class="fk">代价 / COUNTERFORCE</div><div class="fv" id="effDown">—</div><div class="fd">同一改造的另一面，不能只看收益一侧。</div></div>
+    <div class="glass fact gap"><div class="fk">还缺什么 / EVIDENCE GAP</div><div class="fv" id="effGap">—</div><div class="fd">要从假设走向事实，需要合同、真实测量和可追溯的调查。</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">04 / BRING IT HOME · 保存方案</div>
+      <h2>保存的不是答案，<br>是一个能被再次推翻的方案。</h2>
+    </div>
+    <p>保存你真正改变的联系、年份、强度、结构指数与证据缺口。11 档案页会把它标记为个人条件实验，不会伪装成真实政策成效。</p>
+  </div>
+  <div class="fw-save">
+    <div class="glass panel fw-savebox">
+      <div class="pt"><span>THIS SCHEME</span><b>当前方案</b></div>
+      <div class="cur" id="saveCur" style="font-size:12px;color:#9fb1c5;line-height:1.8;margin-top:12px">—</div>
+      <div class="fw-params" id="fwParams">—</div>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="saveSnap">保存这一条方案 <small>LOCAL ONLY</small></button>
+      </div>
+      <p class="exp-note">只保存在本机浏览器（localStorage），不上传、不写入公开页。</p>
+    </div>
+    <div>
+      <div class="pt" style="display:flex;justify-content:space-between;align-items:center;color:#91a4ba;font:700 10px/1 var(--num);letter-spacing:.16em"><span>本机最近保存的方案</span><b style="color:var(--cyan)" id="snapCount">0 条</b></div>
+      <div class="fw-snaplist" id="snapList"></div>
+      <div class="btn-row" id="snapClearRow" style="display:none;max-width:220px">
+        <button type="button" class="btn" id="snapClear">清空本机方案</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-in">
+    <div>
+      <h2>把一个能再被推翻的方案，<br>带回你的档案。</h2>
+      <p>11 档案页把真实现象、你的假设和证据缺口分开摆好。</p>
+    </div>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn primary" href="./brief.html">去 11 我的档案 <small>BRIEF</small></a>
+        <a class="btn" href="./insights.html">回 08 忽略了什么 <small>INSIGHTS</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/data/future-core.js"></script>
+<script src="./assets/vendor/echarts.min.js"></script>
+<script src="./assets/boluo-v13.js"></script>
+<script src="./assets/boluo-v14.js"></script>
+<script>
+(function(){
+  "use strict";
+  var FC = window.BoluoFutureCore;
+  var SKEY = 'boluo-v13-future-snapshots';
+  var MODE_LABEL = { strengthen: '加强', weaken: '削弱', cut: '断开', add: '新增' };
+  var SCENE_KEYS = ['manufacturing', 'agriculture', 'commuting'];
+  var SCENE_SHORT = { manufacturing: '制造 · 本地配套', agriculture: '农业 · 柏塘价值链', commuting: '通勤 · 工作生活' };
+  var SCENE_Q = { manufacturing: '增长能否传到本地？', agriculture: '钱留在哪个环节？', commuting: '岗位能否真正连到人？' };
+  var METRICS = [['local', '本地机会'], ['connection', '结构连接'], ['resilience', '韧性'], ['coordination', '协同']];
+  var METRIC_NAME = { local: '本地机会可达指数', connection: '结构连接指数', resilience: '韧性指数', coordination: '协同指数' };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var signed = function(n, digits){
+    var v = Number(n); if (!isFinite(v)) return '0';
+    var s = v.toFixed(digits == null ? 1 : digits);
+    return (v > 0 ? '+' : '') + s;
+  };
+  var toastTimer = null;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2400);
+  }
+
+  var state = { scene: 'manufacturing', link: FC.SCENES.manufacturing.candidates[0].id, mode: 'strengthen', intensity: 65, year: 2030, metric: 'local' };
+
+  function sceneObj(){ return FC.SCENES[state.scene]; }
+  function candObj(){
+    var s = sceneObj();
+    for (var i = 0; i < s.candidates.length; i++) if (s.candidates[i].id === state.link) return s.candidates[i];
+    return s.candidates[0];
+  }
+  function allowedModes(){
+    var exists = sceneObj().edges.some(function(e){ return e.id === state.link; });
+    return exists ? ['strengthen', 'weaken', 'cut'] : ['add'];
+  }
+  function ensureMode(){
+    var am = allowedModes();
+    if (am.indexOf(state.mode) < 0) state.mode = am[0];
+  }
+  function simNow(){ ensureMode(); return FC.simulate({ scene: state.scene, link: state.link, mode: state.mode, intensity: state.intensity, year: state.year }); }
+
+  /* ---------- ECharts ---------- */
+  var lineChart = echarts.init(document.getElementById('fwChart'), null, { renderer: 'canvas' });
+  var graphChart = echarts.init(document.getElementById('fwGraph'), null, { renderer: 'canvas' });
+  var rzT = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rzT);
+    rzT = setTimeout(function(){ lineChart.resize(); graphChart.resize(); renderOut(); }, 120);
+  });
+
+  /* ---------- 01 场景与候选联系 ---------- */
+  function renderScenes(){
+    document.getElementById('fwScenes').innerHTML = SCENE_KEYS.map(function(k, i){
+      var s = FC.SCENES[k];
+      return '<button type="button" class="fw-scene' + (k === state.scene ? ' on' : '') + '" data-scene="' + k + '">'
+        + '<span class="sn">0' + (i + 1) + ' / ' + esc(s.short) + '</span>'
+        + '<div class="st">' + esc(s.title) + '</div>'
+        + '<div class="sq">' + esc(SCENE_Q[k]) + '</div></button>';
+    }).join('');
+    var s = sceneObj();
+    document.getElementById('fwCands').innerHTML = s.candidates.map(function(c){
+      return '<button type="button" class="fw-cand' + (c.id === state.link ? ' on' : '') + '" data-link="' + esc(c.id) + '">' + esc(c.title)
+        + '<small>' + esc(c.gap) + '</small></button>';
+    }).join('');
+  }
+  document.getElementById('fwScenes').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.fw-scene') : null;
+    if (!b) return;
+    state.scene = b.getAttribute('data-scene');
+    state.link = sceneObj().candidates[0].id;
+    state.mode = allowedModes()[0];
+    state.year = FC.YEAR_END;
+    stopPlay();
+    syncStatic();
+    renderAll();
+  });
+  document.getElementById('fwCands').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.fw-cand') : null;
+    if (!b) return;
+    state.link = b.getAttribute('data-link');
+    ensureMode(); stopPlay();
+    syncStatic();
+    renderAll();
+  });
+
+  /* ---------- 02 改造台 ---------- */
+  function renderControls(){
+    var s = sceneObj(), c = candObj(), am = allowedModes();
+    document.getElementById('ctlCur').innerHTML = '当前世界：<b>' + esc(s.title) + '</b><br>正在改造：<b>' + esc(c.title) + '</b>';
+    document.getElementById('modeRow').innerHTML = am.map(function(m){
+      return '<button type="button" class="' + (m === state.mode ? 'on' : '') + '" data-mode="' + m + '">' + MODE_LABEL[m] + '</button>';
+    }).join('');
+    document.getElementById('fwIntensity').value = state.intensity;
+    document.getElementById('fwIntensityVal').textContent = state.intensity + '%';
+  }
+  document.getElementById('modeRow').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-mode]') : null;
+    if (!b) return;
+    state.mode = b.getAttribute('data-mode');
+    renderControls(); renderOut();
+  });
+  document.getElementById('fwIntensity').addEventListener('input', function(){
+    state.intensity = Number(this.value);
+    document.getElementById('fwIntensityVal').textContent = state.intensity + '%';
+    renderOut();
+  });
+  document.getElementById('fwReset').addEventListener('click', function(){
+    state.link = sceneObj().candidates[0].id;
+    state.mode = allowedModes()[0];
+    state.intensity = 65;
+    state.year = FC.YEAR_END;
+    stopPlay(); syncStatic(); renderAll();
+  });
+
+  /* ---------- 时间轴 ---------- */
+  var playTimer = null;
+  function stopPlay(){
+    if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    document.getElementById('playBtn').textContent = '▶ 播放';
+  }
+  function syncStatic(){
+    document.getElementById('fwYear').value = state.year;
+    document.getElementById('fwYearLabel').textContent = state.year + ' 年 · 条件演示';
+  }
+  document.getElementById('fwYear').addEventListener('input', function(){
+    state.year = Number(this.value);
+    stopPlay(); syncStatic(); renderOut();
+  });
+  document.getElementById('playBtn').addEventListener('click', function(){
+    if (playTimer) { stopPlay(); return; }
+    if (state.year >= FC.YEAR_END) state.year = FC.YEAR_START;
+    this.textContent = '■ 停止';
+    syncStatic(); renderOut();
+    playTimer = setInterval(function(){
+      if (state.year >= FC.YEAR_END) { stopPlay(); return; }
+      state.year += 1;
+      syncStatic(); renderOut();
+    }, 620);
+  });
+
+  /* ---------- 指标切换 ---------- */
+  function renderMetricRow(){
+    document.getElementById('metricRow').innerHTML = METRICS.map(function(m){
+      return '<button type="button" class="' + (m[0] === state.metric ? 'on' : '') + '" data-metric="' + m[0] + '">' + m[1] + '</button>';
+    }).join('');
+  }
+  document.getElementById('metricRow').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-metric]') : null;
+    if (!b) return;
+    state.metric = b.getAttribute('data-metric');
+    renderMetricRow(); renderOut();
+  });
+
+  /* ---------- 输出 ---------- */
+  function renderOut(){
+    var sim = simNow();
+    var s = sim.scene, c = sim.link;
+    document.getElementById('fwQ').textContent = s.question;
+    document.getElementById('fwIns').textContent = s.insight;
+    document.getElementById('fwChips').innerHTML =
+      '<span><b>世界</b> ' + esc(s.title) + '</span>'
+      + '<span><b>改造</b> ' + esc(c.title) + '</span>'
+      + '<span><b>方式</b> ' + MODE_LABEL[sim.state.mode] + ' ' + sim.state.intensity + '%</span>'
+      + '<span><b>年份</b> ' + sim.state.year + '</span>';
+
+    document.getElementById('fwChange').innerHTML = '本次关系变化（仅示意权重）<b>' + signed(sim.linkChange) + ' 百分点</b>';
+
+    var cls = { local: 'cy', connection: '', resilience: 'gr', coordination: 'or' };
+    document.getElementById('fwKpi').innerHTML = METRICS.map(function(m){
+      var k = m[0], d = sim.delta[k], dcls = d > 0 ? 'up' : (d < 0 ? 'down' : 'zero');
+      return '<div class="cell"><div class="k">' + METRIC_NAME[k] + ' · B 改造后</div>'
+        + '<div class="v ' + cls[k] + '">' + sim.future[k].toFixed(1) + '</div>'
+        + '<div class="fd">世界 A 原结构 ' + sim.base[k].toFixed(1) + ' · 变化 <b class="' + dcls + '">' + signed(d) + '</b></div></div>';
+    }).join('');
+
+    document.getElementById('effUp').textContent = c.benefit;
+    document.getElementById('effDown').textContent = c.tradeoff;
+    document.getElementById('effGap').textContent = c.gap;
+
+    document.getElementById('saveCur').innerHTML = '<b>' + esc(s.title) + '</b> · ' + esc(c.title) + ' · ' + MODE_LABEL[sim.state.mode] + ' ' + sim.state.intensity + '% · ' + sim.state.year + ' 年<br>本地机会 ' + sim.base.local.toFixed(1) + ' → ' + sim.future.local.toFixed(1) + '（Δ ' + signed(sim.delta.local) + '）· 韧性 ' + sim.base.resilience.toFixed(1) + ' → ' + sim.future.resilience.toFixed(1) + '（Δ ' + signed(sim.delta.resilience) + '）';
+    document.getElementById('fwParams').textContent = '可复现参数：' + FC.shareQuery(state);
+
+    drawTrajectory();
+    drawGraph(sim);
+  }
+
+  function drawTrajectory(){
+    var yrs = [], A = [], B = [];
+    for (var y = FC.YEAR_START; y <= FC.YEAR_END; y++) {
+      var r = FC.simulate({ scene: state.scene, link: state.link, mode: state.mode, intensity: state.intensity, year: y });
+      yrs.push(String(y)); A.push(r.base[state.metric]); B.push(r.future[state.metric]);
+    }
+    document.getElementById('fwChartTitle').textContent = '2026—2030 · ' + METRIC_NAME[state.metric] + '轨迹';
+    lineChart.setOption({
+      backgroundColor: 'transparent',
+      grid: { left: 42, right: 16, top: 34, bottom: 28 },
+      legend: { show: true, top: 0, right: 0, itemWidth: 14, itemHeight: 8, textStyle: { color: '#8fa3b8', fontSize: 10 }, data: ['世界 A 原结构', '世界 B 改造后'] },
+      tooltip: {
+        trigger: 'axis', backgroundColor: 'rgba(6,12,22,.94)', borderColor: 'rgba(255,255,255,.16)', textStyle: { color: '#f2f6fb', fontSize: 12 },
+        formatter: function(ps){
+          return ps[0].axisValue + ' 年<br>' + ps.map(function(p){ return p.marker + p.seriesName + '：' + Number(p.value).toFixed(1); }).join('<br>');
+        }
+      },
+      xAxis: { type: 'category', data: yrs, boundaryGap: false, axisLine: { lineStyle: { color: 'rgba(255,255,255,.16)' } }, axisTick: { show: false }, axisLabel: { color: '#7d90a6', fontSize: 10 } },
+      yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: 'rgba(255,255,255,.06)' } }, axisLabel: { color: '#7d90a6', fontSize: 10 } },
+      series: [
+        { name: '世界 A 原结构', type: 'line', data: A, symbol: 'circle', symbolSize: 5, lineStyle: { color: '#6f8ba6', width: 1.6, type: 'dashed' }, itemStyle: { color: '#6f8ba6' } },
+        { name: '世界 B 改造后', type: 'line', data: B, symbol: 'circle', symbolSize: 6, lineStyle: { color: '#58d3ff', width: 2.4 }, itemStyle: { color: '#58d3ff' }, areaStyle: { color: 'rgba(88,211,255,.10)' },
+          markLine: { silent: true, symbol: 'none', lineStyle: { color: '#ffb85c', type: 'dashed', width: 1 }, label: { show: false }, data: [{ xAxis: String(state.year) }] } }
+      ]
+    }, true);
+  }
+
+  function drawGraph(sim){
+    var s = sim.scene;
+    var cw = graphChart.getWidth() || 560;
+    var compact = cw < 420;
+    var nodes = s.nodes.map(function(n){
+      var x = (n.x - 520) / 690 * 300;
+      var y = (n.y - 258) / 345 * 200;
+      var hub = n.kind === 'hub', ext = n.kind === 'external';
+      return {
+        id: n.id, name: n.id, x: x, y: y,
+        symbolSize: hub ? 44 : (ext ? 32 : 34),
+        itemStyle: {
+          color: hub ? 'rgba(88,211,255,.18)' : (ext ? 'rgba(255,122,61,.12)' : 'rgba(88,211,255,.10)'),
+          borderColor: hub ? '#58d3ff' : (ext ? '#ff7a3d' : '#7fe3c0'),
+          borderWidth: 1.5, borderType: ext ? 'dashed' : 'solid',
+          shadowBlur: hub ? 16 : 8, shadowColor: hub ? 'rgba(88,211,255,.45)' : 'rgba(88,211,255,.2)'
+        },
+        label: { show: true, formatter: n.label, position: y < -55 ? 'top' : 'bottom', distance: 8, color: hub ? '#eaf7ff' : '#cfe3f5', fontSize: compact ? 10 : 11, fontWeight: 700 }
+      };
+    });
+    var changedEdge = null;
+    sim.edges.forEach(function(e){ if (e.id === sim.state.link) changedEdge = e; });
+    var links = sim.edges.map(function(e){
+      var changed = e.id === sim.state.link;
+      var off = e.w < 0.05;
+      return {
+        source: e.a, target: e.b, value: e.w,
+        lineStyle: {
+          color: changed ? '#ff7a3d' : (off ? 'rgba(120,140,160,.32)' : 'rgba(88,211,255,.5)'),
+          width: changed ? 4 : (1 + e.w * 4),
+          type: changed ? 'solid' : (off ? 'dashed' : 'solid'),
+          curveness: 0.14, opacity: off ? 0.6 : (changed ? 1 : 0.85),
+          shadowBlur: changed ? 14 : 0, shadowColor: 'rgba(255,122,61,.75)'
+        }
+      };
+    });
+    graphChart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        show: true, backgroundColor: 'rgba(6,12,22,.94)', borderColor: 'rgba(255,255,255,.16)', textStyle: { color: '#f2f6fb', fontSize: 12 },
+        formatter: function(p){
+          if (p.dataType === 'edge') {
+            var isChanged = changedEdge && p.data.value === changedEdge.w && p.data.source === changedEdge.a && p.data.target === changedEdge.b;
+            return (isChanged ? '<b>本次改造：' + sim.link.title + '</b>' : '候选联系')
+              + '<br>示意权重 ' + (Number(p.data.value) * 100).toFixed(0) + '%（' + MODE_LABEL[sim.state.mode] + ' ' + sim.state.intensity + '%）';
+          }
+          var n = s.nodes.filter(function(x){ return x.id === p.data.id; })[0];
+          if (!n) return '';
+          return '<b>' + n.label + '</b><br>' + (n.kind === 'hub' ? '结构核心节点' : (n.kind === 'external' ? '外部节点（博罗以外）' : '本地环节')) + '<br>候选关系，非实测交易';
+        }
+      },
+      series: [{
+        type: 'graph', layout: 'none', roam: false, draggable: false, zoom: compact ? 0.66 : 1.0,
+        emphasis: { focus: 'adjacency', lineStyle: { width: 3 } },
+        data: nodes, links: links
+      }]
+    }, true);
+  }
+
+  /* ---------- 本机保存 ---------- */
+  function loadSnaps(){
+    try {
+      var raw = localStorage.getItem(SKEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.map(function(x){ return FC.cleanSnapshot(x); }).filter(Boolean);
+    } catch (e) { return []; }
+  }
+  function renderSnaps(){
+    var snaps = loadSnaps();
+    document.getElementById('snapCount').textContent = snaps.length + ' 条';
+    document.getElementById('snapClearRow').style.display = snaps.length ? '' : 'none';
+    var box = document.getElementById('snapList');
+    if (!snaps.length) {
+      box.innerHTML = '<div class="fw-empty">尚未保存任何未来方案。调好条件后点左侧「保存这一条方案」，11 档案页会把它标记为个人条件实验。</div>';
+      return;
+    }
+    box.innerHTML = snaps.map(function(x){
+      return '<div class="fw-snap"><div class="sh"><span class="st">' + esc(x.summary) + '</span><span class="sv">' + MODE_LABEL[x.mode] + ' ' + x.intensity + '% · ' + x.year + ' 年</span></div>'
+        + '<div class="sd">本地机会 ' + x.baseline.local.toFixed(1) + ' → ' + x.future.local.toFixed(1) + '（Δ ' + signed(x.delta.local) + '） · 韧性 ' + x.baseline.resilience.toFixed(1) + ' → ' + x.future.resilience.toFixed(1) + '（Δ ' + signed(x.delta.resilience) + '） · 结构连接 ' + x.baseline.connection.toFixed(1) + ' → ' + x.future.connection.toFixed(1) + '（Δ ' + signed(x.delta.connection) + '）</div>'
+        + '<div class="sg">证据缺口：' + esc(x.evidenceGap) + ' · 保存于 ' + new Date(x.savedAt).toLocaleString('zh-CN') + '</div></div>';
+    }).join('');
+  }
+  document.getElementById('saveSnap').addEventListener('click', function(){
+    try {
+      var snap = FC.snapshot(state);
+      var snaps = loadSnaps();
+      snaps.unshift(snap);
+      if (snaps.length > 12) snaps.length = 12;
+      localStorage.setItem(SKEY, JSON.stringify(snaps));
+      renderSnaps();
+      toast('已保存到本机浏览器（不上传）');
+    } catch (e) { toast('保存失败：当前浏览器不允许本机存储'); }
+  });
+  document.getElementById('snapClear').addEventListener('click', function(){
+    try { localStorage.removeItem(SKEY); } catch (e) {}
+    renderSnaps();
+    toast('已清空本机方案');
+  });
+
+  function renderAll(){
+    renderScenes();
+    renderControls();
+    renderMetricRow();
+    syncStatic();
+    renderOut();
+  }
+
+  syncStatic();
+  renderAll();
+  renderSnaps();
+
+  window.__V13_FUTURE__ = {
+    get state(){ return { scene: state.scene, link: state.link, mode: state.mode, intensity: state.intensity, year: state.year, metric: state.metric }; },
+    sim: function(){
+      var r = simNow();
+      return { base: r.base, future: r.future, delta: r.delta, linkChange: r.linkChange, year: r.state.year, mode: r.state.mode, link: r.state.link, scene: r.state.scene, edges: r.edges.length };
+    },
+    snaps: loadSnaps
+  };
+})();
+</script>
+</body>
+</html>
+
