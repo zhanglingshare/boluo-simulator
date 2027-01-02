@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060c">
+<meta name="description" content="博罗产业风洞 · V13 概念壳 · 风洞测试：用既有统一模型内核（model.js）同种子实算，看 2030 年 1600 亿目标在两条基线下的分布。">
+<title>07 风洞测试｜博罗产业风洞 · V13 概念壳</title>
+<link rel="stylesheet" href="./assets/boluo-v13.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="./index.html"><span class="mark">博</span><span><b>博罗产业风洞</b><span>BOLUO INDUSTRIAL WIND TUNNEL</span></span></a>
+  <nav class="nav">
+    <a href="./index.html">首页</a><a href="./holo.html">关系</a><a href="./base.html">基本盘</a><a href="./structure.html">产业</a><a href="./impact.html">影响</a><a href="./plan.html">规划</a><a class="is-current" href="./wind.html">风洞测试</a><a href="./region.html">区域</a><a href="./insights.html">忽略</a><a href="./challenge.html">判断</a><a href="./brief.html">档案</a><a href="./future.html">未来</a>
+  </nav>
+  <div class="meta"><span class="dot"></span><span>公开数据 · 可复跑模型</span><span>/</span><span><b>07</b> — 风洞测试</span></div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="inner">
+    <div class="crumb"><a href="./index.html">01 开篇</a><span>/</span><b>07 风洞测试</b><span>/</span><span>改一个条件，看结果怎么动</span></div>
+    <h1>1600 亿，<br><em>跳一跳够得到吗？</em></h1>
+    <p class="sub">同一套模型内核（model.js）、同一个种子（42）、同样 20,000 次模拟。你只改两件事：基线，和兑现强度。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="console">
+    <div class="glass panel">
+      <div class="pt"><span>CONTROL</span><b>情景设定</b></div>
+
+      <div class="seg" id="baseSeg" role="tablist" aria-label="基线选择">
+        <button data-b="plan" class="on">规划兑现</button>
+        <button data-b="trend">现状延续</button>
+      </div>
+
+      <div class="field">
+        <label for="strength"><span>兑现强度（五条路径贡献同比例缩放）</span><b id="strengthVal">100%</b></label>
+        <input id="strength" type="range" min="40" max="200" step="5" value="100">
+      </div>
+
+      <div class="paths" id="pathList"></div>
+
+      <div class="btn-row">
+        <button class="btn" id="resetBtn" type="button">恢复默认</button>
+        <button class="btn primary" id="runBtn" type="button">重新计算</button>
+      </div>
+      <p class="src-note" style="margin-top:12px">五条路径贡献是 2026 政府工作报告三大主导产业 + 园区口径反推的 C 级情景参数，不是逐企业测量的 GDP 贡献。</p>
+    </div>
+
+    <div>
+      <div class="kpi4" id="kpi4">
+        <div class="cell"><div class="k">2030 中位 · P50</div><div class="v cy" id="kP50">—<em>亿</em></div></div>
+        <div class="cell"><div class="k">达标占比 · ≥1600 亿</div><div class="v or" id="kHit">—<em>%</em></div></div>
+        <div class="cell"><div class="k">偏低 · P10</div><div class="v" id="kP10">—<em>亿</em></div></div>
+        <div class="cell"><div class="k">偏高 · P90</div><div class="v" id="kP90">—<em>亿</em></div></div>
+      </div>
+      <div class="chart-legend">
+        <span><i></i>规划目标 1600 亿</span>
+        <span><i class="mid"></i>当前中位 <b id="legP50">—</b> 亿</span>
+        <span style="color:#65798f">条形 = 20,000 次模拟落在各区间的次数</span>
+      </div>
+      <div id="dist" role="img" aria-label="2030 年 GDP 模拟结果分布直方图"></div>
+      <div class="readout" id="readout">正在计算…</div>
+      <p class="src-note">情景结果 · 非实测预测 · 同种子 42 · N=20,000 · 加性全局噪声 50 亿（模型设定）· 基数 1005.45 亿、目标 1600 亿。图表由本地 echarts 渲染，未改动任何权重、阈值或种子。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  博罗产业风洞 · V13 概念壳 · 07 风洞测试 · 模型内核 assets/model.js 与仓库 model.js 一致（原样复制）· 未改动 v11 / legacy / v4 / lab · 公开数据整理，非官方统计平台。
+</footer>
+<script src="./assets/model.js"></script>
+<script src="./assets/vendor/echarts.min.js"></script>
+<script src="./assets/boluo-v13.js"></script>
+<script>
+(function(){
+  'use strict';
+  var N = 20000, SEED = 42;
+  var state = { base: 'plan', strength: 100 };
+  var BASES = { plan: HT.DEFAULT_PATHS, trend: HT.TREND_PATHS };
+  var BASE_NAME = { plan: '规划兑现路径', trend: '现状延续（前三季度实测外推）' };
+
+  var chart = echarts.init(document.getElementById('dist'), null, { renderer: 'canvas' });
+  window.addEventListener('resize', function(){ chart.resize(); });
+
+  function fmt1(x){ return (Math.round(x * 10) / 10).toFixed(1); }
+  function fmt0(x){ return Math.round(x); }
+
+  function scaledPaths(){
+    var s = state.strength / 100;
+    return BASES[state.base].map(function(p){ return { mu: p.mu * s, sd: p.sd, name: p.name, color: p.color }; });
+  }
+
+  function renderPaths(paths){
+    var maxMu = Math.max.apply(null, HT.DEFAULT_PATHS.map(function(p){ return p.mu; }));
+    var box = document.getElementById('pathList');
+    box.innerHTML = paths.map(function(p){
+      var w = Math.max(2, Math.round(p.mu / maxMu * 100));
+      return '<div class="prow"><span class="pn">' + p.name + '</span><span class="pv">' + fmt0(p.mu) + ' 亿</span>' +
+             '<span class="pb"><i style="width:' + w + '%;--c:' + p.color + '"></i></span></div>';
+    }).join('');
+  }
+
+  function drawChart(r, paths){
+    var res = r.results;
+    var lo = Math.floor(res[0] / 50) * 50;
+    var hiRaw = Math.max(res[res.length - 1], 1620);
+    var hi = Math.ceil(hiRaw / 50) * 50;
+    var BINS = 44, step = (hi - lo) / BINS;
+    var counts = new Array(BINS).fill(0), labels = [], centers = [];
+    for (var i = 0; i < BINS; i++) {
+      var c = lo + step * (i + 0.5);
+      centers.push(c); labels.push(String(Math.round(c)));
+    }
+    for (var k = 0; k < res.length; k++) {
+      var idx = Math.floor((res[k] - lo) / step);
+      if (idx < 0) idx = 0; if (idx >= BINS) idx = BINS - 1;
+      counts[idx]++;
+    }
+    function labelOf(v){
+      var i = Math.floor((v - lo) / step);
+      if (i < 0) i = 0; if (i >= BINS) i = BINS - 1;
+      return labels[i];
+    }
+    var plan = state.base === 'plan';
+    var c1 = plan ? '#58d3ff' : '#ff7a3d';
+    var c2 = plan ? 'rgba(88,211,255,.12)' : 'rgba(255,122,61,.12)';
+    chart.setOption({
+      animationDuration: 400,
+      grid: { left: 50, right: 26, top: 34, bottom: 42 },
+      tooltip: {
+        trigger: 'axis', axisPointer: { type: 'shadow' },
+        backgroundColor: 'rgba(6,12,22,.94)', borderColor: 'rgba(255,255,255,.16)', textStyle: { color: '#f2f6fb', fontSize: 12 },
+        formatter: function (ps) {
+          var p = ps[0];
+          return '结果 ≈ ' + labels[p.dataIndex] + ' 亿<br>模拟次数 ' + p.value + ' / ' + N.toLocaleString();
+        }
+      },
+      xAxis: {
+        type: 'category', data: labels,
+        axisLine: { lineStyle: { color: 'rgba(255,255,255,.16)' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#65798f', fontSize: 10, interval: 5 },
+        name: '2030 年 GDP（亿元）', nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: '#65798f', fontSize: 10, letterSpacing: 1 }
+      },
+      yAxis: {
+        type: 'value', name: '模拟次数',
+        nameTextStyle: { color: '#65798f', fontSize: 10 },
+        splitLine: { lineStyle: { color: 'rgba(255,255,255,.06)' } },
+        axisLabel: { color: '#65798f', fontSize: 10 }
+      },
+      series: [{
+        type: 'bar', data: counts, barWidth: '88%',
+        itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: c1 }, { offset: 1, color: c2 }]) },
+        markLine: {
+          symbol: 'none', silent: true, label: { show: false },
+          lineStyle: { type: 'dashed', width: 1.5 },
+          data: [
+            { xAxis: labelOf(1600), lineStyle: { color: '#ffb85c' } },
+            { xAxis: labelOf(r.p50), lineStyle: { color: '#eaf7ff' } }
+          ]
+        }
+      }]
+    }, true);
+  }
+
+  function run(){
+    var paths = scaledPaths();
+    var r = HT.run(SEED, N, paths);
+    renderPaths(paths);
+    document.getElementById('kP50').innerHTML = fmt0(r.p50) + '<em>亿</em>';
+    document.getElementById('kHit').innerHTML = fmt1(r.hit) + '<em>%</em>';
+    document.getElementById('kP10').innerHTML = fmt0(r.p10) + '<em>亿</em>';
+    document.getElementById('kP90').innerHTML = fmt0(r.p90) + '<em>亿</em>';
+    document.getElementById('legP50').textContent = fmt0(r.p50);
+    drawChart(r, paths);
+
+    var gap = 1600 - r.p50;
+    var txt;
+    if (gap > 0) {
+      txt = '当前基线 <b>' + BASE_NAME[state.base] + '</b> · 兑现强度 <b>' + state.strength + '%</b>：P50 落在 <b>' + fmt0(r.p50) + ' 亿</b>，距 1600 亿还差 <b>' + fmt0(gap) + ' 亿</b>；达标占比 <b>' + fmt1(r.hit) + '%</b>。';
+    } else {
+      txt = '当前基线 <b>' + BASE_NAME[state.base] + '</b> · 兑现强度 <b>' + state.strength + '%</b>：P50 落在 <b>' + fmt0(r.p50) + ' 亿</b>，高出 1600 亿 <b>' + fmt0(-gap) + ' 亿</b>；达标占比 <b>' + fmt1(r.hit) + '%</b>。';
+    }
+    document.getElementById('readout').innerHTML = txt + ' 这是同一组假设下的条件模拟结果，不是现实达标预测。';
+  }
+
+  document.querySelectorAll('#baseSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#baseSeg button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      state.base = b.dataset.b; run();
+    });
+  });
+
+  var raf = 0;
+  document.getElementById('strength').addEventListener('input', function(e){
+    document.getElementById('strengthVal').textContent = e.target.value + '%';
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function(){ state.strength = +e.target.value; run(); });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    state.base = 'plan'; state.strength = 100;
+    document.querySelectorAll('#baseSeg button').forEach(function(x){ x.classList.toggle('on', x.dataset.b === 'plan'); });
+    document.getElementById('strength').value = 100;
+    document.getElementById('strengthVal').textContent = '100%';
+    run();
+  });
+  document.getElementById('runBtn').addEventListener('click', run);
+
+  run();
+  window.__V13_WIND__ = { get state(){ return { base: state.base, strength: state.strength }; }, run: run };
+})();
+</script>
+</body>
+</html>

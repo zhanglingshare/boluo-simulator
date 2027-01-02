@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060c">
+<meta name="description" content="博罗产业风洞 · V13 概念壳 · 02 全息关系：用关系看现场，把报道记录与待核实的问题分开画。">
+<title>02 全息关系｜博罗产业风洞 · V13 概念壳</title>
+<link rel="stylesheet" href="./assets/boluo-v13.css">
+<style>
+.rel-metrics{margin-top:14px}
+.rel-metrics .m{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.rel-metrics .m b{font:700 15px/1 var(--num);color:var(--cyan);white-space:nowrap}
+.seg-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg-row .sl{color:#7f92a8;font:700 10px/1 var(--num);letter-spacing:.16em;margin-right:4px}
+.seg-row button{height:36px;padding:0 14px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:#8fa3b8;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.seg-row button.on{border-color:rgba(88,211,255,.7);color:#eaf7ff;background:rgba(88,211,255,.1)}
+.seg-row button.on.warm{border-color:rgba(255,122,61,.75);color:#ffe9dc;background:rgba(255,122,61,.12)}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="./index.html"><span class="mark">博</span><span><b>博罗产业风洞</b><span>BOLUO INDUSTRIAL WIND TUNNEL</span></span></a>
+  <nav class="nav">
+    <a href="./index.html">首页</a><a class="is-current" href="./holo.html">关系</a><a href="./base.html">基本盘</a><a href="./structure.html">产业</a><a href="./impact.html">影响</a><a href="./plan.html">规划</a><a href="./wind.html">风洞测试</a><a href="./region.html">区域</a><a href="./insights.html">忽略</a><a href="./challenge.html">判断</a><a href="./brief.html">档案</a><a href="./future.html">未来</a>
+  </nav>
+  <div class="meta"><span class="dot"></span><span>公开数据 · 可复跑模型</span><span>/</span><span><b>02</b> — 全息关系</span></div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="inner">
+    <div class="crumb"><a href="./index.html">01 开篇</a><span>/</span><b>02 全息关系</b><span>/</span><span>用关系看现场，让变化被看见</span></div>
+    <h1 id="pageTitle">订单来了，<br><em>谁接到了？</em></h1>
+    <p class="sub" id="pageSub">同一条链，看见机会，也看见依赖。实心青 = 报道里白纸黑字记下的；橙色虚线 = 还没有答案、需要继续核实的问题。</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:40px">
+  <div class="seg-row" id="caseRow" role="tablist" aria-label="案例切换"><span class="sl">案例</span></div>
+  <div class="seg-row" id="viewRow" role="tablist" aria-label="视角切换"><span class="sl">视角</span></div>
+
+  <div class="rel-grid">
+    <div class="glass graph-wrap">
+      <div id="relGraph" role="img" aria-label="关系现场网络图"></div>
+      <div class="legend-chips">
+        <span><i style="background:rgba(88,211,255,.9)"></i>报道记录（已核实的事实）</span>
+        <span><i style="background:rgba(255,122,61,.9)"></i>待核实的问题（连线是问题，不是结论）</span>
+        <span style="color:#65798f">点任意节点，右栏查看细节与边界</span>
+      </div>
+      <p class="src-note" style="margin:10px 4px 4px">连线只描述报道记录或待核实的问题，不是因果系数，也不表示实际交易金额或通勤流量。</p>
+    </div>
+
+    <div class="glass rel-side">
+      <div class="rk" id="caseKicker">CASE · 园洲 · 汉德配套</div>
+      <h3 id="viewHeading">—</h3>
+      <p class="rsub" id="casePeriod">—</p>
+      <div class="rel-metrics" id="relMetrics"></div>
+      <div class="rel-node" id="nodeBox">
+        <div class="rn">点一个节点</div>
+        <div class="rs">看它在报道里是什么、边界在哪</div>
+        <p id="nodeDetail">这张图有两种东西：已经发生、有出处的记录；和还缺资料、只能标成问题的联系。点左侧任意节点或连线，这里会显示它的明细。</p>
+        <div class="rl" id="nodeBoundary"></div>
+        <div class="rl" id="nodeNext"></div>
+      </div>
+      <p class="src-note" id="caseTakeaway">—</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  博罗产业风洞 · V13 概念壳 · 02 全息关系 · 数据原样取自 v11/relations-data.js（2026-11-07.1 快照，南方日报 2026-09-22 报道，B 级）· 未改动 v11 / legacy / v4 / lab · 公开数据整理，非官方统计平台。
+</footer>
+<script src="./assets/data/relations-data.js"></script>
+<script src="./assets/vendor/echarts.min.js"></script>
+<script src="./assets/boluo-v13.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = window.BoluoRelationsData;
+  var CASE_IDS = Object.keys(D.cases);            // ['hande','jiangfeng']
+  var VIEW_IDS = D.views;                          // ['orders','jobs','commute']
+  var VIEW_LABEL = { orders: '看订单', jobs: '看工作', commute: '看通勤' };
+  var state = { caseId: CASE_IDS[0], view: VIEW_IDS[0], nodeId: null };
+
+  var chart = echarts.init(document.getElementById('relGraph'), null, { renderer: 'canvas' });
+  var rzT = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rzT);
+    rzT = setTimeout(function(){ chart.resize(); renderGraph(); }, 120);
+  });
+
+  function curCase(){ return D.cases[state.caseId]; }
+  function curView(){ return curCase().views[state.view]; }
+
+  /* ---- 顶部切换按钮 ---- */
+  function buildSwitchers(){
+    var cRow = document.getElementById('caseRow');
+    CASE_IDS.forEach(function(cid){
+      var b = document.createElement('button');
+      b.textContent = D.cases[cid].label; b.dataset.case = cid;
+      b.addEventListener('click', function(){ state.caseId = cid; state.nodeId = null; sync(); });
+      cRow.appendChild(b);
+    });
+    var vRow = document.getElementById('viewRow');
+    VIEW_IDS.forEach(function(v){
+      var b = document.createElement('button');
+      b.textContent = VIEW_LABEL[v]; b.dataset.view = v;
+      b.addEventListener('click', function(){ state.view = v; state.nodeId = null; sync(); });
+      vRow.appendChild(b);
+    });
+  }
+
+  /* ---- 侧栏 ---- */
+  function renderSide(){
+    var c = curCase(), v = curView();
+    document.getElementById('caseKicker').textContent = 'CASE · ' + c.label;
+    document.getElementById('viewHeading').textContent = v.heading;
+    document.getElementById('casePeriod').textContent = (v.label || VIEW_LABEL[state.view]) + ' · ' + c.period;
+    document.getElementById('caseTakeaway').textContent = '口径：' + c.takeaway + ' 来源：' + D.source.publisher + ' ' + D.source.date + '（' + D.source.grade + ' 级）· ' + D.source.nature;
+    document.getElementById('relMetrics').innerHTML = (v.metrics || []).map(function(m){
+      return '<div class="m" title="' + (m.note || '') + '"><span>' + m.label + '</span><b>' + (m.current != null ? m.current : (m.text || '—')) + '</b></div>';
+    }).join('');
+
+    var box = document.getElementById('nodeBox');
+    if (!state.nodeId) {
+      box.innerHTML = '<div class="rn">点一个节点</div><div class="rs">看它在报道里是什么、边界在哪</div>' +
+        '<p>实心青的是报道记录，橙色虚线的是待核实的问题。点左侧任意节点或连线，这里显示明细与边界。</p>';
+      return;
+    }
+    var n = v.nodes.filter(function(x){ return x.id === state.nodeId; })[0];
+    if (n) {
+      box.innerHTML = '<div class="rn">' + n.label + '</div><div class="rs">' + (n.sub || '') + (n.kind === 'record' ? ' · 报道记录' : ' · 待核实') + '</div>' +
+        '<p>' + (n.detail || '') + '</p>' +
+        (n.boundary ? '<div class="rl"><b>边界：</b>' + n.boundary + '</div>' : '') +
+        (n.next ? '<div class="rl"><b>下一步：</b>' + n.next + '</div>' : '');
+    } else {
+      var e = v.edges.filter(function(x){ return x.id === state.nodeId; })[0];
+      box.innerHTML = '<div class="rn">' + (e ? e.label : '一条连线') + '</div><div class="rs">' + (e && e.kind === 'record' ? '报道记录' : '待核实的问题') + '</div><p>' + (e ? e.detail : '') + '</p>';
+    }
+  }
+
+  /* ---- 图 ---- */
+  function renderGraph(){
+    var v = curView();
+    /* 固定环形布局：找出连线最多的节点当中心，其余等角排布，避免随机力导向飘出容器 */
+    var deg = {}; v.nodes.forEach(function(n){ deg[n.id] = 0; });
+    v.edges.forEach(function(e){ if (deg[e.a] != null) deg[e.a]++; if (deg[e.b] != null) deg[e.b]++; });
+    var hub = v.nodes.slice().sort(function(a,b){ return (deg[b.id]||0) - (deg[a.id]||0); })[0].id;
+    var others = v.nodes.filter(function(n){ return n.id !== hub; });
+    var pos = {}; pos[hub] = { x: 0, y: 0 };
+    var cw = chart.getWidth() || 920, ch = chart.getHeight() || 520;
+    var compact = cw < 620;
+    var ry = 185, rx = ry * Math.min(1.75, Math.max(0.5, cw / ch));
+    others.forEach(function(nd, i){
+      var ang = -Math.PI/2 + (i * 2 * Math.PI / others.length);
+      pos[nd.id] = { x: Math.cos(ang) * rx, y: Math.sin(ang) * ry };
+    });
+    var nodes = v.nodes.map(function(n){
+      var rec = n.kind === 'record';
+      var p = pos[n.id];
+      return {
+        id: n.id, name: n.id, x: p.x, y: p.y,
+        symbolSize: rec ? 54 : 46,
+        itemStyle: {
+          color: rec ? 'rgba(88,211,255,.16)' : 'rgba(255,122,61,.10)',
+          borderColor: rec ? '#58d3ff' : '#ff7a3d',
+          borderWidth: 1.6,
+          borderType: rec ? 'solid' : 'dashed',
+          shadowBlur: rec ? 16 : 8, shadowColor: rec ? 'rgba(88,211,255,.45)' : 'rgba(255,122,61,.35)'
+        },
+        label: { show: true, formatter: n.label, position: p.y < -80 ? 'top' : 'bottom', distance: 8, color: rec ? '#eaf7ff' : '#ffd9c4', fontSize: 11, fontWeight: 700 }
+      };
+    });
+    var links = v.edges.map(function(e){
+      var rec = e.kind === 'record';
+      return {
+        source: e.a, target: e.b, value: e.label,
+        lineStyle: {
+          color: rec ? 'rgba(88,211,255,.6)' : 'rgba(255,122,61,.6)',
+          width: rec ? 1.6 : 1.3, type: rec ? 'solid' : 'dashed', curveness: (e.a === hub || e.b === hub) ? 0.1 : 0.22
+        },
+        label: { show: !compact, formatter: e.label, color: '#8fa3b8', fontSize: 10, backgroundColor: 'rgba(3,6,12,.72)', padding: [2, 5] }
+      };
+    });
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        show: true, backgroundColor: 'rgba(6,12,22,.94)', borderColor: 'rgba(255,255,255,.16)',
+        textStyle: { color: '#f2f6fb', fontSize: 12 },
+        formatter: function(p){
+          if (p.dataType === 'edge') return p.data.value + ' · ' + (p.data.lineStyle.type === 'dashed' ? '待核实' : '报道记录');
+          var n = v.nodes.filter(function(x){ return x.id === p.data.id; })[0];
+          return n ? '<b>' + n.label + '</b><br>' + (n.sub || '') : '';
+        }
+      },
+      series: [{
+        type: 'graph', layout: 'none', roam: true, draggable: true, zoom: compact ? 0.64 : 0.78,
+        emphasis: { focus: 'adjacency', lineStyle: { width: 2.4 } },
+        data: nodes, links: links
+      }]
+    }, true);
+  }
+
+  chart.on('click', function(p){
+    if (p.dataType === 'node') { state.nodeId = p.data.id; renderSide(); }
+    else if (p.dataType === 'edge') {
+      var e = curView().edges.filter(function(x){ return x.label === p.data.value && (x.a === p.data.source || x.b === p.data.source); })[0]
+           || curView().edges.filter(function(x){ return x.label === p.data.value; })[0];
+      if (e) { state.nodeId = e.id; renderSide(); }
+    }
+  });
+
+  function sync(){
+    var c = curCase();
+    var parts = c.title.split('，');
+    var tHtml = parts.length > 1 ? (parts[0] + '，<br><em>' + parts.slice(1).join('，') + '</em>') : ('<em>' + c.title + '</em>');
+    document.getElementById('pageTitle').innerHTML = tHtml;
+    document.getElementById('pageSub').textContent = c.subtitle + ' 实心青 = 报道记录；橙色虚线 = 待核实的问题。';
+    document.querySelectorAll('#caseRow button').forEach(function(b){ b.classList.toggle('on', b.dataset.case === state.caseId); });
+    document.querySelectorAll('#viewRow button').forEach(function(b){ b.classList.toggle('on', b.dataset.view === state.view); b.classList.toggle('warm', b.dataset.view !== 'orders' && b.classList.contains('on')); });
+    renderGraph(); renderSide();
+  }
+
+  buildSwitchers(); sync();
+  window.__V13_HOLO__ = { chart: chart, get state(){ return { caseId: state.caseId, view: state.view, nodeId: state.nodeId }; }, pick: function(id){ state.nodeId = id; renderSide(); } };
+})();
+</script>
+</body>
+</html>

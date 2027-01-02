@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060c">
+<meta name="description" content="博罗产业风洞 · V13 概念壳 · 08 忽略了什么：增长还在继续，下一处断点在哪？">
+<title>08 忽略了什么｜博罗产业风洞 · V13 概念壳</title>
+<link rel="stylesheet" href="./assets/boluo-v13.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="./index.html"><span class="mark">博</span><span><b>博罗产业风洞</b><span>BOLUO INDUSTRIAL WIND TUNNEL</span></span></a>
+  <nav class="nav">
+    <a href="./index.html">首页</a><a href="./holo.html">关系</a><a href="./base.html">基本盘</a><a href="./structure.html">产业</a><a href="./impact.html">影响</a><a href="./plan.html">规划</a><a href="./wind.html">风洞测试</a><a href="./region.html">区域</a><a class="is-current" href="./insights.html">忽略</a><a href="./challenge.html">判断</a><a href="./brief.html">档案</a><a href="./future.html">未来</a>
+  </nav>
+  <div class="meta"><span class="dot"></span><span>公开数据 · 可调假设</span><span>/</span><span><b>08</b> — 忽略了什么</span></div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="inner">
+    <div class="crumb"><a href="./index.html">首页</a><span>/</span><b>08 忽略了什么</b><span>/</span><span>找断点</span></div>
+    <h1>增长还在继续，<br><em>下一处断点在哪？</em></h1>
+    <p class="sub">先别急着下结论。挑一条常被忽略的联系，亲手改一改，看判断会不会翻转。</p>
+    <div class="hero-chips">
+      <span><b>01</b>找联系</span><span><b>02</b>施加变化</span><span><b>03</b>看结构重排</span><span><b>04</b>带问题重跑</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">01 / SIGNAL RADAR · 公开信号雷达</div>
+      <h2>先看见不协调，<br>再追问为什么。</h2>
+    </div>
+    <p>一项公开统计反差，加上几类值得追问的结构问题。统计事实与研究假设分开呈现，不把相关变化写成因果。</p>
+  </div>
+  <div class="sig-grid" id="sigGrid"></div>
+  <div class="detail-box sig-detail" id="sigDetail"></div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">02 / LIVE EXPERIMENT · 断点实验</div>
+      <h2>断开一环，<br>解释还站得住吗？</h2>
+    </div>
+    <p>全部数值为可调假设，不是实际经济测算。拖动条件，看五个候选环节的排序怎么变。</p>
+  </div>
+  <div class="exp-grid">
+    <div class="glass panel exp-ctl">
+      <div class="pt"><span>EDIT THE CONDITIONS</span><b>调整假设</b></div>
+      <div class="tg" id="targetTabs" role="tablist" aria-label="选择目标"></div>
+      <div class="field">
+        <label for="sevRange"><span>整体冲击强度</span><b id="sevVal">70</b></label>
+        <input type="range" id="sevRange" min="10" max="100" step="5" value="70">
+      </div>
+      <div class="field">
+        <label for="subRange"><span>替代 / 缓冲能力</span><b id="subVal">35</b></label>
+        <input type="range" id="subRange" min="0" max="100" step="5" value="35">
+      </div>
+      <button type="button" class="cut-btn" id="cutBtn" aria-pressed="false"><span>假设这条联系不存在</span><i></i></button>
+      <div class="btn-row">
+        <button type="button" class="btn" id="resetExp" style="flex:1 1 auto">恢复初始条件</button>
+      </div>
+      <p class="exp-note">每次只针对选中的环节修改条件，其余环节保持原假设。断开只表示暂不采用这条解释，不代表现实风险消失。</p>
+    </div>
+
+    <div class="glass exp-out">
+      <div class="exp-top">
+        <div>
+          <div class="ttl" id="expTitle">—</div>
+          <div class="q" id="expQuestion">—</div>
+          <p class="ins" id="expInsight">—</p>
+        </div>
+        <div class="exp-idx">
+          <div class="k">情景解释指数</div>
+          <div class="v" id="expIdx">—</div>
+          <div class="s" id="expIdxNote">—</div>
+        </div>
+      </div>
+      <div class="ebars" id="expBars"></div>
+      <div class="detail-box" id="expDetail"></div>
+      <p class="exp-note">口径：相对暴露 = 重要性 ×（100 − 运行表现）× 冲击强度 ×（1 − 0.75 × 替代能力）÷ 10000；情景解释指数 = 五个环节相对暴露的平均值（0—100，相对指标）。排序会随假设重排，不是政策排序，也不是 GDP 损失、企业风险概率或已确认的因果。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">03 / MISSING VARIABLES · 遗漏变量发现器</div>
+      <h2>还有哪些变量，<br>没进入这张图？</h2>
+    </div>
+    <p>11 个候选变量。选一个，看它连到哪里、为什么值得追问、需要什么证据。候选关系是待检验的联系，不代表已经证实的因果。</p>
+  </div>
+  <div class="var-grid">
+    <div class="glass panel vpanel">
+      <div class="pt"><span>11 CANDIDATE VARIABLES</span><b>候选变量</b></div>
+      <div class="vchips" id="vChips"></div>
+      <div class="watch-bar">
+        <span class="wk">关注清单</span>
+        <div class="wlist" id="watchList"></div>
+        <button type="button" class="wclear" id="watchClear">清空</button>
+      </div>
+      <p class="exp-note">标记只保存在本机浏览器（localStorage），不上传、不写入公开页。</p>
+    </div>
+    <div class="glass vinfo" id="vInfo"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-in">
+    <div>
+      <h2>带着一个可以核验的问题，<br>回风洞再吹一次。</h2>
+      <p>08 找断点，09 挑战自己的判断：先写下什么事实会让你改判。</p>
+    </div>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn primary" href="./wind.html">去 07 风洞测试 <small>WIND TUNNEL</small></a>
+        <a class="btn" href="./challenge.html">去 09 判断 <small>CHALLENGE</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="./assets/data/insight-topics.js"></script>
+<script src="./assets/data/insight-engine.js"></script>
+<script src="./assets/data/insight-discovery-core.js"></script>
+<script src="./assets/boluo-v13.js"></script>
+<script>
+(function(){
+  "use strict";
+  var TOP = window.BoluoPublicTopics.targets;
+  var ENG = window.BoluoInsightEngine;
+  var CORE = window.BoluoDiscoveryCore;
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var WKEY = 'boluo-v13-watch';
+  var watch = [];
+  try {
+    var rawW = localStorage.getItem(WKEY);
+    if (rawW) { var arrW = JSON.parse(rawW); if (Array.isArray(arrW)) watch = arrW.filter(function(x){ return typeof x === 'string'; }); }
+  } catch (e) {}
+  function saveWatch(){ try { localStorage.setItem(WKEY, JSON.stringify(watch)); } catch (e) {} }
+
+  var state = { sig: 0, target: 'growth', factor: TOP.growth.key, severity: 70, substitute: 35, cut: false, variable: 'project' };
+
+  /* ---------- 01 信号雷达 ---------- */
+  function renderSignals(){
+    var grid = document.getElementById('sigGrid');
+    grid.innerHTML = CORE.signals.map(function(s, i){
+      var obs = s.kind === 'observed';
+      return '<button type="button" class="sig ' + (obs ? 'observed' : 'question') + (i === state.sig ? ' on' : '') + '" data-sig="' + i + '">'
+        + '<div class="sk"><span class="tag">' + (obs ? '公开统计' : '待核验问题') + '</span><span>' + esc(s.label) + '</span></div>'
+        + '<div class="st">' + esc(s.title) + '</div>'
+        + '<div class="sv-row"><div class="sv ' + (obs ? 'a' : 'mid') + '">' + esc(s.valueA) + '<small>' + esc(s.nameA) + '</small></div>'
+        + '<div class="sx">' + (obs ? 'vs' : (s.nameA === '不等于' ? '' : '≠')) + '</div>'
+        + '<div class="sv ' + (obs ? 'b' : 'mid') + '">' + esc(s.valueB) + '<small>' + esc(s.nameB) + '</small></div></div>'
+        + '<div class="sp">' + esc(s.period) + '</div></button>';
+    }).join('');
+    var s = CORE.signals[state.sig];
+    document.getElementById('sigDetail').innerHTML =
+      '<div class="qd"><b>' + esc(s.title) + '</b>　' + esc(s.detail) + '</div>'
+      + '<div class="qd" style="margin-top:8px;color:#8fa3b8">要追问：' + esc(s.question) + '<br>需要的证据：' + esc(s.evidence) + '</div>'
+      + (s.source ? '<div class="qd" style="margin-top:8px"><a href="' + esc(s.source) + '" target="_blank" rel="noopener">查看原有公开统计来源 ↗</a></div>' : '');
+  }
+  document.getElementById('sigGrid').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.sig') : null;
+    if (!b) return;
+    state.sig = Number(b.getAttribute('data-sig')) || 0;
+    renderSignals();
+  });
+
+  /* ---------- 02 断点实验 ---------- */
+  var tabsEl = document.getElementById('targetTabs');
+  Object.keys(TOP).forEach(function(k){
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('data-target', k); b.textContent = TOP[k].title;
+    b.addEventListener('click', function(){ state.target = k; state.factor = TOP[k].key; state.cut = false; syncCut(); renderExp(); });
+    tabsEl.appendChild(b);
+  });
+
+  function analysis(){
+    var fs = ENG.create(TOP[state.target]);
+    fs.forEach(function(f){ f.substitute = state.substitute; });
+    if (!fs.some(function(f){ return f.id === state.factor; })) state.factor = TOP[state.target].key;
+    return ENG.analyze(fs, state.factor, state.severity, state.cut);
+  }
+
+  function syncCut(){
+    var cb = document.getElementById('cutBtn');
+    cb.classList.toggle('on', state.cut);
+    cb.setAttribute('aria-pressed', state.cut ? 'true' : 'false');
+  }
+
+  function renderExp(){
+    var t = TOP[state.target];
+    var a = analysis();
+    tabsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-target') === state.target); });
+    document.getElementById('expTitle').textContent = t.title;
+    document.getElementById('expQuestion').textContent = t.question;
+    document.getElementById('expInsight').textContent = t.insight;
+    document.getElementById('expIdx').innerHTML = a.current.toFixed(1) + '<em>/ 100</em>';
+    document.getElementById('expIdxNote').textContent = state.cut
+      ? ('已断开「' + a.selected.name + '」· 原均值 ' + a.full.toFixed(1) + ' → ' + a.current.toFixed(1))
+      : '五个环节平均 · 相对情景指标';
+    var top = Math.max.apply(null, a.ranked.map(function(f){ return f.score; }).concat([0.001]));
+    document.getElementById('expBars').innerHTML = a.ranked.map(function(f, i){
+      var sel = f.id === state.factor;
+      var cls = 'eb' + (sel ? ' on' : '') + (state.cut && sel ? ' off' : '');
+      return '<button type="button" class="' + cls + '" data-f="' + esc(f.id) + '">'
+        + '<span class="rk">' + ('0' + (i + 1)).slice(-2) + '</span>'
+        + '<span class="nm">' + esc(f.name) + '<small>' + esc(f.kind) + '</small></span>'
+        + '<span class="tr"><i style="width:' + Math.max(2, Math.round(f.score / top * 100)) + '%"></i></span>'
+        + '<span class="vv">' + f.score.toFixed(1) + '</span></button>';
+    }).join('');
+    var s = a.selected;
+    document.getElementById('expDetail').innerHTML =
+      '<b>' + esc(s.name) + ' · ' + esc(s.kind) + '</b>　' + esc(s.why)
+      + '<br><span style="color:#8fa3b8">还缺什么证据：' + esc(s.missing) + '</span>'
+      + '<br><span style="color:#8fa3b8">当前排序第 ' + a.priorityRank + ' / 5 · 对情景指数的贡献 ' + a.contribution.toFixed(1) + ' · 无缓冲暴露 ' + a.selectedUnbuffered.toFixed(1)
+      + (state.cut ? ' · 已断开该联系，不计入指数' : '') + '</span>';
+  }
+  document.getElementById('expBars').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.eb') : null;
+    if (!b) return;
+    state.factor = b.getAttribute('data-f');
+    renderExp();
+  });
+  document.getElementById('sevRange').addEventListener('input', function(){
+    state.severity = Number(this.value);
+    document.getElementById('sevVal').textContent = state.severity;
+    renderExp();
+  });
+  document.getElementById('subRange').addEventListener('input', function(){
+    state.substitute = Number(this.value);
+    document.getElementById('subVal').textContent = state.substitute;
+    renderExp();
+  });
+  document.getElementById('cutBtn').addEventListener('click', function(){
+    state.cut = !state.cut; syncCut(); renderExp();
+  });
+  document.getElementById('resetExp').addEventListener('click', function(){
+    state.severity = 70; state.substitute = 35; state.cut = false;
+    state.factor = TOP[state.target].key;
+    document.getElementById('sevRange').value = 70; document.getElementById('sevVal').textContent = '70';
+    document.getElementById('subRange').value = 35; document.getElementById('subVal').textContent = '35';
+    syncCut(); renderExp();
+  });
+
+  /* ---------- 03 遗漏变量 ---------- */
+  function varById(id){
+    var hit = null;
+    CORE.variables.forEach(function(v){ if (v.id === id) hit = v; });
+    return hit;
+  }
+  function renderVars(){
+    document.getElementById('vChips').innerHTML = CORE.variables.map(function(v){
+      return '<button type="button" class="vchip' + (v.id === state.variable ? ' on' : '') + '" data-v="' + esc(v.id) + '">' + esc(v.name)
+        + (watch.indexOf(v.id) >= 0 ? ' <span class="star">★</span>' : '') + '</button>';
+    }).join('');
+    renderWatch();
+    var v = varById(state.variable) || CORE.variables[0];
+    var watched = watch.indexOf(v.id) >= 0;
+    var rel = (v.relations || []).filter(function(id){ return varById(id); }).map(function(id){
+      return '<button type="button" data-jump="' + esc(id) + '">' + esc(varById(id).name) + '</button>';
+    }).join('');
+    document.getElementById('vInfo').innerHTML =
+      '<div class="vg">' + esc(v.group) + ' · 候选变量</div><h3>' + esc(v.name) + '</h3>'
+      + '<div class="vrow"><div class="k">为什么值得关注</div><p>' + esc(v.why) + '</p></div>'
+      + '<div class="vrow"><div class="k">可能的作用机制</div><p>' + esc(v.mechanism) + '</p></div>'
+      + '<div class="vrow"><div class="k">下一步要问什么</div><p style="color:#eaf5ff">' + esc(v.question) + '</p></div>'
+      + '<div class="vrow"><div class="k">需要什么证据</div><p>' + esc(v.evidence) + '</p></div>'
+      + (rel ? '<div class="vrow"><div class="k">候选关联变量 · 点一下跳过去</div><div class="vrel">' + rel + '</div></div>' : '')
+      + '<div class="vrow"><button type="button" class="btn" id="watchBtn" style="height:40px;padding:0 16px;font-size:12px">'
+      + (watched ? '★ 已在关注 · 点击取消' : '☆ 标为关注') + '</button></div>';
+  }
+  function renderWatch(){
+    var list = document.getElementById('watchList');
+    if (!watch.length) {
+      list.innerHTML = '<span class="wempty">还没有标记。在右侧点「标为关注」，只保存在本机浏览器，不上传。</span>';
+    } else {
+      list.innerHTML = watch.map(function(id){
+        var v = varById(id);
+        return '<span class="wt">' + esc(v ? v.name : id) + '</span>';
+      }).join('');
+    }
+    document.getElementById('watchClear').style.display = watch.length ? '' : 'none';
+  }
+  document.getElementById('vChips').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.vchip') : null;
+    if (!b) return;
+    state.variable = b.getAttribute('data-v');
+    renderVars();
+  });
+  document.getElementById('vInfo').addEventListener('click', function(ev){
+    var t = ev.target;
+    var jump = t.closest ? t.closest('[data-jump]') : null;
+    if (jump) { state.variable = jump.getAttribute('data-jump'); renderVars(); return; }
+    var wb = t.closest ? t.closest('#watchBtn') : null;
+    if (wb) {
+      var idx = watch.indexOf(state.variable);
+      if (idx >= 0) { watch.splice(idx, 1); } else { watch.push(state.variable); }
+      saveWatch(); renderVars();
+    }
+  });
+  document.getElementById('watchClear').addEventListener('click', function(){
+    watch = []; saveWatch(); renderVars();
+  });
+
+  renderSignals();
+  renderExp();
+  renderVars();
+
+  window.__V13_INSIGHT__ = {
+    get state(){ return { sig: state.sig, target: state.target, factor: state.factor, severity: state.severity, substitute: state.substitute, cut: state.cut, variable: state.variable, watch: watch.slice() }; },
+    snapshot: function(){
+      var a = analysis();
+      return { current: Math.round(a.current * 10) / 10, ranking: a.ranked.map(function(f){ return [f.name, Math.round(f.score * 10) / 10]; }) };
+    }
+  };
+})();
+</script>
+</body>
+</html>

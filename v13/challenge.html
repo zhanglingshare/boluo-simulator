@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060c">
+<meta name="description" content="博罗产业风洞 · V13 概念壳 · 09 判断：你有多确定，自己想对了？">
+<title>09 判断｜博罗产业风洞 · V13 概念壳</title>
+<link rel="stylesheet" href="./assets/boluo-v13.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="./index.html"><span class="mark">博</span><span><b>博罗产业风洞</b><span>BOLUO INDUSTRIAL WIND TUNNEL</span></span></a>
+  <nav class="nav">
+    <a href="./index.html">首页</a><a href="./holo.html">关系</a><a href="./base.html">基本盘</a><a href="./structure.html">产业</a><a href="./impact.html">影响</a><a href="./plan.html">规划</a><a href="./wind.html">风洞测试</a><a href="./region.html">区域</a><a href="./insights.html">忽略</a><a class="is-current" href="./challenge.html">判断</a><a href="./brief.html">档案</a><a href="./future.html">未来</a>
+  </nav>
+  <div class="meta"><span class="dot"></span><span>自我校准 · 非对错判定</span><span>/</span><span><b>09</b> — 判断</span></div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="inner">
+    <div class="crumb"><a href="./index.html">首页</a><span>/</span><b>09 判断</b><span>/</span><span>你有多确定</span></div>
+    <h1>你有多确定，<br><em>自己想对了？</em></h1>
+    <p class="sub">先选一个立场，再看最有力的反对解释，最后写下一件能让你改判的事实。这不是对错判定，是一张你自己的判断校准卡。</p>
+    <div class="hero-chips">
+      <span><b>01</b>选立场</span><span><b>02</b>看竞争解释</span><span><b>03</b>选关键证据</span><span><b>04</b>写反证条件</span><span><b>05</b>生成判断卡</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">01 / YOUR POSITION · 你的立场</div>
+      <h2>先选一句，<br>你原本更倾向的判断。</h2>
+    </div>
+    <p>四个现实问题，没有标准答案。选一个，接下来所有挑战都围绕它展开。</p>
+  </div>
+  <div class="stance-grid" id="stanceGrid"></div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">02 / CHALLENGE · 挑战</div>
+      <h2>同一个现象，<br>可能有不止一种解释。</h2>
+    </div>
+    <p>左边是你原判断的待检验版本，右边是最有力的竞争解释。挑一条最让你难反驳的。</p>
+  </div>
+  <div class="cv-grid">
+    <div class="glass cv a" id="panelA"></div>
+    <div class="glass cv b" id="panelB"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">03 / EVIDENCE · 证据与自评</div>
+      <h2>哪一份证据，<br>最能让你改变判断？</h2>
+    </div>
+    <p>先选一项关键证据，再自评：它现在更支持哪一边。系统不会替你宣布哪种解释胜出。</p>
+  </div>
+  <div class="glass" style="padding:22px 20px">
+    <div class="proof-grid" id="proofGrid"></div>
+    <div class="self-row">
+      <span class="sl">这份证据现在更支持哪一边 · 自评</span>
+      <div class="self-btns" id="selfBtns"></div>
+      <div class="self-out detail-box" id="selfOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">04 / FALSIFIER · 反证条件</div>
+      <h2>什么事实出现，<br>你会承认自己想错了？</h2>
+    </div>
+    <p>写下能推翻你的具体事实、观察阈值和复核期限。写不出来，说明这个判断还只是个模糊印象。</p>
+  </div>
+  <div class="form-grid">
+    <div class="glass form-box">
+      <label class="f-in" for="falsifier">
+        <span class="fl">能推翻我的事实（必填才有意义）</span>
+        <textarea id="falsifier" placeholder="例如：到明年二季度，重点项目设备安装和试产进度仍大面积低于计划，新投产项目数量明显少于上年同期。"></textarea>
+      </label>
+      <label class="f-in" for="threshold">
+        <span class="fl">观察阈值（到什么程度就算出现？）</span>
+        <input type="text" id="threshold" placeholder="例如：连续两个季度同比降幅超过 20%，或投产项目数低于 5 个。">
+      </label>
+    </div>
+    <div class="glass form-box">
+      <label class="f-in" for="horizon">
+        <span class="fl">复核期限</span>
+        <select id="horizon">
+          <option value="未设定">未设定</option>
+          <option value="一个季度">一个季度</option>
+          <option value="半年">半年</option>
+          <option value="一年">一年</option>
+          <option value="下一轮统计发布">下一轮统计发布</option>
+          <option value="项目关键节点">项目关键节点</option>
+        </select>
+      </label>
+      <div class="f-in">
+        <label for="confidence" style="display:flex;justify-content:space-between;color:#8fa3b8;font-size:11px;letter-spacing:.04em"><span>我对原判断的确信度</span><b id="confVal" style="color:#ffb85c;font:700 14px/1 var(--num)">50</b></label>
+        <input type="range" id="confidence" min="0" max="100" step="5" value="50">
+        <div class="f-ends"><span>0 · 完全没把握</span><span>100 · 非常确定</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <div class="lbl cy">05 / YOUR CARD · 我的判断卡</div>
+      <h2>博罗 · 我的判断卡</h2>
+    </div>
+    <p>随你上面的选择实时更新。可以复制，也可以保存在本机浏览器——都不上传。</p>
+  </div>
+  <div class="glass jcard" id="jcard"></div>
+  <div class="src-note" id="savedNote" style="margin-top:12px"></div>
+  <div class="btn-row" style="max-width:520px">
+    <button type="button" class="btn primary" id="copyCard">复制判断卡 <small>COPY</small></button>
+    <button type="button" class="btn" id="saveCard">保存到本机 <small>LOCAL ONLY</small></button>
+  </div>
+  <p class="src-note">判断卡只保存在当前浏览器（localStorage），不上传、不写入公开页，也不代表平台结论或博罗真实经济结果。</p>
+</section>
+
+<section class="cta">
+  <div class="cta-in">
+    <div>
+      <h2>写完反证条件，<br>再回去看一次结构。</h2>
+      <p>08 找断点，07 吹风洞，10 看区域：把问题带回去，而不是把结论定死。</p>
+    </div>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn primary" href="./insights.html">回 08 忽略了什么 <small>INSIGHTS</small></a>
+        <a class="btn" href="./wind.html">回 07 风洞测试 <small>WIND TUNNEL</small></a>
+        <a class="btn" href="./region.html">看 10 区域 <small>REGION</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/data/challenge-data.js"></script>
+<script src="./assets/boluo-v13.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CONFIG = window.BOLUO_CHALLENGE;
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var ORDER = ['project', 'orders', 'people', 'agri'];
+  var NAMES = { project: '项目接续', orders: '本地订单', people: '就业与生活', agri: '农业价值链' };
+  var BL = {
+    unknown: ['关键证据尚未到位', '目前证据不足，还不能排除其他解释。继续核实比立即下结论更有价值。'],
+    current: ['原判断暂时获得支持', '这是你对现有资料的判断，而不是平台自动核验的事实。新的可靠证据仍可能推翻它。'],
+    alternative: ['原判断值得重新检查', '你认为新证据更符合另一种解释。现在要重新审视条件与结论，不能直接视作真实经济效应。']
+  };
+  var HORIZONS = ['未设定', '一个季度', '半年', '一年', '下一轮统计发布', '项目关键节点'];
+  var SKEY = 'boluo-v13-judgment-card';
+  var state = { claim: 'project', rival: 0, proof: 0, proofState: 'unknown', falsifier: '', threshold: '', horizon: '未设定', confidence: 50 };
+  var toastTimer = null;
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2400);
+  }
+  function cur(){ return CONFIG[state.claim]; }
+
+  /* ---------- 01 立场 ---------- */
+  function renderStances(){
+    document.getElementById('stanceGrid').innerHTML = ORDER.map(function(k, i){
+      var c = CONFIG[k];
+      return '<button type="button" class="stance' + (k === state.claim ? ' on' : '') + '" data-claim="' + k + '">'
+        + '<span class="sn">' + ('0' + (i + 1)) + ' · ' + NAMES[k] + '</span>'
+        + '<div class="st">' + esc(c.position) + '</div>'
+        + '<div class="sq">' + esc(c.aQuestion) + '</div></button>';
+    }).join('');
+  }
+
+  /* ---------- 02 挑战 ---------- */
+  function renderPanels(){
+    var c = cur();
+    var aNodes = c.aNodes.map(function(n, i, arr){
+      return '<span class="nd' + (i === arr.length - 1 ? ' end' : '') + '">' + esc(n) + '</span>' + (i < arr.length - 1 ? '<span class="ar">→</span>' : '');
+    }).join('');
+    document.getElementById('panelA').innerHTML =
+      '<div class="ctag"><b>A</b><span>待检验的原判断</span></div>'
+      + '<h3>' + esc(c.aTitle) + '</h3>'
+      + '<p>' + esc(c.aIntro) + '</p>'
+      + '<div class="pnodes">' + aNodes + '</div>'
+      + '<div class="cq">要回答的问题：<b>' + esc(c.aQuestion) + '</b></div>';
+
+    var r = c.rivals[state.rival];
+    var bNodes = r.nodes.map(function(n, i, arr){
+      return '<span class="nd' + (i === arr.length - 1 ? ' end' : '') + '">' + esc(n) + '</span>' + (i < arr.length - 1 ? '<span class="ar">→</span>' : '');
+    }).join('');
+    document.getElementById('panelB').innerHTML =
+      '<div class="ctag"><b>B</b><span>竞争解释 · 并非定论</span></div>'
+      + '<div class="rival-tabs" id="rivalTabs" role="tablist" aria-label="选择竞争解释">'
+      + c.rivals.map(function(x, i){
+          return '<button type="button" class="rival' + (i === state.rival ? ' on' : '') + '" data-rival="' + i + '">' + esc(x.title) + '</button>';
+        }).join('')
+      + '</div>'
+      + '<p>' + esc(r.summary) + '</p>'
+      + '<div class="pnodes">' + bNodes + '</div>'
+      + '<div class="cq">要回答的问题：<b>' + esc(r.question) + '</b></div>';
+  }
+  document.getElementById('stanceGrid').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.stance') : null;
+    if (!b) return;
+    state.claim = b.getAttribute('data-claim');
+    state.rival = 0; state.proof = 0; state.proofState = 'unknown';
+    renderStances(); renderPanels(); renderEvidence(); renderCard();
+  });
+  document.getElementById('panelB').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.rival') : null;
+    if (!b) return;
+    state.rival = Number(b.getAttribute('data-rival')) || 0;
+    renderPanels(); renderCard();
+  });
+
+  /* ---------- 03 证据 ---------- */
+  function renderEvidence(){
+    var c = cur();
+    document.getElementById('proofGrid').innerHTML = c.proof.map(function(p, i){
+      return '<button type="button" class="proof' + (i === state.proof ? ' on' : '') + '" data-proof="' + i + '">'
+        + '<div class="pn">' + esc(p.name) + '</div><div class="ph">' + esc(p.hint) + '</div></button>';
+    }).join('');
+    var opts = [['unknown', '还不知道'], ['current', '更支持原判断'], ['alternative', '更支持反对意见']];
+    document.getElementById('selfBtns').innerHTML = opts.map(function(o){
+      return '<button type="button" class="' + (state.proofState === o[0] ? 'on' : '') + '" data-proof-state="' + o[0] + '">' + o[1] + '</button>';
+    }).join('');
+    var bl = BL[state.proofState];
+    document.getElementById('selfOut').innerHTML = '<b>' + esc(bl[0]) + '</b>　' + esc(bl[1]);
+  }
+  document.getElementById('proofGrid').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.proof') : null;
+    if (!b) return;
+    state.proof = Number(b.getAttribute('data-proof')) || 0;
+    renderEvidence(); renderCard();
+  });
+  document.getElementById('selfBtns').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-proof-state]') : null;
+    if (!b) return;
+    state.proofState = b.getAttribute('data-proof-state');
+    renderEvidence(); renderCard();
+  });
+
+  /* ---------- 04 反证条件 ---------- */
+  document.getElementById('falsifier').addEventListener('input', function(){
+    state.falsifier = this.value; renderCard();
+  });
+  document.getElementById('threshold').addEventListener('input', function(){
+    state.threshold = this.value; renderCard();
+  });
+  document.getElementById('horizon').addEventListener('change', function(){
+    state.horizon = this.value; renderCard();
+  });
+  document.getElementById('confidence').addEventListener('input', function(){
+    state.confidence = Number(this.value);
+    document.getElementById('confVal').textContent = state.confidence;
+    renderCard();
+  });
+
+  /* ---------- 05 判断卡 ---------- */
+  function row(k, v){ return '<div class="jr"><div class="jk">' + k + '</div><div class="jv">' + v + '</div></div>'; }
+
+  function renderCard(){
+    var c = cur(), r = c.rivals[state.rival], p = c.proof[state.proof], bl = BL[state.proofState];
+    var fs = state.falsifier.trim(), th = state.threshold.trim();
+    document.getElementById('jcard').innerHTML =
+      '<div class="jh"><div class="jt">博罗 · 我的判断卡</div><div class="jm">MY JUDGMENT CARD · V13</div></div>'
+      + row('我的立场', esc(c.position) + '<small>原判断：' + esc(c.aTitle) + '　' + esc(c.aIntro) + '</small>')
+      + row('最有力的反对意见', esc(r.title) + '<small>' + esc(r.summary) + '</small>')
+      + row('我选的关键证据', esc(p.name) + '<small>看的是：' + esc(p.hint) + '</small>')
+      + row('我的自评', esc(bl[0]) + '<small>' + esc(bl[1]) + '</small>')
+      + row('若出现这个事实，我愿意改判', fs ? '<em>' + esc(state.falsifier) + '</em>' : '<span class="muted">（未填写）写下一件能让你改判的事实。</span>')
+      + row('观察阈值', th ? esc(state.threshold) : '<span class="muted">（未填写）</span>')
+      + row('复核期限', esc(state.horizon))
+      + row('我的确信度', '<span class="jbig">' + state.confidence + '<em>/ 100</em></span>')
+      + '<div class="jfoot">这张卡只代表你此刻的判断，不是平台结论，也不代表博罗的真实经济结果。资料起点：博罗县 2026 前三季度公开统计与结构性问题；不构成政策建议。</div>';
+  }
+
+  function cardText(){
+    var c = cur(), r = c.rivals[state.rival], p = c.proof[state.proof], bl = BL[state.proofState];
+    return [
+      '博罗 · 我的判断卡',
+      '— 我的立场：' + c.position,
+      '— 原判断：' + c.aTitle,
+      '— 最有力的反对意见：' + r.title + '（' + r.summary + '）',
+      '— 我选的关键证据：' + p.name + '（' + p.hint + '）',
+      '— 我的自评：' + bl[0],
+      '— 若出现这个事实，我愿意改判：' + (state.falsifier.trim() || '（未填写）'),
+      '— 观察阈值：' + (state.threshold.trim() || '（未填写）'),
+      '— 复核期限：' + state.horizon,
+      '— 我的确信度：' + state.confidence + ' / 100',
+      '（仅代表我的当前判断，不是平台结论；资料起点：博罗 2026 前三季度公开统计与结构性问题）'
+    ].join('\n');
+  }
+
+  document.getElementById('copyCard').addEventListener('click', function(){
+    var text = cardText();
+    var done = function(){ toast('判断卡已复制到剪贴板'); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); } else { toast('当前环境不允许写入剪贴板，请手动复制'); }
+      } catch (e) { toast('当前环境不允许写入剪贴板，请手动复制'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  document.getElementById('saveCard').addEventListener('click', function(){
+    var payload = { v: 13, claim: state.claim, rival: state.rival, proof: state.proof, proofState: state.proofState, falsifier: state.falsifier, threshold: state.threshold, horizon: state.horizon, confidence: state.confidence, savedAt: new Date().toISOString() };
+    try {
+      localStorage.setItem(SKEY, JSON.stringify(payload));
+      document.getElementById('savedNote').textContent = '已保存到本机浏览器：' + new Date().toLocaleString('zh-CN') + '（不上传；清空浏览器数据会丢失）';
+      toast('判断卡已保存到本机浏览器（不上传）');
+    } catch (e) {
+      toast('保存失败：当前浏览器不允许本机存储');
+    }
+  });
+
+  try {
+    var rawS = localStorage.getItem(SKEY);
+    if (rawS) {
+      var s = JSON.parse(rawS);
+      if (s && s.savedAt) {
+        document.getElementById('savedNote').textContent = '上次保存于本机：' + new Date(s.savedAt).toLocaleString('zh-CN') + '（仅保存在此浏览器，不上传；上方为当前编辑中的判断卡）';
+      }
+    }
+  } catch (e) {}
+
+  renderStances();
+  renderPanels();
+  renderEvidence();
+  renderCard();
+
+  window.__V13_CHALLENGE__ = {
+    get state(){ return { claim: state.claim, rival: state.rival, proof: state.proof, proofState: state.proofState, falsifier: state.falsifier, threshold: state.threshold, horizon: state.horizon, confidence: state.confidence }; },
+    text: cardText
+  };
+})();
+</script>
+</body>
+</html>
